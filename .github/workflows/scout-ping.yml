@@ -1,0 +1,19 @@
+name: scout-ping
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: dispara wall-scout na branch ff-scout
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/workflows/wall-scout.yml/dispatches \
+            -f ref=ff-scout || echo "dispatch falhou (ver permissões)"
