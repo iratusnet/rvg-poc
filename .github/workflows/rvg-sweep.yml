@@ -1,0 +1,26 @@
+name: rvg-sweep
+on:
+  push:
+    paths:
+      - ".github/workflows/rvg-sweep.yml"
+      - "sweep.sh"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 290
+    steps:
+      - uses: actions/checkout@v4
+      - name: run sweep.sh
+        run: bash sweep.sh
+      - name: summary tail
+        if: always()
+        run: |
+          {
+            echo "## RVG sweep log (tail 60)"
+            echo '```'
+            tail -n 60 /tmp/rvg/sweep.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
