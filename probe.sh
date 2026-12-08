@@ -1,30 +1,33 @@
 #!/usr/bin/env bash
-# Probe v2 - arvore /portal/*wsapi da API EB
+# Probe v3 - matriz de headers/tenant + EB domain pelado + OPTIONS
 set -u
 API="https://api.rotaverdegoias.com.br"
+EB="https://rotaverde.sa-east-1.elasticbeanstalk.com"
 UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-probe(){
-  local u="$1"; shift
+hit(){
+  local label="$1"; shift
   local out
-  out=$(curl -s -o /tmp/pb.txt -w '%{http_code} %{size_download} %{time_total}s' --max-time 15 -A "$UA" "$@" "$u" 2>/dev/null)
-  echo "== $u => $out"
-  head -c 260 /tmp/pb.txt | tr '\n' ' ' ; echo; echo "---"
+  out=$(curl -s -o /tmp/x.txt -w '%{http_code} %{size_download} %{time_total}s' --max-time 12 -A "$UA" "$@" 2>/dev/null)
+  echo "== $label => $out"
+  head -c 170 /tmp/x.txt | tr '\n' ' '; echo; echo "---"
 }
-echo "### HEADERS DE UMA CHAMADA (quem serve o 403?)"
-curl -s -D - -o /dev/null --max-time 15 -A "$UA" "$API/" | head -20
-echo "### ARVORE /portal EXTRAIDA DO DART"
-for p in \
-  "/portal/commons-wsapi/highway/" \
-  "/portal/user-wsapi/highway/" \
-  "/portal/commons-wsapi/user/search-plate?plate=ABC1D23" \
-  "/portal/user-wsapi/account/periods" \
-  "/portal/pay-wsapi/payment/" \
-  "/portal/user-wsapi/place/public/virtual-card/" \
-  "/portal/commons-wsapi/user/search-states" \
-  ; do probe "$API$p"; done
-echo "### MESMA ARVORE COM ORIGIN DO PORTAL ANGULAR"
-probe "$API/portal/user-wsapi/highway/" -H "Origin: https://pedagioeletronico.rotaverdegoias.com.br"
-echo "### COM ACCEPT JSON"
-probe "$API/portal/commons-wsapi/highway/" -H "Accept: application/json"
-echo "### PATHS ALTERNATIVOS (sem /portal)"
-for p in "/commons-wsapi/highway/" "/user-wsapi/highway/" "/highway/" "/api/portal/user-wsapi/highway/"; do probe "$API$p"; done
+BASES=(
+  "/portal/commons-wsapi/highway/"
+  "/portal/user-wsapi/highway/"
+  "/portal/user-wsapi/user/plate"
+  "/portal/commons-wsapi/list-active-highway-alerts"
+  "/list-active-highway-alerts"
+)
+for b in "${BASES[@]}"; do
+  hit "plain $b" "$API$b"
+  hit "X-Instance $b" "$API$b" -H "X-Instance: rotaverde"
+  hit "instance-lc $b" "$API$b" -H "instance: rotaverde"
+  hit "query $b" "$API$b?instance=rotaverde"
+done
+echo "### EB DOMAIN NU (sem custom host)"
+hit "eb-https highway" "$EB/portal/user-wsapi/highway/"
+hit "eb-http highway" "http://rotaverde.sa-east-1.elasticbeanstalk.com/portal/user-wsapi/highway/"
+echo "### OPTIONS PREFLIGHT"
+curl -s -i -X OPTIONS --max-time 12 -A "$UA" -H "Origin: https://pedagioeletronico.rotaverdegoias.com.br" -H "Access-Control-Request-Method: GET" "$API/portal/user-wsapi/highway/" 2>/dev/null | head -14
+echo "### COMBO browser-like (Origin+Referer+Accept)"
+hit "combo $API/portal/user-wsapi/highway/" "$API/portal/user-wsapi/highway/" -H "Origin: https://pedagioeletronico.rotaverdegoias.com.br" -H "Referer: https://pedagioeletronico.rotaverdegoias.com.br/" -H "Accept: application/json"
