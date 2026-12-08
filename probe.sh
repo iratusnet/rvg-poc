@@ -1,31 +1,31 @@
 #!/usr/bin/env bash
-# Probe v4 - o contrato real: api-version 117
+# Probe v5 - o que deixa passar? Matriz de UA/cliente contra search-states (que o archive pegou 200)
 set -u
 API="https://api.rotaverdegoias.com.br"
-UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+B="/portal/commons-wsapi/user/search-states"
 hit(){
   local label="$1"; shift
   local out
-  out=$(curl -s -o /tmp/x.txt -w '%{http_code} %{size_download} %{time_total}s' --max-time 12 -A "$UA" "$@" 2>/dev/null)
+  out=$(curl -s -o /tmp/x.txt -w '%{http_code} %{size_download}' --max-time 12 "$@" 2>/dev/null)
   echo "== $label => $out"
-  head -c 200 /tmp/x.txt | tr '\n' ' '; echo; echo "---"
+  head -c 120 /tmp/x.txt | tr '\n' ' '; echo
 }
-B1="/portal/commons-wsapi/user/search-states"
-B2="/portal/commons-wsapi/highway/"
-B3="/portal/user-wsapi/highway/"
-B4="/portal/user-wsapi/user/plate"
-B5="/portal/commons-wsapi/user/search-plate?plate=ABC1D23"
-hit "v117 states"        "$API$B1" -H "api-version: 117"
-hit "v117 highway-c"     "$API$B2" -H "api-version: 117"
-hit "v117 highway-u"     "$API$B3" -H "api-version: 117"
-hit "v117 plate"         "$API$B4" -H "api-version: 117"
-hit "v117 search-plate"  "$API$B5" -H "api-version: 117"
-hit "v117+X-Api-Version" "$API$B1" -H "X-Api-Version: 117"
-hit "v117+Origin+Ref"    "$API$B3" -H "api-version: 117" -H "Origin: https://pedagioeletronico.rotaverdegoias.com.br" -H "Referer: https://pedagioeletronico.rotaverdegoias.com.br/"
-hit "v117+Instance"      "$API$B3" -H "api-version: 117" -H "X-Instance: rotaverde"
-hit "v999 states (probe)" "$API$B1" -H "api-version: 999"
-echo "### PREFLIGHT com api-version"
-curl -s -i -X OPTIONS --max-time 12 -A "$UA" -H "api-version: 117" -H "Origin: https://pedagioeletronico.rotaverdegoias.com.br" -H "Access-Control-Request-Method: GET" -H "Access-Control-Request-Headers: api-version" "$API$B3" 2>/dev/null | head -16
-echo "### POST login vazio (ver se 403 cai pra 4xx-app)"
-curl -s -o /tmp/x.txt -w 'post-login => %{http_code} %{size_download}\n' --max-time 12 -A "$UA" -X POST -H "api-version: 117" -H "Content-Type: application/json" -d '{}' "$API/portal/commons-wsapi/user/user-app-login"
-head -c 200 /tmp/x.txt; echo
+hit "sem-A (curl default)"   "$API$B"
+hit "ia-archiver"            "$API$B" -A "ia-archiver (Free your information!)"
+hit "ia-archiver2"           "$API$B" -A "ArchiveTeam ArchiveBot/20200101.1"
+hit "wget"                   "$API$B" -A "Wget/1.21.3"
+hit "python-requests"        "$API$B" -A "python-requests/2.31.0"
+hit "go-http"                "$API$B" -A "Go-http-client/2.0"
+hit "java"                   "$API$B" -A "Java/17.0.8"
+hit "browser (controle)"     "$API$B" -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0 Safari/537.36"
+hit "sem-UA-denovo"          "$API$B" -H "User-Agent:"
+echo "### http/1.1 forçado (sem-A)"
+curl -s -o /tmp/x.txt -w 'h1 => %{http_code} %{size_download}\n' --http1.1 --max-time 12 "$API$B"
+head -c 120 /tmp/x.txt; echo
+echo "### mesmo matriz no highway/ (que deu 520 pro archive)"
+hit "hwy sem-A"   "$API/portal/commons-wsapi/highway/"
+hit "hwy ia-arch" "$API/portal/commons-wsapi/highway/" -A "ia-archiver (Free your information!)"
+echo "### alerts + search-plate sem-A"
+hit "alerts" "$API/portal/commons-wsapi/list-active-highway-alerts"
+hit "alerts-u" "$API/portal/user-wsapi/list-active-highway-alerts"
+hit "plate-q" "$API/portal/commons-wsapi/user/search-plate?plate=ABC1D23"
