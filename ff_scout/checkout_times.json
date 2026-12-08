@@ -1,0 +1,404 @@
+{
+ "ts": 1796771005,
+ "origin": "gh-actions",
+ "wall": "open",
+ "plates": {
+  "IXN3E42": {
+   "dono": "Ana Julia Moraes Ballestrin",
+   "cidade": "Caxias do Sul",
+   "count": 6,
+   "total": 6778,
+   "rows": [
+    {
+     "id": 36444820,
+     "t": "2026-11-24T10:10:07.140Z",
+     "due": "2026-12-24",
+     "over": false,
+     "rate": 1150,
+     "fine": 0,
+     "interest": 0,
+     "disc": 116,
+     "osa": ""
+    },
+    {
+     "id": 36503977,
+     "t": "2026-11-25T10:56:10.147Z",
+     "due": "2026-12-28",
+     "over": false,
+     "rate": 1150,
+     "fine": 0,
+     "interest": 0,
+     "disc": 116,
+     "osa": ""
+    },
+    {
+     "id": 36642399,
+     "t": "2026-11-27T16:05:19.340Z",
+     "due": "2026-12-28",
+     "over": false,
+     "rate": 1330,
+     "fine": 0,
+     "interest": 0,
+     "disc": 67,
+     "osa": ""
+    },
+    {
+     "id": 36777738,
+     "t": "2026-11-29T22:55:08.413Z",
+     "due": "2026-12-29",
+     "over": false,
+     "rate": 1330,
+     "fine": 0,
+     "interest": 0,
+     "disc": 67,
+     "osa": ""
+    },
+    {
+     "id": 36907287,
+     "t": "2026-12-02T11:09:15.270Z",
+     "due": "2027-01-01",
+     "over": false,
+     "rate": 1150,
+     "fine": 0,
+     "interest": 0,
+     "disc": 58,
+     "osa": ""
+    },
+    {
+     "id": 36961529,
+     "t": "2026-12-03T11:03:22.280Z",
+     "due": "2027-01-04",
+     "over": false,
+     "rate": 1150,
+     "fine": 0,
+     "interest": 0,
+     "disc": 58,
+     "osa": ""
+    }
+   ],
+   "checkout_status": 201
+  },
+  "IRQ4B16": {
+   "dono": "Rafael Martins",
+   "cidade": "",
+   "count": 4,
+   "total": 4710,
+   "rows": [
+    {
+     "id": 36319588,
+     "t": "2026-11-22T11:36:24.900Z",
+     "due": "2026-12-22",
+     "over": false,
+     "rate": 1330,
+     "fine": 0,
+     "interest": 0,
+     "disc": 67,
+     "osa": ""
+    },
+    {
+     "id": 36321063,
+     "t": "2026-11-22T12:06:42.407Z",
+     "due": "2026-12-22",
+     "over": false,
+     "rate": 1150,
+     "fine": 0,
+     "interest": 0,
+     "disc": 58,
+     "osa": ""
+    },
+    {
+     "id": 36379719,
+     "t": "2026-11-23T08:47:01.440Z",
+     "due": "2026-12-23",
+     "over": false,
+     "rate": 1150,
+     "fine": 0,
+     "interest": 0,
+     "disc": 58,
+     "osa": ""
+    },
+    {
+     "id": 36381827,
+     "t": "2026-11-23T09:16:54.263Z",
+     "due": "2026-12-23",
+     "over": false,
+     "rate": 1330,
+     "fine": 0,
+     "interest": 0,
+     "disc": 67,
+     "osa": ""
+    }
+   ],
+   "checkout_status": 201
+  },
+  "TLG3E95": {
+   "dono": "Adriane Cristina Palavro",
+   "cidade": "Caxias do Sul",
+   "count": 0,
+   "total": 0,
+   "rows": []
+  },
+  "NWT5E64": {
+   "dono": "Gustavo Pires da Silva",
+   "cidade": "Osório",
+   "count": 4,
+   "total": 4625,
+   "rows": [
+    {
+     "id": 35847107,
+     "t": "2026-11-14T09:40:07.563Z",
+     "due": "2026-12-14",
+     "over": false,
+     "rate": 1330,
+     "fine": 0,
+     "interest": 0,
+     "disc": 67,
+     "osa": ""
+    },
+    {
+     "id": 35848376,
+     "t": "2026-11-14T10:07:57.193Z",
+     "due": "2026-12-14",
+     "over": false,
+     "rate": 1060,
+     "fine": 0,
+     "interest": 0,
+     "disc": 53,
+     "osa": ""
+    },
+    {
+     "id": 35884168,
+     "t": "2026-11-14T20:19:00.740Z",
+     "due": "2026-12-14",
+     "over": false,
+     "rate": 1150,
+     "fine": 0,
+     "interest": 0,
+     "disc": 58,
+     "osa": ""
+    },
+    {
+     "id": 35885848,
+     "t": "2026-11-14T20:47:34.740Z",
+     "due": "2026-12-14",
+     "over": false,
+     "rate": 1330,
+     "fine": 0,
+     "interest": 0,
+     "disc": 67,
+     "osa": ""
+    }
+   ],
+   "checkout_status": 201
+  },
+  "IYZ5E99": {
+   "dono": "Luiza (Sitek)",
+   "cidade": "Canoas",
+   "count": 4,
+   "total": 4540,
+   "rows": [
+    {
+     "id": 36900125,
+     "t": "2026-12-02T11:15:42.950Z",
+     "due": "2027-01-01",
+     "over": false,
+     "rate": 1330,
+     "fine": 0,
+     "interest": 0,
+     "disc": 67,
+     "osa": ""
+    },
+    {
+     "id": 36901900,
+     "t": "2026-12-02T12:23:34.210Z",
+     "due": "2027-01-01",
+     "over": false,
+     "rate": 1060,
+     "fine": 0,
+     "interest": 0,
+     "disc": 53,
+     "osa": ""
+    },
+    {
+     "id": 37046990,
+     "t": "2026-12-04T14:29:20.483Z",
+     "due": "2027-01-04",
+     "over": false,
+     "rate": 1060,
+     "fine": 0,
+     "interest": 0,
+     "disc": 53,
+     "osa": ""
+    },
+    {
+     "id": 37054085,
+     "t": "2026-12-04T16:28:43.697Z",
+     "due": "2027-01-04",
+     "over": false,
+     "rate": 1330,
+     "fine": 0,
+     "interest": 0,
+     "disc": 67,
+     "osa": ""
+    }
+   ],
+   "checkout_status": 201
+  },
+  "ISF9D52": {
+   "dono": "Felipe Epifanio de Mello",
+   "cidade": "Bento Gonçalves",
+   "count": 3,
+   "total": 2631,
+   "rows": [
+    {
+     "id": 37093798,
+     "t": "2026-12-05T09:51:37.303Z",
+     "due": "2027-01-04",
+     "over": false,
+     "rate": 920,
+     "fine": 0,
+     "interest": 0,
+     "disc": 46,
+     "osa": ""
+    },
+    {
+     "id": 37221825,
+     "t": "2026-12-07T14:10:48.797Z",
+     "due": "2027-01-06",
+     "over": false,
+     "rate": 920,
+     "fine": 0,
+     "interest": 0,
+     "disc": 46,
+     "osa": ""
+    },
+    {
+     "id": 37223126,
+     "t": "2026-12-07T14:48:13.400Z",
+     "due": "2027-01-06",
+     "over": false,
+     "rate": 930,
+     "fine": 0,
+     "interest": 0,
+     "disc": 47,
+     "osa": ""
+    }
+   ],
+   "checkout_status": 201
+  },
+  "DKS4D43": {
+   "dono": "Shyeimilli Y",
+   "cidade": "Bento Gonçalves",
+   "count": 2,
+   "total": 2390,
+   "rows": [
+    {
+     "id": 36803015,
+     "t": "2026-11-30T12:41:53.413Z",
+     "due": "2026-12-30",
+     "over": false,
+     "rate": 1330,
+     "fine": 0,
+     "interest": 0,
+     "disc": 0,
+     "osa": ""
+    },
+    {
+     "id": 36805357,
+     "t": "2026-11-30T13:09:58.037Z",
+     "due": "2026-12-30",
+     "over": false,
+     "rate": 1060,
+     "fine": 0,
+     "interest": 0,
+     "disc": 0,
+     "osa": ""
+    }
+   ],
+   "checkout_status": 201
+  },
+  "RUG1I74": {
+   "dono": "Herbert Ettore Santos",
+   "cidade": "Maringá",
+   "count": 2,
+   "total": 2348,
+   "rows": [
+    {
+     "id": 2178519,
+     "t": "2024-07-17T21:48:41.180Z",
+     "due": "2024-08-02",
+     "over": true,
+     "rate": 900,
+     "fine": 18,
+     "interest": 257,
+     "disc": 0,
+     "osa": ""
+    },
+    {
+     "id": 2407216,
+     "t": "2024-07-25T17:59:43.227Z",
+     "due": "2024-08-10",
+     "over": true,
+     "rate": 900,
+     "fine": 18,
+     "interest": 255,
+     "disc": 0,
+     "osa": ""
+    }
+   ],
+   "checkout_status": 201
+  },
+  "SIR9D32": {
+   "dono": "Tiago Anchieta",
+   "cidade": "Cachoeirinha",
+   "count": 1,
+   "total": 1142,
+   "rows": [
+    {
+     "id": 8792362,
+     "t": "2025-05-10T09:44:41.257Z",
+     "due": "2025-06-09",
+     "over": true,
+     "rate": 950,
+     "fine": 19,
+     "interest": 173,
+     "disc": 0,
+     "osa": ""
+    }
+   ],
+   "checkout_status": 201
+  },
+  "HIU4J84": {
+   "dono": "Edinara Fortes de Mello",
+   "cidade": "Salto do Jacuí",
+   "count": 1,
+   "total": 1044,
+   "rows": [
+    {
+     "id": 22489979,
+     "t": "2026-03-15T18:42:15.480Z",
+     "due": "2026-04-14",
+     "over": true,
+     "rate": 950,
+     "fine": 19,
+     "interest": 75,
+     "disc": 0,
+     "osa": ""
+    }
+   ],
+   "checkout_status": 201
+  },
+  "RNH0F24": {
+   "dono": "Sheila Cardoso Pereira",
+   "cidade": "São Leopoldo",
+   "count": 0,
+   "total": 0,
+   "rows": []
+  }
+ },
+ "quitou": [
+  "TLG3E95",
+  "RNH0F24"
+ ],
+ "erros": []
+}
