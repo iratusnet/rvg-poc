@@ -1,0 +1,17 @@
+name: rvg-probe
+on:
+  push:
+    paths:
+      - ".github/workflows/rvg-probe.yml"
+      - "probe.sh"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: run probe.sh
+        run: bash probe.sh
