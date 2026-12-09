@@ -63,19 +63,26 @@ wallbreak(){
   [[ "$pi" == "200" ]]
 }
 
-# probe NOME URL -- GET c/ cookie jar; salva corpo em $OUT/r_NOME; loga status+bytes+matches+head300
+# probe NOME URL -- GET c/ cookie jar; salva corpo em $OUT/r_NOME + headers em $OUT/h_NOME;
+# loga status+bytes+x-wp-total+matches+head300; retry x1 em 429/5xx
 probe(){
-  local n="$1" u="$2" code sz
-  code=$(curl -s -b "$OUT/wj.txt" -c "$OUT/wj.txt" -A "$UA" "${HDR[@]}" --max-time 20 \
-       -o "$OUT/r_$n" -w '%{http_code} %{size_download}' "$u" 2>/dev/null)
-  sz="${code##* }"; code="${code%% *}"
+  local n="$1" u="$2" code sz tries xt
+  for tries in 1 2; do
+    code=$(curl -s -L --max-redirs 5 -b "$OUT/wj.txt" -c "$OUT/wj.txt" -A "$UA" "${HDR[@]}" --max-time 20 \
+         -o "$OUT/r_$n" -D "$OUT/h_$n" -w '%{http_code} %{size_download}' "$u" 2>/dev/null)
+    sz="${code##* }"; code="${code%% *}"
+    if [[ "$code" == "429" || "$code" =~ ^5 ]] && (( tries < 2 )); then sleep 2; continue; fi
+    break
+  done
   log "ROUTE $n $u -> $code $sz"
+  xt=$(grep -i '^x-wp-total:' "$OUT/h_$n" 2>/dev/null | head -1 | tr -d '\r')
+  [[ -n "$xt" ]] && log "  hdr| $n $xt"
   if [[ "$code" == "200" ]]; then
     grep -iE 'forms/|\.php|6b17beec|6b181bf0|6b181c03' "$OUT/r_$n" 2>/dev/null | head -5 \
       | cut -c1-300 | sed 's/^/  m| /' | tee -a "$OUT/enum.log"
     head -c 300 "$OUT/r_$n" | sed 's/^/  h| /' | tee -a "$OUT/enum.log"
   fi
-  sleep 0.25
+  sleep 0.5
 }
 
 ROUTES=(
@@ -149,22 +156,22 @@ fi
 
 # ---- contagens uteis p/ o relatorio ----
 if [[ -f "$OUT/r_media100" ]]; then
-  NM=$(grep -o '"id":' "$OUT/r_media100" 2>/dev/null | wc -l)
-  log "media100: itens com id = $NM (esperado ~100 se per_page respeitado; biblioteca total = 295)"
+  NM=$(grep -o '{"id":' "$OUT/r_media100" 2>/dev/null | wc -l)
+  log "media100: itens = $NM (x-wp-total no hdr acima = biblioteca total)"
 fi
-NP=$(grep -o '"id":' "$OUT/r_posts100" 2>/dev/null | wc -l)
-log "posts100: itens com id = $NP"
+NP=$(grep -o '{"id":' "$OUT/r_posts100" 2>/dev/null | wc -l)
+log "posts100: itens = $NP"
 
 # ---- home + ate 2 posts: grep forms/ e elementor/forms no HTML salvo ----
-log "grep forms/ na home: $(grep -c 'forms/' "$OUT/r_home" 2>/dev/null || echo 0) linhas"
+log "grep forms/ na home: $(grep -c 'forms/' "$OUT/r_home" 2>/dev/null || echo 0) | elementor/forms: $(grep -c 'elementor/forms' "$OUT/r_home" 2>/dev/null || echo 0)"
 grep -o 'elementor/forms[^"'"'"' )<]*' "$OUT/r_home" 2>/dev/null | head -5 | sed 's/^/  home-forms| /' | tee -a "$OUT/enum.log"
 NL=0
-grep -oE '"link":"https://[^"]+"' "$OUT/r_posts100" 2>/dev/null | sed 's/"link":"//;s/"$//' | sort -u | head -2 > "$OUT/posts.txt" || true
+grep -oE '"link":"[^"]+"' "$OUT/r_posts100" 2>/dev/null | sed 's/^"link":"//;s/"$//;s/\\\//\//g' | grep '^https://rotaverdegoias' | sort -u | head -2 > "$OUT/posts.txt" || true
 while IFS= read -r pl; do
   [[ -z "$pl" ]] && continue
   NL=$((NL+1))
   probe "post$NL" "$pl"
-  log "post$NL forms/ = $(grep -c 'forms/' "$OUT/r_post$NL" 2>/dev/null || echo 0) linhas"
+  log "post$NL forms/ = $(grep -c 'forms/' "$OUT/r_post$NL" 2>/dev/null || echo 0) | elementor/forms = $(grep -c 'elementor/forms' "$OUT/r_post$NL" 2>/dev/null || echo 0)"
 done < "$OUT/posts.txt"
 
 # ---- nomes vazaram? GET direto: espera 200 + RVG-POC no corpo ----
