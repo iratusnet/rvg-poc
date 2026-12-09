@@ -1,7 +1,7 @@
 {
- "ts": 1796804190,
+ "ts": 1796804818,
  "origin": "gh-actions",
- "scout": "v3.5",
+ "scout": "v3.6",
  "login": 200,
  "wall": "open",
  "tok_len": 387,
@@ -103,9 +103,9 @@
   }
  },
  "epr_open": null,
- "n_debt": 9,
- "sum_total_cents": 30211,
- "rows_n": 27,
+ "n_debt": 0,
+ "sum_total_cents": 0,
+ "rows_n": 0,
  "partial": false,
  "erros": []
 }
