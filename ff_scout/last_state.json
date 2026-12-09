@@ -1,7 +1,7 @@
 {
- "ts": 1796796983,
+ "ts": 1796799397,
  "origin": "gh-actions",
- "scout": "v3.2",
+ "scout": "v3.3",
  "login": 200,
  "wall": "open",
  "tok_len": 387,
@@ -68,9 +68,9 @@
    "body": "{\"statusCode\":401,\"message\":\"Senha inválida\"}"
   }
  },
- "n_debt": 0,
- "sum_total_cents": 0,
- "rows_n": 0,
+ "n_debt": 9,
+ "sum_total_cents": 30211,
+ "rows_n": 27,
  "partial": false,
  "erros": []
 }
