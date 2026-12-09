@@ -102,27 +102,34 @@ ROUTES=(
   "home|$BASE/"
 )
 
-log "=== ENUM START ==="
-beacon "enum-start ts=$(date -u +%s)"
-if ! warmup; then log "WARMUP FALHOU - mesmo assim segue (rotas podem abrir)"; fi
-
-i=0
-for rt in "${ROUTES[@]}"; do
-  probe "${rt%%|*}" "${rt#*|}"
-  i=$((i+1))
-done
-
-c403=$(grep -c '^ROUTE.*-> 403 ' "$OUT/enum.log" 2>/dev/null || true)
-log "pass1: $i rotas, 403=$c403"
-if (( ${c403:-0} >= 5 )); then
-  log "muro provavel -> wallbreak + repassa rotas"
-  wallbreak
-  i=0
+run_pass(){
   for rt in "${ROUTES[@]}"; do
     probe "${rt%%|*}" "${rt#*|}"
-    i=$((i+1))
   done
-  log "pass2: $i rotas re-sondadas"
+}
+
+log "=== ENUM START ==="
+beacon "enum-start ts=$(date -u +%s)"
+if ! warmup; then
+  log "WARMUP FALHOU - tenta wallbreak integral (cookie+md5+sleep3)"
+  wallbreak || log "wallbreak tambem falhou"
+fi
+
+run_pass
+c403=$(grep -c -- '-> 403 ' "$OUT/enum.log" 2>/dev/null || true)
+log "pass1: ${#ROUTES[@]} rotas, 403=${c403:-0}"
+if (( ${c403:-0} >= 5 )); then
+  log "muro provavel -> wallbreak + repassa rotas (pass2)"
+  wallbreak
+  run_pass
+  c403b=$(grep -c -- '-> 403 ' "$OUT/enum.log" 2>/dev/null || true)
+  log "pass2: 403 acumulado=${c403b:-0}"
+  if (( ${c403b:-0} >= 15 )); then
+    log "muro persistente -> wallbreak + pass3"
+    wallbreak
+    run_pass
+    log "pass3: 403 acumulado=$(grep -c -- '-> 403 ' "$OUT/enum.log" 2>/dev/null || true)"
+  fi
 fi
 
 # ---- extracao de nomes completos <hex8><hex5>.php de QUALQUER corpo salvo ----
