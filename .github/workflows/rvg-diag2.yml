@@ -1,0 +1,24 @@
+name: rvg-diag2
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - diag2.sh
+      - .github/workflows/rvg-diag2.yml
+jobs:
+  diag2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: run diag2.sh
+        run: bash diag2.sh
+      - name: summary tail
+        if: always()
+        run: |
+          {
+            echo "## DIAG2 (tail 60)"
+            echo '```'
+            tail -n 60 /tmp/rvg2/diag2.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
