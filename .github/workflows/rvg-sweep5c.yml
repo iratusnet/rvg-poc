@@ -1,0 +1,38 @@
+name: rvg-sweep5c
+on:
+  workflow_dispatch:
+jobs:
+  sweep5c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      matrix:
+        idx: ["0", "1", "2"]
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: run sweep5c.sh
+        run: bash sweep5c.sh "${{ matrix.idx }}"
+      - name: upload dump+log artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s5c-idx-${{ matrix.idx }}
+          path: /tmp/rvgs5/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: summary
+        if: always()
+        run: |
+          {
+            echo "## sweep5c idx-${{ matrix.idx }}"
+            echo '```'
+            tail -n 25 /tmp/rvgs5/s5.log 2>/dev/null || true
+            echo '```'
+            if [[ -f /tmp/rvgs5/rvg_dump_raw.txt ]]; then
+              echo "### dump head (100 linhas)"
+              echo '```'
+              head -n 100 /tmp/rvgs5/rvg_dump_raw.txt 2>/dev/null || true
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
