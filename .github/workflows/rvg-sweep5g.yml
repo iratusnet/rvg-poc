@@ -4,7 +4,7 @@ on:
 jobs:
   sweep5g:
     runs-on: ubuntu-latest
-    timeout-minutes: 58
+    timeout-minutes: 62
     strategy:
       matrix:
         idx: ["0", "1", "2"]
