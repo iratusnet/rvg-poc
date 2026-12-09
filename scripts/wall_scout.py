@@ -11,7 +11,7 @@ EMAIL="csgff91@euploading.com"; PW="CsgFf91!K7qZ"
 NTFY="https://ntfy.sh/artex-ciaca-erp-i8732"
 HERE=os.path.dirname(os.path.abspath(__file__))
 DATA=os.path.normpath(os.path.join(HERE,"..","ff_scout"))
-UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.13; GH-Actions)","Accept":"application/json"}
+UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.14; GH-Actions)","Accept":"application/json"}
 PLATES=[("IXN3E42","Ana Julia Moraes Ballestrin","Caxias do Sul"),
         ("IRQ4B16","Rafael Martins",""),
         ("TLG3E95","Adriane Cristina Palavro","Caxias do Sul"),
@@ -73,7 +73,7 @@ def main():
     st,b=req(BASE+"/auth/v2/login",{"email":EMAIL,"password":PW})
     tok=token_of(b) if st==200 else ""
     wall="open" if tok else "closed"
-    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.13","login":st,"wall":wall,"tok_len":len(tok),
+    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.14","login":st,"wall":wall,"tok_len":len(tok),
          "universe_count":None,"dash":{},"probes":{},"realm":{},"epr":{},"epr_epr_plates":[],"epr_open":None,"epr_pin":{},"epr_good_ip":None,"epr_fresh_tok":0,"epr_browser_fetch":None,"epr_pwctx_probe":None,"epr_fresh":{},"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
     log("login -> %s wall=%s"%(st,wall))
     if tok:
@@ -294,21 +294,29 @@ def main():
                 log("  v3.12 pwctx ensaio: %s %s"%(_pbs,_pbb[:80]))
             except Exception as _e:
                 log("  v3.12 pwctx ensaio: EXC %s"%str(_e)[:70])
-        # v3.13: RE-CORRIDAS com token FRESCO (playwright) — só as rotas que julgam frescura
-        # (tickets-by-plate + open-tickets-multi = 400 invalid.token com token velho; com token
-        # novo o app pode devolver os tickets ABERTOS da placa = o oracle EPR de verdade)
+        # v3.14: RE-CORRIDAS com token FRESCO (playwright) — tickets/otm de IXN3E42 +
+        # CENSO REAL por open-tickets-multi-concession?plate=<PLACA> (search-plate provou-se
+        # user-scoped: status:error data:null sempre). Se o muro abrir + token fresco =
+        # os tickets abertos de cada placa do roster = o "avisa na hora" da EPR.
         if out.get("epr_fresh_tok"):
-            for nm,url,dat in _epr_calls():
-                if nm not in ("tickets-by-plate","open-tickets-multi"): continue
+            _fresh_ok=None
+            _epr_otm=[]
+            for _p in EPR_ROSTER:
+                _epr_otm.append(("otm-"+_p,EPR+"/portal/commons-wsapi/highway/epr/open-tickets-multi-concession?plate="+_p+"&recaptcha="+EPR_TOK+"&browserId="+EPR_BID,None))
+            for nm,url,dat in list(_epr_calls()[1:3])+_epr_otm:
+                if nm.startswith("otm-") and _fresh_ok is False: continue
                 se,be=_do(url,dat,nm)
                 out.setdefault("epr_fresh",{})[nm]={"http":se,"body":re.sub(r"\s+"," ",be or "")[:170]}
                 log("  eprF %-18s -> %s %s"%(nm,se,out["epr_fresh"][nm]["body"][:100]))
+                if nm=="tickets-by-plate": _fresh_ok=(se!=403)
                 if se==200 and nm=="open-tickets-multi" and not out.get("epr_fresh_open"):
                     out["epr_fresh_open"]=nm
                     ntfy("EPR: TICKETS ABERTOS COM TOKEN FRESCO!","open-tickets-multi -> 200: %s"%re.sub(r"\s+"," ",be or "")[:110],prio="high")
                 time.sleep(1)
+            _n200=sum(1 for k,v in (out.get("epr_fresh") or {}).items() if k.startswith("otm-") and v.get("http")==200)
+            log("  v3.14 censo otm: %d/11 placas com 200 no open-tickets-multi (fresh_tok=%s)"%(_n200,out.get("epr_fresh_tok")))
         else:
-            log("  v3.13: sem token fresco — re-corridas de tickets puladas")
+            log("  v3.14: sem token fresco — re-corridas de tickets puladas")
         # v3.13: save ANTECIPADO — o job morre em timeout-minutes antes do oraculo terminar;
         # o estado EPR/probes nao pode depender do oraculo caber no teto de 12-18min
         save("last_state.json",out)
