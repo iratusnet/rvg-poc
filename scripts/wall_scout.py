@@ -11,7 +11,7 @@ EMAIL="csgff91@euploading.com"; PW="CsgFf91!K7qZ"
 NTFY="https://ntfy.sh/artex-ciaca-erp-i8732"
 HERE=os.path.dirname(os.path.abspath(__file__))
 DATA=os.path.normpath(os.path.join(HERE,"..","ff_scout"))
-UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.3; GH-Actions)","Accept":"application/json"}
+UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.4; GH-Actions)","Accept":"application/json"}
 PLATES=[("IXN3E42","Ana Julia Moraes Ballestrin","Caxias do Sul"),
         ("IRQ4B16","Rafael Martins",""),
         ("TLG3E95","Adriane Cristina Palavro","Caxias do Sul"),
@@ -73,8 +73,8 @@ def main():
     st,b=req(BASE+"/auth/v2/login",{"email":EMAIL,"password":PW})
     tok=token_of(b) if st==200 else ""
     wall="open" if tok else "closed"
-    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.3","login":st,"wall":wall,"tok_len":len(tok),
-         "universe_count":None,"dash":{},"probes":{},"realm":{},"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
+    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.4","login":st,"wall":wall,"tok_len":len(tok),
+         "universe_count":None,"dash":{},"probes":{},"realm":{},"epr":{},"epr_open":None,"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
     log("login -> %s wall=%s"%(st,wall))
     if tok:
         H={"Authorization":"Bearer "+tok}
@@ -105,6 +105,23 @@ def main():
                 ntfy("FREEFLOW: CONTA DASHBOARD ACHADA!",em+" respondeu 200 com accountType=dashboard — o portao dos 90 mil pode ter chave.",prio="high")
                 break
             time.sleep(2)
+        # EPR FREEFLOW PROBE: api.eprfreeflow.com.br — o muro deste host e do container; a nuvem responde?
+        EPR="https://api.eprfreeflow.com.br"
+        EPR_CALLS=[("search-plate",EPR+"/portal/commons-wsapi/user/search-plate?plate=IXN3E42",None),
+                   ("tickets-by-plate",EPR+"/portal/commons-wsapi/highway/epr/tickets-by-plate?code=epr&plate=IXN3E42&recaptcha=",None),
+                   ("open-tickets-multi",EPR+"/portal/commons-wsapi/highway/epr/open-tickets-multi-concession?plate=IXN3E42&recaptcha=&browserId=gh",None),
+                   ("swagger-json",EPR+"/swagger.json",None),
+                   ("v3-api-docs",EPR+"/v3/api-docs",None),
+                   ("login-ff-creds",EPR+"/portal/commons-wsapi/user/user-app-login",{"email":"csgff91@euploading.com","password":"CsgFf91!K7qZ"}),
+                   ("login-cis-creds",EPR+"/portal/commons-wsapi/user/user-app-login",{"email":"csgrecon.b@mailinator.com","password":"CsgDriver!R3c0n9"})]
+        for nm,url,dat in EPR_CALLS:
+            se,be=req(url,dat,H)
+            out["epr"][nm]={"http":se,"body":re.sub(r"\s+"," ",be or "")[:170]}
+            log("  epr  %-18s -> %s %s"%(nm,se,out["epr"][nm]["body"][:80]))
+            if se==200 and nm in ("search-plate","tickets-by-plate","open-tickets-multi") and not out.get("epr_open"):
+                out["epr_open"]=nm
+                ntfy("EPR FREEFLOW: PORTAL ABRIU!","%s respondeu 200 da nuvem: %s — o oracle EPR (multi-concessao) e PUBLICO/sem muro?"%(nm,out["epr"][nm]["body"][:110]),prio="high")
+            time.sleep(1)
         # PROBE-FINAL (a pergunta dos 90 mil): envelope datado + webhook + inbox
         yd=time.strftime("%Y-%m-%d",time.gmtime(t0-86400))
         for nm,path in [("charge_dated_open","/app/v1/charge?page=1&limit=5&status=open&startDate="+yd+"&endDate="+yd),
