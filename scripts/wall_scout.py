@@ -11,7 +11,7 @@ EMAIL="csgff91@euploading.com"; PW="CsgFf91!K7qZ"
 NTFY="https://ntfy.sh/artex-ciaca-erp-i8732"
 HERE=os.path.dirname(os.path.abspath(__file__))
 DATA=os.path.normpath(os.path.join(HERE,"..","ff_scout"))
-UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.14; GH-Actions)","Accept":"application/json"}
+UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.15; GH-Actions)","Accept":"application/json"}
 PLATES=[("IXN3E42","Ana Julia Moraes Ballestrin","Caxias do Sul"),
         ("IRQ4B16","Rafael Martins",""),
         ("TLG3E95","Adriane Cristina Palavro","Caxias do Sul"),
@@ -60,10 +60,17 @@ def append_hist(line):
 def token_of(b):
     m=re.search(r'"accessToken"\s*:\s*"([^"]+)"',b or "")
     if m: return m.group(1)
+    m=re.search(r'"jwt"\s*:\s*"([^"]+)"',b or "")
+    if m: return m.group(1)
     j=jl(b) or {}
-    for k in ("accessToken","access_token","token"):
+    for k in ("accessToken","access_token","token","jwt"):
         v=j.get(k)
         if isinstance(v,str) and len(v)>40: return v
+    d=j.get("data")
+    if isinstance(d,dict):
+        for k in ("jwt","token","accessToken","access_token"):
+            v=d.get(k)
+            if isinstance(v,str) and len(v)>40: return v
     return ""
 def main():
     t0=time.time(); prev=load("last_state.json",{}); pw=prev.get("wall")
@@ -73,8 +80,8 @@ def main():
     st,b=req(BASE+"/auth/v2/login",{"email":EMAIL,"password":PW})
     tok=token_of(b) if st==200 else ""
     wall="open" if tok else "closed"
-    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.14","login":st,"wall":wall,"tok_len":len(tok),
-         "universe_count":None,"dash":{},"probes":{},"realm":{},"epr":{},"epr_epr_plates":[],"epr_open":None,"epr_pin":{},"epr_good_ip":None,"epr_fresh_tok":0,"epr_browser_fetch":None,"epr_pwctx_probe":None,"epr_fresh":{},"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
+    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.15","login":st,"wall":wall,"tok_len":len(tok),
+         "universe_count":None,"dash":{},"probes":{},"realm":{},"epr":{},"epr_epr_plates":[],"epr_open":None,"epr_pin":{},"epr_good_ip":None,"epr_fresh_tok":0,"epr_browser_fetch":None,"epr_pwctx_probe":None,"epr_fresh":{},"epr_user":{},"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
     log("login -> %s wall=%s"%(st,wall))
     if tok:
         H={"Authorization":"Bearer "+tok}
@@ -138,11 +145,11 @@ def main():
         # mapear qual responde sem 403 e cravar nela (monkeypatch de getaddrinfo)
         import socket as _sock
         _orig_gai=_sock.getaddrinfo
-        def _pin(url,ip):
+        def _pin(url,ip,hdr=None,dat=None):
             def _ga(host,port,*a,**k):
                 return _orig_gai(ip,port,*a,**k)
             _sock.getaddrinfo=_ga
-            try: return req(url,None,EPRH,timeout=20)
+            try: return req(url,dat,hdr or EPRH,timeout=20)
             finally: _sock.getaddrinfo=_orig_gai
         EPR_IPS=["56.125.247.151","18.229.35.35","54.21.22.79"]
         _probe=EPR+"/portal/commons-wsapi/highway/epr/highway-settings?place=epr"+EPRQ
@@ -175,13 +182,15 @@ def main():
         # v3.13: disparador — good_ip pin primeiro; depois pwctx (cookies reais do browser);
         # senão rodízio pelos 3 IPs; senão curl_cffi; por último urllib no host.
         # 400 do app conta como "passou" (não é 403 = o muro é o ELB, não o app).
-        def _do(url,dat,nm):
+        def _do(url,dat,nm,hdr=None):
+            hh=dict(hdr or EPRH)
+            if dat is not None and "Content-Type" not in hh: hh["Content-Type"]="application/json"
             if good_ip:
-                se,be=_pin(url,good_ip)
+                se,be=_pin(url,good_ip,hdr=hh,dat=dat)
                 if se!=403: return se,be
             if pw_ok:
                 try:
-                    _r2=pwctx.request.fetch(url,headers=EPRH,method=("POST" if dat else "GET"),data=(json.dumps(dat) if dat else None),timeout=20000)
+                    _r2=pwctx.request.fetch(url,headers=hh,method=("POST" if dat else "GET"),data=(json.dumps(dat) if dat else None),timeout=20000)
                     if nm=="highway-settings":
                         try: log("  v3.13 headers (pwctx): "+str(_r2.headers)[:280])
                         except Exception: pass
@@ -190,19 +199,19 @@ def main():
                 except Exception:
                     pass   # cai no rodízio
             for _ip in EPR_IPS:
-                se,be=_pin(url,_ip)
+                se,be=_pin(url,_ip,hdr=hh,dat=dat)
                 if se!=403: return se,be
                 time.sleep(1)
             if cc:
                 try:
-                    _r=cc.request("POST" if dat else "GET",url,headers=EPRH,json=(dat if dat else None),impersonate="chrome",timeout=20)
+                    _r=cc.request("POST" if dat else "GET",url,headers=hh,json=(dat if dat else None),impersonate="chrome",timeout=20)
                     if nm=="highway-settings":
                         try: log("  v3.13 headers: "+str(dict(_r.headers))[:280])
                         except Exception: pass
                     return _r.status_code,(_r.text or "")
                 except Exception as _e:
                     return "EXC",str(_e)[:90]
-            return req(url,dat,EPRH)
+            return req(url,dat,hh)
         # v3.13: PASSADA IMEDIATA — pega a janela AGORA, antes do pip/playwright comerem 3-5min
         if not good_ip:
             EPR_CALLS=[c for c in EPR_CALLS if not c[0].startswith("sp-")]
@@ -317,6 +326,50 @@ def main():
             log("  v3.14 censo otm: %d/11 placas com 200 no open-tickets-multi (fresh_tok=%s)"%(_n200,out.get("epr_fresh_tok")))
         else:
             log("  v3.14: sem token fresco — re-corridas de tickets puladas")
+        # v3.15: BLOCO "TODOS OS CARROS" — login no portal EPR + varredura do user-wsapi:
+        # user (perfil) / user/plate (placas da conta) / user/cellphone (TELEFONES) /
+        # highway/epr/open-tickets-by-user (CENSAL paginado) / url-ticket-extract (extrato
+        # do dia inteiro = todos os tickets) / balance (conta ALP). Gate: só vale tentar se
+        # algo JA passou (good_ip do pin, pwctx ok, ou 200 recente em epr/epr_fresh).
+        out["epr_user"]={}
+        if good_ip or pw_ok or out.get("epr_open") or out.get("epr_fresh_open"):
+            _UH=dict(EPRH); _UH["api-version"]="117"
+            _utok=""
+            for _em,_ep in [(EMAIL,PW),("csgrecon.b@mailinator.com","CsgDriver!R3c0n9")]:
+                _nm="login-"+_em.split("@")[0]
+                se,be=_do(EPR+"/portal/commons-wsapi/user/user-app-login?recaptcha="+EPR_TOK+"&browserId="+EPR_BID,{"email":_em,"password":_ep},_nm,hdr=_UH)
+                out["epr_user"][_nm]={"http":se,"body":re.sub(r"\s+"," ",be or "")[:160]}
+                log("  eprU %-40s -> %s %s"%(_em,se,out["epr_user"][_nm]["body"][:80]))
+                if se==200:
+                    _utok=token_of(be)
+                    if _utok: break
+                time.sleep(1)
+            if _utok:
+                out["epr_user"]["tok_len"]=len(_utok)
+                ntfy("EPR: LOGIN NO PORTAL!","user-app-login 200 — jwt de %d chars; varrendo user-wsapi: placas+telefones+censal+extrato do dia"%len(_utok),prio="high")
+                _bh=dict(_UH); _bh["Authorization"]="Bearer "+_utok
+                _y0=time.strftime("%Y-%m-%d",time.gmtime(t0))
+                _y1=time.strftime("%Y-%m-%d",time.gmtime(t0-86400))
+                for nm,url,dat in [
+                    ("user",EPR+"/portal/user-wsapi/user",None),
+                    ("cellphone",EPR+"/portal/user-wsapi/user/cellphone",None),
+                    ("plates",EPR+"/portal/user-wsapi/user/plate",None),
+                    ("censal",EPR+"/portal/user-wsapi/highway/epr/open-tickets-by-user?code=epr&pagenumber=1&maxresult=50",None),
+                    ("extract",EPR+"/portal/user-wsapi/highway/epr/url-ticket-extract?initial-date="+_y0+"&final-date="+_y0+"&paid=",None),
+                    ("extract-y",EPR+"/portal/user-wsapi/highway/epr/url-ticket-extract?initial-date="+_y1+"&final-date="+_y1+"&paid=",None),
+                    ("balance",EPR+"/portal/user-wsapi/balance",None)]:
+                    se,be=_do(url,dat,nm,hdr=_bh)
+                    out["epr_user"][nm]={"http":se,"body":re.sub(r"\s+"," ",be or "")[:230]}
+                    log("  eprU %-10s -> %s %s"%(nm,se,out["epr_user"][nm]["body"][:100]))
+                    if se==200 and nm=="cellphone":
+                        ntfy("EPR: TELEFONES!","user/cellphone 200: %s"%out["epr_user"][nm]["body"][:110],prio="high")
+                    if se==200 and nm=="censal":
+                        ntfy("EPR: CENSAL POR USUARIO!","open-tickets-by-user 200: %s — todos os tickets da conta, paginado"%out["epr_user"][nm]["body"][:110],prio="high")
+                    time.sleep(1)
+            else:
+                log("  v3.15: portal passou mas login sem jwt — user-wsapi pulado")
+        else:
+            log("  v3.15: muro fechado (good_ip=%s pw_ok=%s) — user-wsapi adiado pro proximo run"%(good_ip,pw_ok))
         # v3.13: save ANTECIPADO — o job morre em timeout-minutes antes do oraculo terminar;
         # o estado EPR/probes nao pode depender do oraculo caber no teto de 12-18min
         save("last_state.json",out)
@@ -434,7 +487,7 @@ def main():
             elif c_now==0 and c_was>0:
                 pararam.append(pl)
         if novos:
-            ntfy("FREEFLOW: COMEÇOU A DEVER (ao vivo)","novas devedoras desde a colheita anterior: "+", ".join(novos)+" — varredura 30min; na hora: python ff_fetch.py PLACA",prio="high")
+            ntfy("FREEFLOW: COMEÇOU A DEVER (ao vivo)","novas devedoras desde a colheita anterior: "+", ".join(novos)+" — varredura 10min; na hora: python ff_fetch.py PLACA",prio="high")
         if pararam:
             ntfy("FREEFLOW: PAROU DE DEVER?","count=0: "+", ".join(pararam)+" — quitação OU suspensão do oráculo (se voltarem com os MESMOS ids = suspensão; ledger real = portal staff).",prio="high")
     log("FIM wall=%s debts=%d rows=%d uni=%s %s"%(wall,out["n_debt"],out["rows_n"],out["universe_count"],dsum))
