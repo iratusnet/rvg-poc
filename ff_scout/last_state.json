@@ -1,5 +1,5 @@
 {
- "ts": 1796791016,
+ "ts": 1796791576,
  "origin": "gh-actions",
  "scout": "v2",
  "login": 200,
@@ -24,9 +24,9 @@
    "body": "{\"message\":\"Acesso ao painel nao permitido a partir deste IP\",\"error\":\"Forbidden\",\"statusCode\":403}"
   }
  },
- "n_debt": 9,
- "sum_total_cents": 30209,
- "rows_n": 27,
+ "n_debt": 0,
+ "sum_total_cents": 0,
+ "rows_n": 0,
  "partial": false,
  "erros": []
 }
