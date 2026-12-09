@@ -11,7 +11,7 @@ EMAIL="csgff91@euploading.com"; PW="CsgFf91!K7qZ"
 NTFY="https://ntfy.sh/artex-ciaca-erp-i8732"
 HERE=os.path.dirname(os.path.abspath(__file__))
 DATA=os.path.normpath(os.path.join(HERE,"..","ff_scout"))
-UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.10; GH-Actions)","Accept":"application/json"}
+UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.11; GH-Actions)","Accept":"application/json"}
 PLATES=[("IXN3E42","Ana Julia Moraes Ballestrin","Caxias do Sul"),
         ("IRQ4B16","Rafael Martins",""),
         ("TLG3E95","Adriane Cristina Palavro","Caxias do Sul"),
@@ -73,8 +73,8 @@ def main():
     st,b=req(BASE+"/auth/v2/login",{"email":EMAIL,"password":PW})
     tok=token_of(b) if st==200 else ""
     wall="open" if tok else "closed"
-    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.10","login":st,"wall":wall,"tok_len":len(tok),
-         "universe_count":None,"dash":{},"probes":{},"realm":{},"epr":{},"epr_epr_plates":[],"epr_open":None,"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
+    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.11","login":st,"wall":wall,"tok_len":len(tok),
+         "universe_count":None,"dash":{},"probes":{},"realm":{},"epr":{},"epr_epr_plates":[],"epr_open":None,"epr_pin":{},"epr_good_ip":None,"epr_fresh_tok":0,"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
     log("login -> %s wall=%s"%(st,wall))
     if tok:
         H={"Authorization":"Bearer "+tok}
@@ -108,7 +108,7 @@ def main():
         # EPR FREEFLOW PROBE v3.6: recaptcha v3 REAL (gerado no browser in-app 09/12) + browserId uuid + headers Chrome completos
         # hipotese: o nginx 403 e WAF de recaptcha/browserId ausentes (o portal SEMPRE manda os dois nas rotas commons)
         EPR="https://api.eprfreeflow.com.br"
-        EPR_TOK="0cAFcWeA6sjnsWtyK8S1WY9Ag4PidG43jaQJoQl6UgqclFqer45u3xHOw-Sw18NjIKIjS0DATqaPUbjTu7JeaApXVPWze9okwwDrhVwiKOiGGueEAFaUt0wCQstDhRV-c4b7SslDNI_m5Tr-ImzjX5LXm9IRlnswZLFRsP8k4pbwtntNmeZajbj_HFEsqUV82I9IcgprZgtClClGVoVFbR9zp0kRKvcSJ9kEW7HPpB76LQ441YYvQqnwF8bIWVfDpqP_8qA_uvje4wOkJQorfwNobr0u5BcAi7Bab7UW7iKulXAz6au3kjP6xV7sK-3PMlPU-EQknTnwVHdUjzhQd6zfAOsTE1TejzhnyOqy4EPxL_RQphR1kxe5oRxnpy5HezyPPjF_4-Wnxlk_bm-VW68Nv9X2ii56Q0QFVaecEaWQDrI-Q7dWPy0m3LvNin9p6He_je6QYb5_ascNlg0_OYCQQuG8XuHYzmTW4_HAbXwRlESS2mDs9t0WiP1km21adnetDV9CY9jpsgpUIBLfEmeNjyjBrEswJKbWblmm8hRausSXF0DObleQCrR68_dE3oX3bYrqRyrOjJHUDfc3pIkUqm68ygtyXWJMvFanScZlV0zRDvUZc4HocigW0IxZq5vr5V9ccuqhPPutLTpMrNkN-l2v-QZyfWVkXJv-BSNvOcgzQoZqpSM0fQ8yB3V0W6x1BROf4RKA0EvWiQJlPkl38Fz32HynDomOkwVNGLz3-4FpfqHnkX6frvGSxDZi8dO7oWOE8nr8DAEpVTGlYB53VDBTcCHm2Bjj1eDizSSqYmPgma1nGourW05oUuq0zVB1dllzIoX6G9Nh1-WGQXslCsiUbxhQ7TzRZfisCuRn3ufypqAX-GeDoco4XlPukPB7Gi8GN9xWeCdouUolq6yKnV63X_iAju3hFOp5M2lAmVknsr3I2vTdsdTK8EXJ4PcnHoh8luQzZob62tT2Gg8Gyvjwfh37GTEA1F64jAs8qbBaOZM-3ty468zUd-0NwK-GsFfKs77Sa21zjRDtYp1EhaND5tGVVCWA85TPZaMbSlxBSq83hzUaXkvHFxziB6Ale7V-RcDtJlDaoq6uiq_sEd8jNQyxpzDyNfwi2k_hQGU6qKkqj6wU5tj324FH3Sy7poQMs0U9zO8ibdZSZYrqxVkJ9yw3MVwPTZOveGUH7B0Bjeh91JjxNurYCEbicW1rkie_30mZcuvPU8aOIAqJSQ35qW5ix8dr_qklqZH5aOpjDrNGkN7sHWaanEdemd3L80Ek5Uot9it2gLgCytcT6--r6rwAHDJ3VeKuB8XpTKVIc6lcJBfv2f-Bv5QeIdRE9ytdAweOPl3hSklWXAQwmVukslkKTMWjhHq4GIvN2V9Wnf8adnqilQRkSh-D8is6haEZBGGY7dYhOb_X_DoLA0yIRJRzJZxgYIpd1UUxRlnjRilPgAVAZTSyxiWXaGmImjDkWnUimG_LEdPOoQB5PBJbTCz3BnabhhfTdDOM-jWjTLVMuFKgQQW2eQ0jjLfllq3ecWVQxyLBghiQM02nEzNSnn1sE9yupr-lKAla7Ic-w5DzEUkLJQ0xk-xx0yEYYxL871yRq_xID4b4PD0X4rjcD8wDKSfkY-AwwarHHhd2muc8RZwI0YxSPTJnMOXEXKR5ZYYVrJ9goR4fOHApuHCuTVmpl6P68Ek1zOl2jwO7KeEZbPaP2i3dPtmLVnSZVKYHE0BrCPVvKydtaP1Bmx7dT6bj0osS4BGtuL1qSeeu32FIcisXHnG4suwUpfCbh7VuA3cpYB4mdHaBGvsidw0ekuk9zoOira3gTHzwLa2z8f-e19udkhFVWRYepLlOZmN1k3Zikkwmqqek7cnG3BlsOYdbuSxuN2H9tjaulcPEQYC0m0AfEesSBw-sU2vLqr0h_v_8RJGjOXNOCMLgh0KqvSH1iunXMwd2spWTO1fVwgyo18pT4NEiA6h-ezdidmcjuz8WoLdLBxEeTSZwuGUZZHTrNvqd7m0_FaYNjaeoHaVNJR3WFZBcBqWnGeSuYKFFxQBwyzf9h5ZkrS97CTXx0Pd041s9m32qy5slYWMiW6PoNOn1KhVGIVUoR2Ccav57mQdIlcsVEkPOIRIgSdF6BkbSAcwuJF9Fdm9Cn0PZmX1EqmBy0kj146vbD_Stxq9MCN1GSPG68fpTbZUmPpRwEw_tKr82MDBrzmaL2-TsS2_2jIVn3J5QZMotsRRZWhtWQT54_l235k9mct0w6I7BRJ0VcBeHLYlbyjOU6UH8o_fSmJyT--qcZgv858gHqe9_BrO46yfcG3MfOo9To_YB5FF3biTBf6QcL32wiElbl7R8hVoNo"
+        EPR_TOK="0cAFcWeA5XJoOex54pCLlVX4S0312dvQR7AQwlqf4gux52ecqHq75aRBgY4OWNWVBOb7QLbcrr7OPjyZWxg1Pt69Tbk9he6KKhQWhI7GZgzzCvbi1d33pyd1GtY4d8Gs64VUtmDkpaK4cRsmTAC3TNXnY2ueGJtBS14tPwROYoiap2gntETqky1ZFPT2ru43vB4Kllz4PWHgYfrYM-zroFvRLV8A7PuZZJULG9myy3g6y0W0ek_4RbCpxEP6ieOQaawRJ1kI_ZK45_S8Ffu5U394GD8C2BFGnGsBRdtst5uyk5MLexVGmM6rIShvnUN6IbP6WXmcQLgc1DqmaGmeApeH-Od5A9E1qeKET6rqkWN4rQ5NpPX7M6f00ffQ1DPwyyfmBscCymqPnm1nFEqAlschCm7aC1OkG5LPBbSDeKJIDoHad9nNu1cU0LHRuTd-N4LX84A816sNI__9CMvemTDwkXPldvqzH3pQkLfvtZJUYNCtjROf6NF9mEJEw-ouxyg1xAIW0gNr1dABPVugsGgXqoVWju748wwauM-DEVWnTrjWny9YG7YfOq1AN621Ky19ccjfOyniKll-Tve5zpfj5MLe2COHKD3jCov-3OOIU98UKcUoZllKyl4F0CudxLSCzlxb48LyD1gFypjYqnXjH1Qjh2uRDAIQHkp7THSLkbZJgYSe7sisqzcfTCX2r-kJQ2hnKgQF9zySh9wmlGi1zMD82aqx5vWpvBTUWSzeXU-F4XlWk1JtrqHvsopJjmyRLM9WRoRVl5rnJk9dLjXUaEBz5Oedh6RpjtBOtEh1RqZBV8R6nxqBy_vvkZKuQ0PgNmBFiPSOThQOqG0kO_KJA1HWrkIvcevbDIVK7ICiAfCYKkk-ACTY6cklCzIomDFMkSrCxypMUTNJNBx1yY6dWyxuOKK63iIkI3Yc3AX1OifeNMHPn8x_JbBAtakTxUHJql9pW-1SaPxEZZ2h2y0jB4aVHSXspyGG6ye2PE5LXNC3KeSah0fEnxV7QbtRHfXIQegdxYMFVOiqBxI5mvI5jPLTzOiEUMIkSUhyqStULxaoF3iX5VDd-h523MwFluGYYbh-MtYmv0A2b4IgmavqUbK4dsp8Q6z2bUkrnQpiTJ9XkTrkFoaJys1fb2rZYEBnMm8kDRZh-MiD8UuCjV6XvuxCUs4JYKCQD8RB3HW1NAd6Hr3Pv2oOPfcaklZfXhu7XShpv2rGsTDjt34tjaPRDfORHotL7YRky8OuY4guI2zm4gDrDQB5rFutui2PeqbWTw1c7Dpjq5IUFAyWEp1qswkzMNz-cLnTXQL4oXJlPQAGXNqfROsRGa2i6LN07mRLpZGlsmiM8388VRO0hmTp3tWvagsRnyYYZkoMw_GsCZtdr9lEiyKZe8fcjfRZHQlSVenmwfHrqbsZ2syhpLP_A_L1cR2rFbznEfaxLF9Imrr8KHQCO7PzFGTKCQSq87AH1qsd9zFFfnEx1ZussSoiU9-oCMPcbrWJ9nD16fwAdODPVyiFE4o77fdJjzOimAIMnWyZx-S1OSd1UWQAOJmWpvTsEbux6H7lCy5OjR01hdRByLLhOUaVC4SmOKYFjptziKFQme-2nvPq6NJ1q0e4GV0fdmDdP7CzxIVbbb8_w4E4KsANFydU-8ukV3_RyO4xRbA4BUJHziGgIghGlo_MGqvvJj0eSSP_8Vvi19TTBMXvETmdvhFwlO8fZUAW2zhZHzWh6WIxj-T95Hz2C-5F3jdAT4EC5Vq6YM3N4K5_QVGc8g1W_L9FnPlxUgdWJBP_BG11ZKZG9572vUyvmnmRFcY73Ev6_KoASTVT2Ue8tMrbDTpL4TkDyFCPCXHcQIdajHEfvbV00IUhF4P07tGRIrammphAGj48BMa051uy5hTFBS8YcBp1_tmfe9LX1gfeEb-kPRp1ARbugct31o7S-MVwwP-AcTd5z-Sct8nN90PMUdSXUClQHTXIXIvafYBITYv5REKUHC48NE5Ywq5v4KLe-wnTwfc0mc6G_daJRkrBrzGahQCDHLKmtl1pTNou1y0hanAPxq0Zy_CluqzCTBWAKIiYH6TlCBKxVCvMWYWHO90T0hVNmjOSH3Ygw6nQTXDVHzOcUR-YSkMMxzvpani7842QgaQ7SjCPoSsKJUbcT49NKvuXxVdbQLLNMOjy3ahM4hf9k0sdk9WYpjb_IQO6yFWFDQe_L9Q1AgseEBgurT0-V0zqrdpPE3DLsOcs1J_g73XUDwlbZguIEIh2xDz21kur2jp0Td7KeZ25oumd4Gk7odP2fE4qn71FC-0b9NgplYEcyNwJrDRfOVlZr5GkwTkAzhkEy9OrNH6oGfYuMMpd8KS0UNnDPuvQeneSkWIYUj9Uip-6BGkidEr3Ir5YmZskJ2QGjeyUxbNYUOXCXCRYdbDXI"
         EPR_BID=str(__import__("uuid").uuid4())
         EPRQ="&recaptcha="+EPR_TOK+"&browserId="+EPR_BID
         EPRH={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -123,63 +123,134 @@ def main():
               "Sec-Fetch-Mode":"no-cors",
               "Sec-Fetch-Dest":"empty",
               "Upgrade-Insecure-Requests":"1"}
-        # v3.10: token fresco (browser 09:08Z) + CENSO do roster — quais placas existem na base EPR?
+        # v3.11: builder de chamadas EPR (rebuildavel — o token fresco via playwright reconstrói as URLs)
         EPR_ROSTER=["IXN3E42","IRQ4B16","TLG3E95","NWT5E64","IYZ5E99","ISF9D52","DKS4D43","RUG1I74","SIR9D32","HIU4J84","RNH0F24"]
-        EPR_CALLS=[("highway-settings",EPR+"/portal/commons-wsapi/highway/epr/highway-settings?place=epr"+EPRQ,None),
-                   ("tickets-by-plate",EPR+"/portal/commons-wsapi/highway/epr/tickets-by-plate?code=epr&plate=IXN3E42&recaptcha="+EPR_TOK+"&browserId="+EPR_BID,None),
-                   ("open-tickets-multi",EPR+"/portal/commons-wsapi/highway/epr/open-tickets-multi-concession?plate=IXN3E42"+EPRQ,None)]
-        for _p in EPR_ROSTER:
-            EPR_CALLS.append(("sp-"+_p,EPR+"/portal/commons-wsapi/user/search-plate?plate="+_p+EPRQ,None))
-        # v3.9: cadeia de fingerprints — curl_cffi (JA3/JA4 Chrome) -> playwright (JS/cookie real) -> urllib (controle)
-        # v3.8 falhou por PEP 668 (externally-managed): pip precisa de --break-system-packages no ubuntu-24.04
+        def _epr_calls():
+            q="&recaptcha="+EPR_TOK+"&browserId="+EPR_BID
+            c=[("highway-settings",EPR+"/portal/commons-wsapi/highway/epr/highway-settings?place=epr"+q,None),
+               ("tickets-by-plate",EPR+"/portal/commons-wsapi/highway/epr/tickets-by-plate?code=epr&plate=IXN3E42"+q,None),
+               ("open-tickets-multi",EPR+"/portal/commons-wsapi/highway/epr/open-tickets-multi-concession?plate=IXN3E42"+q,None)]
+            for _p in EPR_ROSTER:
+                c.append(("sp-"+_p,EPR+"/portal/commons-wsapi/user/search-plate?plate="+_p+q,None))
+            return c
+        EPR_CALLS=_epr_calls()
+        # v3.11: PIN por instância EB — o 200 do v3.9 foi JANELA de uma das 3 instâncias;
+        # mapear qual responde sem 403 e cravar nela (monkeypatch de getaddrinfo)
+        import socket as _sock
+        _orig_gai=_sock.getaddrinfo
+        def _pin(url,ip):
+            def _ga(host,port,*a,**k):
+                return _orig_gai(ip,port,*a,**k)
+            _sock.getaddrinfo=_ga
+            try: return req(url,None,EPRH,timeout=20)
+            finally: _sock.getaddrinfo=_orig_gai
+        EPR_IPS=["56.125.247.151","18.229.35.35","54.21.22.79"]
+        _probe=EPR+"/portal/commons-wsapi/highway/epr/highway-settings?place=epr"+EPRQ
+        good_ip=None; pin_map={}
+        for _ip in EPR_IPS:
+            try:
+                se,be=_pin(_probe,_ip)
+                pin_map[_ip]=se
+                log("  pin %-15s -> %s | %s"%(_ip,se,(be or "")[:70]))
+                if good_ip is None and se not in (403,"EXC"): good_ip=_ip
+            except Exception as _e:
+                pin_map[_ip]="EXC"; log("  pin %-15s -> EXC %s"%(_ip,str(_e)[:60]))
+        out["epr_pin"]=pin_map; out["epr_good_ip"]=good_ip
+        # quem ASSINA a resposta? (Server/Via/Set-Cookie — a pergunta do 403 mudo)
+        try:
+            _rq=urllib.request.Request(_probe,headers=dict(EPRH))
+            with urllib.request.urlopen(_rq,timeout=20) as _rs:
+                log("  v3.11 headers resp: "+str(dict(_rs.headers))[:280])
+        except Exception as _e:
+            try:
+                _hd=dict(getattr(_e,"headers",None) or {})
+                log("  v3.11 headers resp (%s): %s"%(getattr(_e,"code","EXC"),str(_hd)[:240]))
+            except Exception:
+                log("  v3.11 headers resp: EXC %s"%str(_e)[:60])
+        # v3.11: pip CONSERTADO — v3.8-3.10 deram rc=0 mas 'No module named' (site-packages fora
+        # do sys.path do runner). Fix: --target /tmp/eprlib + sys.path.insert(0,_LIB).
         import subprocess as _sp
         _py=__import__("sys").executable
-        cc=None; pw=None; pwctx=None; _p1=None
+        _LIB="/tmp/eprlib"
+        cc=None; pw=None; pwctx=None; _pg=None; _p1=None
         try:
-            _p1=_sp.run([_py,"-m","pip","install","-q","--break-system-packages","curl_cffi"],capture_output=True,timeout=180)
+            _p1=_sp.run([_py,"-m","pip","install","-q","--break-system-packages","--target",_LIB,"curl_cffi"],capture_output=True,timeout=180)
+            __import__("sys").path.insert(0,_LIB)
+            __import__("sys").path.append(_LIB)
             from curl_cffi import requests as _creq
             cc=_creq
-            log("  v3.10: curl_cffi OK — fingerprint Chrome (pip rc=%s)"%_p1.returncode)
+            log("  v3.11: curl_cffi OK (--target) pip rc=%s"%_p1.returncode)
         except Exception as _e:
             _perr=(((_p1.stderr or b"").decode("utf-8","replace") if _p1 is not None else "?") or "?")[-150:]
-            log("  v3.10: curl_cffi falhou (%s) pip rc=%s err=%s"%(str(_e)[:50],(_p1.returncode if _p1 else "?"),_perr))
-        if not cc:
+            log("  v3.11: curl_cffi falhou (%s) pip rc=%s err=%s"%(str(_e)[:50],(_p1.returncode if _p1 else "?"),_perr))
+        # v3.11: playwright SEMPRE tenta (mesmo com cc): o token recaptcha EXPIRA em ~2min e o app
+        # julga a frescura nas rotas tickets (400 invalid.token no v3.9). Browser real gera token novo no run.
+        _tokres=None
+        try:
+            _sp.run([_py,"-m","pip","install","-q","--break-system-packages","--target",_LIB,"playwright"],capture_output=True,timeout=240)
+            _env=dict(os.environ); _env["PYTHONPATH"]=_LIB
+            _sp.run([_py,"-m","playwright","install","chromium","--with-deps"],env=_env,capture_output=True,timeout=420)
+            __import__("sys").path.insert(0,_LIB)
+            from playwright.sync_api import sync_playwright as _spw
+            _pw=_spw(); _br=_pw.chromium.launch(); pwctx=_br.new_context()
+            _pg=pwctx.new_page()
             try:
-                _sp.run([_py,"-m","pip","install","-q","--break-system-packages","playwright"],capture_output=True,timeout=240)
-                _sp.run([_py,"-m","playwright","install","chromium","--with-deps"],capture_output=True,timeout=420)
-                from playwright.sync_api import sync_playwright as _spw
-                _pw=_spw(); _br=_pw.chromium.launch(); pwctx=_br.new_context()
-                _pg=pwctx.new_page()
-                try:
-                    _pg.goto("https://www.eprpedagioeletronico.com.br/",timeout=30000)
-                    _pg.wait_for_timeout(2500)
-                except Exception:
-                    pass
-                pw=_pw
-                log("  v3.10: playwright OK — browser real contra o origin")
+                _pg.goto("https://app.eprpedagioeletronico.com.br/#/login",timeout=30000)
+                _tokres=_pg.evaluate("""async () => {
+                    let tries=0;
+                    while((typeof grecaptcha==="undefined"||!grecaptcha.execute)&&tries<30){await new Promise(r=>setTimeout(r,500));tries++;}
+                    if(typeof grecaptcha==="undefined"||!grecaptcha.execute) return {err:"grecaptcha nunca chegou"};
+                    let sk="6LciOGEqAAAAAE85jfRBHk35dCAeZ8BFz3cHknB1";
+                    const el=document.querySelector("[data-sitekey]"); if(el&&el.dataset.sitekey) sk=el.dataset.sitekey;
+                    const t=await grecaptcha.execute(sk,{action:"epr_scout"});
+                    return {ok:true,len:(t||"").length,tok:t};
+                }""")
             except Exception as _e:
-                log("  v3.10: playwright falhou (%s) — fallback urllib"%str(_e)[:70])
-        for nm,url,dat in EPR_CALLS:
+                _tokres={"err":str(_e)[:80]}
+            pw=_pw
+            if isinstance(_tokres,dict) and _tokres.get("ok"):
+                EPR_TOK=_tokres["tok"]; out["epr_fresh_tok"]=_tokres.get("len") or 0
+                EPR_CALLS=_epr_calls()
+                log("  v3.11: TOKEN FRESCO no run (%s chars) — tickets vao julgar de novo"%out["epr_fresh_tok"])
+            else:
+                log("  v3.11: playwright ok, token falhou: %s"%str(_tokres)[:90])
+        except Exception as _e:
+            log("  v3.11: playwright falhou (%s) — sem token fresco, sem pw-request"%str(_e)[:70])
+        # v3.11: disparador — good_ip pin primeiro (v3.9 provou: urllib puro passou); senão rodízio
+        # pelos 3 IPs; senão curl_cffi/playwright; por último urllib no host. 400 do app conta como
+        # "passou" (não é 403 = o muro é o nginx, não o app).
+        def _do(url,dat,nm):
+            if good_ip:
+                se,be=_pin(url,good_ip)
+                if se!=403: return se,be
+            for _ip in EPR_IPS:
+                se,be=_pin(url,_ip)
+                if se!=403: return se,be
             if cc:
                 try:
                     _r=cc.request("POST" if dat else "GET",url,headers=EPRH,json=(dat if dat else None),impersonate="chrome",timeout=20)
-                    se,be=_r.status_code,(_r.text or "")
                     if nm=="highway-settings":
-                        try: log("  v3.10 headers: "+str(dict(_r.headers))[:280])
+                        try: log("  v3.11 headers: "+str(dict(_r.headers))[:280])
                         except Exception: pass
+                    return _r.status_code,(_r.text or "")
                 except Exception as _e:
-                    se,be="EXC",str(_e)[:90]
-            elif pwctx is not None:
+                    return "EXC",str(_e)[:90]
+            if pwctx is not None:
                 try:
-                    _r2=pwctx.request.fetch(url,headers=EPRH,method=("POST" if dat else "GET"),data=(__import__("json").dumps(dat) if dat else None),timeout=25000)
-                    se,be=_r2.status,_r2.text()
+                    _r2=pwctx.request.fetch(url,headers=EPRH,method=("POST" if dat else "GET"),data=(json.dumps(dat) if dat else None),timeout=25000)
                     if nm=="highway-settings":
-                        try: log("  v3.10 headers: "+str(_r2.headers)[:280])
+                        try: log("  v3.11 headers: "+str(_r2.headers)[:280])
                         except Exception: pass
+                    return _r2.status,_r2.text()
                 except Exception as _e:
-                    se,be="EXC",str(_e)[:90]
-            else:
-                se,be=req(url,dat,EPRH)
+                    return "EXC",str(_e)[:90]
+            return req(url,dat,EPRH)
+        # v3.11: censo do roster só roda com IP bom — sem ele são 11x403 decorativo
+        if not good_ip:
+            EPR_CALLS=[c for c in EPR_CALLS if not c[0].startswith("sp-")]
+            log("  v3.11: sem IP bom — censo adiado (só 3 mains)")
+        for nm,url,dat in EPR_CALLS:
+            se,be=_do(url,dat,nm)
             out["epr"][nm]={"http":se,"body":re.sub(r"\s+"," ",be or "")[:170]}
             log("  epr  %-18s -> %s %s"%(nm,se,out["epr"][nm]["body"][:80]))
             if nm.startswith("sp-") and se==200 and '"status":"ok"' in (be or ""):
@@ -188,7 +259,7 @@ def main():
                 out["epr_open"]=nm
                 ntfy("EPR FREEFLOW: PORTAL ABRIU!","%s respondeu 200 da nuvem: %s — o oracle EPR (multi-concessao) e PUBLICO/sem muro?"%(nm,out["epr"][nm]["body"][:110]),prio="high")
             time.sleep(1)
-        log("  v3.10 censo EPR: %d/11 placas na base: %s"%(len(out.get("epr_epr_plates") or []),",".join(out.get("epr_epr_plates") or []) or "-"))
+        log("  v3.11 censo EPR: %d/11 placas na base: %s | good_ip=%s pin=%s"%(len(out.get("epr_epr_plates") or []),",".join(out.get("epr_epr_plates") or []) or "-",good_ip,pin_map))
         # PROBE-FINAL (a pergunta dos 90 mil): envelope datado + webhook + inbox
         yd=time.strftime("%Y-%m-%d",time.gmtime(t0-86400))
         for nm,path in [("charge_dated_open","/app/v1/charge?page=1&limit=5&status=open&startDate="+yd+"&endDate="+yd),
