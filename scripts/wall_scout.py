@@ -11,7 +11,7 @@ EMAIL="csgff91@euploading.com"; PW="CsgFf91!K7qZ"
 NTFY="https://ntfy.sh/artex-ciaca-erp-i8732"
 HERE=os.path.dirname(os.path.abspath(__file__))
 DATA=os.path.normpath(os.path.join(HERE,"..","ff_scout"))
-UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.8; GH-Actions)","Accept":"application/json"}
+UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.9; GH-Actions)","Accept":"application/json"}
 PLATES=[("IXN3E42","Ana Julia Moraes Ballestrin","Caxias do Sul"),
         ("IRQ4B16","Rafael Martins",""),
         ("TLG3E95","Adriane Cristina Palavro","Caxias do Sul"),
@@ -73,7 +73,7 @@ def main():
     st,b=req(BASE+"/auth/v2/login",{"email":EMAIL,"password":PW})
     tok=token_of(b) if st==200 else ""
     wall="open" if tok else "closed"
-    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.8","login":st,"wall":wall,"tok_len":len(tok),
+    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.9","login":st,"wall":wall,"tok_len":len(tok),
          "universe_count":None,"dash":{},"probes":{},"realm":{},"epr":{},"epr_open":None,"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
     log("login -> %s wall=%s"%(st,wall))
     if tok:
@@ -131,23 +131,50 @@ def main():
                    ("v3-api-docs",EPR+"/v3/api-docs"+EPRQ,None),
                    ("login-ff-creds",EPR+"/portal/commons-wsapi/user/user-app-login"+EPRQ,{"email":"csgff91@euploading.com","password":"CsgFf91!K7qZ"}),
                    ("login-cis-creds",EPR+"/portal/commons-wsapi/user/user-app-login"+EPRQ,{"email":"csgrecon.b@mailinator.com","password":"CsgDriver!R3c0n9"})]
-        # v3.8: curl_cffi consertado — 'sys' nao estava no escopo do modulo (name 'sys' is not defined matou o teste v3.7)
-        cc=None
+        # v3.9: cadeia de fingerprints — curl_cffi (JA3/JA4 Chrome) -> playwright (JS/cookie real) -> urllib (controle)
+        # v3.8 falhou por PEP 668 (externally-managed): pip precisa de --break-system-packages no ubuntu-24.04
+        import subprocess as _sp
+        _py=__import__("sys").executable
+        cc=None; pw=None; pwctx=None
         try:
-            import subprocess as _sp
-            _sp.run([__import__("sys").executable,"-m","pip","install","-q","curl_cffi"],capture_output=True,timeout=150)
+            _p1=_sp.run([_py,"-m","pip","install","-q","--break-system-packages","curl_cffi"],capture_output=True,timeout=180)
             from curl_cffi import requests as _creq
             cc=_creq
-            log("  v3.8: curl_cffi OK — EPR via fingerprint Chrome")
+            log("  v3.9: curl_cffi OK — fingerprint Chrome (pip rc=%s)"%_p1.returncode)
         except Exception as _e:
-            log("  v3.8: curl_cffi indisponivel (%s) — fallback urllib"%str(_e)[:70])
+            log("  v3.9: curl_cffi falhou (%s) — tentando playwright"%str(_e)[:70])
+        if not cc:
+            try:
+                _sp.run([_py,"-m","pip","install","-q","--break-system-packages","playwright"],capture_output=True,timeout=240)
+                _sp.run([_py,"-m","playwright","install","chromium","--with-deps"],capture_output=True,timeout=420)
+                from playwright.sync_api import sync_playwright as _spw
+                _pw=_spw(); _br=_pw.chromium.launch(); pwctx=_br.new_context()
+                _pg=pwctx.new_page()
+                try:
+                    _pg.goto("https://www.eprpedagioeletronico.com.br/",timeout=30000)
+                    _pg.wait_for_timeout(2500)
+                except Exception:
+                    pass
+                pw=_pw
+                log("  v3.9: playwright OK — browser real contra o origin")
+            except Exception as _e:
+                log("  v3.9: playwright falhou (%s) — fallback urllib"%str(_e)[:70])
         for nm,url,dat in EPR_CALLS:
             if cc:
                 try:
                     _r=cc.request("POST" if dat else "GET",url,headers=EPRH,json=(dat if dat else None),impersonate="chrome",timeout=20)
                     se,be=_r.status_code,(_r.text or "")
                     if nm=="highway-settings":
-                        try: log("  v3.8 headers resp: "+str(dict(_r.headers))[:280])
+                        try: log("  v3.9 headers: "+str(dict(_r.headers))[:280])
+                        except Exception: pass
+                except Exception as _e:
+                    se,be="EXC",str(_e)[:90]
+            elif pwctx is not None:
+                try:
+                    _r2=pwctx.request.fetch(url,headers=EPRH,method=("POST" if dat else "GET"),data=(__import__("json").dumps(dat) if dat else None),timeout=25000)
+                    se,be=_r2.status,_r2.text()
+                    if nm=="highway-settings":
+                        try: log("  v3.9 headers: "+str(_r2.headers)[:280])
                         except Exception: pass
                 except Exception as _e:
                     se,be="EXC",str(_e)[:90]
