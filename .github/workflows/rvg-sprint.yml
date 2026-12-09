@@ -1,0 +1,20 @@
+name: rvg-sprint
+on:
+  workflow_dispatch:
+jobs:
+  sprint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - name: run sprint.sh
+        run: bash sprint.sh
+      - name: summary tail
+        if: always()
+        run: |
+          {
+            echo "## RVG SPRINT (tail 50)"
+            echo '```'
+            tail -n 50 /tmp/rvg/sweep.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
