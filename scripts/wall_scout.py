@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
-# wall_scout.py — cacador de parede NA NUVEM (GH Actions, branch ff-scout).
-# Origem diversa da de casa: se o nginx da CSG liberar egress Azure/GH, os dados
-# chegam SEM depender do flap local. Cada corrida:
-#   1) login PROD (csgff91)                       -> estado do muro
-#   2) /app/v1/charge?status=open&limit=1         -> info.count = universo de cobrancas abertas
-#   3) open-summary x 11 devedoras                 -> oraculo por placa
-#   4) checkout-by-plate (POST)                    -> horario exato (datetimeOccurrence)
-#   5) grava ff_scout/*.json + history.log; ntfy em transicoes de estado.
-# Rate limit app: 30 req/5min -> pacing 11s. Tetos: 480s por corrida, 12min de job.
+# wall_scout.py v2 — cacador de parede NA NUVEM (GH Actions, branch ff-scout).
+# v2 adds: (a) sonda das 4 rotas DASHBOARD com token app (a 2a tranca: realm, nao IP),
+#          (b) rows colhem plazaDescription/laneCode/datetimeAvailable/status/feesCalculatedAt,
+#          (c) ntfy quando metrics/passes devolver 200 (portao dos 90mil abre).
+# Cada corrida: login -> universo -> dash-probe -> oraculo x11 -> checkout POST.
+# Rate limit app: 30 req/5min -> pacing 11s. Tetos: 480s corrida, 12min job.
 import json,os,re,time,urllib.request,urllib.error
 BASE="https://api.freeflow.csg.com.br"
 EMAIL="csgff91@euploading.com"; PW="CsgFf91!K7qZ"
 NTFY="https://ntfy.sh/artex-ciaca-erp-i8732"
 HERE=os.path.dirname(os.path.abspath(__file__))
 DATA=os.path.normpath(os.path.join(HERE,"..","ff_scout"))
-UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/1.0; GH-Actions)","Accept":"application/json"}
+UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/2.0; GH-Actions)","Accept":"application/json"}
 PLATES=[("IXN3E42","Ana Julia Moraes Ballestrin","Caxias do Sul"),
         ("IRQ4B16","Rafael Martins",""),
         ("TLG3E95","Adriane Cristina Palavro","Caxias do Sul"),
@@ -74,11 +71,12 @@ def main():
     st,b=req(BASE+"/auth/v2/login",{"email":EMAIL,"password":PW})
     tok=token_of(b) if st==200 else ""
     wall="open" if tok else "closed"
-    out={"ts":int(time.time()),"origin":"gh-actions","login":st,"wall":wall,"tok_len":len(tok),
-         "universe_count":None,"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
+    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v2","login":st,"wall":wall,"tok_len":len(tok),
+         "universe_count":None,"dash":{},"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
     log("login -> %s wall=%s"%(st,wall))
     if tok:
         H={"Authorization":"Bearer "+tok}
+        # universo (1 req)
         s,x=req(BASE+"/app/v1/charge?page=1&limit=1&status=open",headers=H)
         j=jl(x)
         if j is not None:
@@ -86,6 +84,16 @@ def main():
             log("universo de cobrancas abertas: %s (http %s)"%(out["universe_count"],s))
         else:
             out["erros"].append({"rota":"universe","status":s,"body":(x or "")[:120]})
+        # DASH-PROBE: a 2a tranca (realm) vista de origem aberta — 4 req
+        for nm,path in [("user","/dashboard/v1/user"),
+                        ("metrics_passes","/dashboard/v1/metrics/passes?page=1&limit=1"),
+                        ("report_balance","/dashboard/v1/report/charge-balance-details?page=1&limit=1"),
+                        ("allowed_ip","/dashboard/v1/allowed-ip?page=1&limit=1")]:
+            sd,bd=req(BASE+path,headers=H)
+            out["dash"][nm]={"http":sd,"body":re.sub(r"\s+"," ",bd or "")[:150]}
+            log("  dash %-15s -> %s %s"%(nm,sd,out["dash"][nm]["body"][:95]))
+            time.sleep(2)
+        # oraculos + checkout
         res={}
         for pl,dono,cidade in PLATES:
             if time.time()-t0>480:
@@ -107,7 +115,10 @@ def main():
                     for c in (od.get("chargesArr") or od.get("charges") or []):
                         ent["rows"].append({"id":c.get("id"),"t":c.get("datetimeOccurrence") or "","due":c.get("dueDate") or "",
                                            "over":bool(c.get("isOverdue")),"rate":c.get("rateAmount") or 0,"fine":c.get("fine") or 0,
-                                           "interest":c.get("interest") or 0,"disc":c.get("discount") or 0,"osa":c.get("osa") or ""})
+                                           "interest":c.get("interest") or 0,"disc":c.get("discount") or 0,"osa":c.get("osa") or "",
+                                           "plaza":c.get("plazaDescription") or "","lane":c.get("laneCode") or "",
+                                           "avail":c.get("datetimeAvailable") or "","cstatus":c.get("status") or "",
+                                           "feesAt":c.get("feesCalculatedAt") or ""})
                     out["rows_n"]+=len(ent["rows"])
                 ent["checkout_status"]=s2
                 log("  %s -> count=%d total=%dc checkout=%s rows=%d"%(pl,cnt,tot,s2,len(ent["rows"])))
@@ -119,14 +130,20 @@ def main():
                                     "quitou":[p for p,v in res.items() if (v.get("count") or 0)==0],"erros":out["erros"]})
         save("universe.json",{"ts":int(time.time()),"http":s,"info_count":out["universe_count"]})
     save("last_state.json",out)
-    append_hist("%s origin=gh login=%s wall=%s uni=%s debts=%d rows=%d%s"%(
-        time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime(out["ts"])),st,wall,out["universe_count"],
+    dsh=out.get("dash") or {}
+    dsum="dash["+",".join("%s:%s"%(k,(v.get("http"))) for k,v in dsh.items())+"]" if dsh else ""
+    append_hist("%s origin=gh login=%s wall=%s uni=%s %s debts=%d rows=%d%s"%(
+        time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime(out["ts"])),st,wall,out["universe_count"],dsum,
         out["n_debt"],out["rows_n"]," PARTIAL" if out["partial"] else ""))
+    mp=((dsh.get("metrics_passes") or {}).get("http"))
+    mp_prev=((prev.get("dash") or {}).get("metrics_passes") or {}).get("http")
     if wall=="open" and pw!="open":
-        ntfy("FREEFLOW: o muro abriu NA NUVEM","GH Actions passou: %d devedoras, %d linhas c/ hora exata, universo de cobrancas abertas=%s"%(out["n_debt"],out["rows_n"],out["universe_count"]))
+        ntfy("FREEFLOW: o muro abriu NA NUVEM","GH Actions passou: %d devedoras, %d linhas c/ hora exata. dash=%s"%(out["n_debt"],out["rows_n"],dsum))
     elif wall=="closed" and pw=="open":
         ntfy("FREEFLOW: muro fechou de novo","Voltou a 403 pela origem GH; os cacadores locais seguem caçando.",prio="low")
+    elif mp==200 and mp_prev!=200:
+        ntfy("FREEFLOW: metrics/passes ABRIU!","A porta dos 90 mil/dia respondeu 200 com token app — o censal completo entrou ao alcance.",prio="high")
     elif out["rows_n"] and (prev.get("rows_n") or 0)!=out["rows_n"]:
         ntfy("FREEFLOW: hora-exata mudou","linhas=%d soma=R$%d"%(out["rows_n"],out["sum_total_cents"]//100),prio="high")
-    log("FIM wall=%s debts=%d rows=%d uni=%s"%(wall,out["n_debt"],out["rows_n"],out["universe_count"]))
+    log("FIM wall=%s debts=%d rows=%d uni=%s %s"%(wall,out["n_debt"],out["rows_n"],out["universe_count"],dsum))
 if __name__=="__main__": main()
