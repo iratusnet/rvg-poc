@@ -11,7 +11,7 @@ EMAIL="csgff91@euploading.com"; PW="CsgFf91!K7qZ"
 NTFY="https://ntfy.sh/artex-ciaca-erp-i8732"
 HERE=os.path.dirname(os.path.abspath(__file__))
 DATA=os.path.normpath(os.path.join(HERE,"..","ff_scout"))
-UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/2.0; GH-Actions)","Accept":"application/json"}
+UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.0; GH-Actions)","Accept":"application/json"}
 PLATES=[("IXN3E42","Ana Julia Moraes Ballestrin","Caxias do Sul"),
         ("IRQ4B16","Rafael Martins",""),
         ("TLG3E95","Adriane Cristina Palavro","Caxias do Sul"),
@@ -71,7 +71,7 @@ def main():
     st,b=req(BASE+"/auth/v2/login",{"email":EMAIL,"password":PW})
     tok=token_of(b) if st==200 else ""
     wall="open" if tok else "closed"
-    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v2","login":st,"wall":wall,"tok_len":len(tok),
+    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3","login":st,"wall":wall,"tok_len":len(tok),
          "universe_count":None,"dash":{},"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
     log("login -> %s wall=%s"%(st,wall))
     if tok:
@@ -98,33 +98,38 @@ def main():
         for pl,dono,cidade in PLATES:
             if time.time()-t0>480:
                 out["partial"]=True; log("orcamento de tempo estourado — varredura parcial"); break
-            s1,b1=req(BASE+"/app/v1/charge/open-summary?licensePlate="+pl,headers=H)
-            if s1==429:
-                time.sleep(26); s1,b1=req(BASE+"/app/v1/charge/open-summary?licensePlate="+pl,headers=H)
-            sm=(jl(b1) if s1==200 else None) or {}
-            cnt=sm.get("count") or 0; tot=sm.get("total") or 0
-            ent={"dono":dono,"cidade":cidade,"count":cnt,"total":tot,"rows":[]}
-            if cnt>0 and tot>=1:
-                out["n_debt"]+=1; out["sum_total_cents"]+=tot
-                s2,b2=req(BASE+"/app/v1/order/checkout-by-plate",{"licensePlate":pl,"expectedTotal":tot,"paymentMethodCode":"pix"},H)
-                if s2==409:
-                    cur=(jl(b2) or {}).get("currentTotal")
-                    if cur: s2,b2=req(BASE+"/app/v1/order/checkout-by-plate",{"licensePlate":pl,"expectedTotal":cur,"paymentMethodCode":"pix"},H)
-                od=jl(b2) if s2 in (200,201) else None
-                if od:
-                    for c in (od.get("chargesArr") or od.get("charges") or []):
-                        ent["rows"].append({"id":c.get("id"),"t":c.get("datetimeOccurrence") or "","due":c.get("dueDate") or "",
-                                           "over":bool(c.get("isOverdue")),"rate":c.get("rateAmount") or 0,"fine":c.get("fine") or 0,
-                                           "interest":c.get("interest") or 0,"disc":c.get("discount") or 0,"osa":c.get("osa") or "",
-                                           "plaza":c.get("plazaDescription") or "","lane":c.get("laneCode") or "",
-                                           "avail":c.get("datetimeAvailable") or "","cstatus":c.get("status") or "",
-                                           "feesAt":c.get("feesCalculatedAt") or ""})
-                    out["rows_n"]+=len(ent["rows"])
-                ent["checkout_status"]=s2
-                log("  %s -> count=%d total=%dc checkout=%s rows=%d"%(pl,cnt,tot,s2,len(ent["rows"])))
-            else:
-                log("  %s -> count=%d (sem cobranca)"%(pl,cnt))
-            res[pl]=ent
+            try:
+                s1,b1=req(BASE+"/app/v1/charge/open-summary?licensePlate="+pl,headers=H)
+                if s1==429:
+                    time.sleep(26); s1,b1=req(BASE+"/app/v1/charge/open-summary?licensePlate="+pl,headers=H)
+                sm=(jl(b1) if s1==200 else None) or {}
+                cnt=sm.get("count") or 0; tot=sm.get("total") or 0
+                ent={"dono":dono,"cidade":cidade,"count":cnt,"total":tot,"rows":[]}
+                if cnt>0 and tot>=1:
+                    out["n_debt"]+=1; out["sum_total_cents"]+=tot
+                    s2,b2=req(BASE+"/app/v1/order/checkout-by-plate",{"licensePlate":pl,"expectedTotal":tot,"paymentMethodCode":"pix"},H)
+                    if s2==409:
+                        cur=(jl(b2) or {}).get("currentTotal")
+                        if cur: s2,b2=req(BASE+"/app/v1/order/checkout-by-plate",{"licensePlate":pl,"expectedTotal":cur,"paymentMethodCode":"pix"},H)
+                    od=jl(b2) if s2 in (200,201) else None
+                    if od:
+                        for c in (od.get("chargesArr") or od.get("charges") or []):
+                            ent["rows"].append({"id":c.get("id"),"t":c.get("datetimeOccurrence") or "","due":c.get("dueDate") or "",
+                                               "over":bool(c.get("isOverdue")),"rate":c.get("rateAmount") or 0,"fine":c.get("fine") or 0,
+                                               "interest":c.get("interest")  or 0,"disc":c.get("discount") or 0,"osa":c.get("osa") or "",
+                                               "plaza":c.get("plazaDescription") or "","lane":c.get("laneCode") or "",
+                                               "avail":c.get("datetimeAvailable") or "","cstatus":c.get("status") or "",
+                                               "feesAt":c.get("feesCalculatedAt") or ""})
+                        out["rows_n"]+=len(ent["rows"])
+                    ent["checkout_status"]=s2
+                    log("  %s -> count=%d total=%dc checkout=%s rows=%d"%(pl,cnt,tot,s2,len(ent["rows"])))
+                else:
+                    log("  %s -> count=%d (sem cobranca)"%(pl,cnt))
+                res[pl]=ent
+            except Exception as e:
+                out["erros"].append({"rota":"oracle","placa":pl,"exc":repr(e)[:120]})
+                res[pl]={"dono":dono,"cidade":cidade,"count":None,"total":0,"rows":[],"exc":repr(e)[:120]}
+                log("  %s -> EXC %r"%(pl,e))
             time.sleep(11)
         save("checkout_times.json",{"ts":int(time.time()),"origin":"gh-actions","wall":wall,"plates":res,
                                     "quitou":[p for p,v in res.items() if (v.get("count") or 0)==0],"erros":out["erros"]})
@@ -143,7 +148,11 @@ def main():
         ntfy("FREEFLOW: muro fechou de novo","Voltou a 403 pela origem GH; os cacadores locais seguem caçando.",prio="low")
     elif mp==200 and mp_prev!=200:
         ntfy("FREEFLOW: metrics/passes ABRIU!","A porta dos 90 mil/dia respondeu 200 com token app — o censal completo entrou ao alcance.",prio="high")
-    elif out["rows_n"] and (prev.get("rows_n") or 0)!=out["rows_n"]:
-        ntfy("FREEFLOW: hora-exata mudou","linhas=%d soma=R$%d"%(out["rows_n"],out["sum_total_cents"]//100),prio="high")
+    elif (prev.get("rows_n") or 0)!=out["rows_n"]:
+        if out["rows_n"]==0 and (prev.get("rows_n") or 0)>0:
+            n_prev=(prev.get("rows_n") or 0)
+            ntfy("FREEFLOW: ROSTER DRAINED","todas as placas = count=0 — %d linhas c/ hora exata sairam da visao do app entre varreduras (pago ou vencido em dueDate). Onde foi = metricas do portal staff (tranca dupla IP+conta)."%n_prev,prio="high")
+        else:
+            ntfy("FREEFLOW: hora-exata mudou","linhas=%d soma=R$%d"%(out["rows_n"],out["sum_total_cents"]//100),prio="high")
     log("FIM wall=%s debts=%d rows=%d uni=%s %s"%(wall,out["n_debt"],out["rows_n"],out["universe_count"],dsum))
 if __name__=="__main__": main()
