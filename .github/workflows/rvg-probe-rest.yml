@@ -1,0 +1,26 @@
+name: rvg-probe-rest
+on:
+  push:
+    paths:
+      - ".github/workflows/rvg-probe-rest.yml"
+      - "probe-rest.sh"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: run probe-rest.sh
+        run: bash probe-rest.sh
+      - name: summary tail
+        if: always()
+        run: |
+          {
+            echo "## RVG probe-rest (tail 200)"
+            echo '```'
+            tail -n 200 /tmp/rvg-rest/rest.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
