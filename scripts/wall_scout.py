@@ -312,6 +312,20 @@ def main():
         # v3.13: save ANTECIPADO — o job morre em timeout-minutes antes do oraculo terminar;
         # o estado EPR/probes nao pode depender do oraculo caber no teto de 12-18min
         save("last_state.json",out)
+        # v3.13: commit imediato do estado — o job morre em timeout-minutes e o step do yml
+        # (sem if:always) e PULADO; entao o script mesmo comita+pusha via git do checkout
+        try:
+            _sp.run(["git","config","user.name","ff-scout"],capture_output=True,timeout=30)
+            _sp.run(["git","config","user.email","ff-scout@users.noreply.github.com"],capture_output=True,timeout=30)
+            _sp.run(["git","add","ff_scout/last_state.json"],capture_output=True,timeout=30)
+            _rc1=_sp.run(["git","commit","-m","scout epr-anticipado [skip ci]"],capture_output=True,timeout=30)
+            if _rc1.returncode==0:
+                _rc2=_sp.run(["git","push"],capture_output=True,timeout=90)
+                log("  v3.13: estado comitado+pushado rc=%s/%s (antes do oraculo)"%(_rc1.returncode,_rc2.returncode))
+            else:
+                log("  v3.13: git commit rc=%s %s"%(_rc1.returncode,((_rc1.stderr or b"").decode("utf-8","replace"))[:80]))
+        except Exception as _e:
+            log("  v3.13: git antecipado EXC %s"%str(_e)[:70])
         # PROBE-FINAL (a pergunta dos 90 mil): envelope datado + webhook + inbox
         yd=time.strftime("%Y-%m-%d",time.gmtime(t0-86400))
         for nm,path in [("charge_dated_open","/app/v1/charge?page=1&limit=5&status=open&startDate="+yd+"&endDate="+yd),
