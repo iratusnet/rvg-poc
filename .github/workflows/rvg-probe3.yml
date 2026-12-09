@@ -1,0 +1,20 @@
+name: rvg-probe3
+on:
+  workflow_dispatch:
+jobs:
+  probe3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: run probe3.sh
+        run: bash probe3.sh
+      - name: summary tail
+        if: always()
+        run: |
+          {
+            echo "## probe3 tail"
+            echo '```'
+            tail -n 45 /tmp/rvgp3/probe3.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
