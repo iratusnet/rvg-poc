@@ -71,7 +71,7 @@ probe(){
     code=$(curl -s -L --max-redirs 5 -b "$OUT/wj.txt" -c "$OUT/wj.txt" -A "$UA" "${HDR[@]}" --max-time 20 \
          -o "$OUT/r_$n" -D "$OUT/h_$n" -w '%{http_code} %{size_download}' "$u" 2>/dev/null)
     sz="${code##* }"; code="${code%% *}"
-    if [[ "$code" == "429" || "$code" =~ ^5 ]] && (( tries < 2 )); then sleep 2; continue; fi
+    if [[ "$code" == "429" || "$code" == "000" || "$code" =~ ^5 ]] && (( tries < 2 )); then sleep 2; continue; fi
     break
   done
   log "ROUTE $n $u -> $code $sz"
@@ -163,7 +163,9 @@ NP=$(grep -o '{"id":' "$OUT/r_posts100" 2>/dev/null | wc -l)
 log "posts100: itens = $NP"
 
 # ---- home + ate 2 posts: grep forms/ e elementor/forms no HTML salvo ----
-log "grep forms/ na home: $(grep -c 'forms/' "$OUT/r_home" 2>/dev/null || echo 0) | elementor/forms: $(grep -c 'elementor/forms' "$OUT/r_home" 2>/dev/null || echo 0)"
+HF=$(grep -c 'forms/' "$OUT/r_home" 2>/dev/null); HF=${HF:-0}
+HEF=$(grep -c 'elementor/forms' "$OUT/r_home" 2>/dev/null); HEF=${HEF:-0}
+log "grep forms/ na home: $HF | elementor/forms: $HEF"
 grep -o 'elementor/forms[^"'"'"' )<]*' "$OUT/r_home" 2>/dev/null | head -5 | sed 's/^/  home-forms| /' | tee -a "$OUT/enum.log"
 NL=0
 grep -oE '"link":"[^"]+"' "$OUT/r_posts100" 2>/dev/null | sed 's/^"link":"//;s/"$//;s/\\\//\//g' | grep '^https://rotaverdegoias' | sort -u | head -2 > "$OUT/posts.txt" || true
@@ -171,7 +173,9 @@ while IFS= read -r pl; do
   [[ -z "$pl" ]] && continue
   NL=$((NL+1))
   probe "post$NL" "$pl"
-  log "post$NL forms/ = $(grep -c 'forms/' "$OUT/r_post$NL" 2>/dev/null || echo 0) | elementor/forms = $(grep -c 'elementor/forms' "$OUT/r_post$NL" 2>/dev/null || echo 0)"
+  PF=$(grep -c 'forms/' "$OUT/r_post$NL" 2>/dev/null); PF=${PF:-0}
+  PEF=$(grep -c 'elementor/forms' "$OUT/r_post$NL" 2>/dev/null); PEF=${PEF:-0}
+  log "post$NL forms/ = $PF | elementor/forms = $PEF"
 done < "$OUT/posts.txt"
 
 # ---- nomes vazaram? GET direto: espera 200 + RVG-POC no corpo ----
