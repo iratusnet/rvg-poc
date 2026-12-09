@@ -1,7 +1,7 @@
 {
- "ts": 1796806629,
+ "ts": 1796807488,
  "origin": "gh-actions",
- "scout": "v3.9",
+ "scout": "v3.10",
  "login": 200,
  "wall": "open",
  "tok_len": 387,
@@ -69,40 +69,65 @@
   }
  },
  "epr": {
-  "search-plate": {
-   "http": 200,
-   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
-  },
   "highway-settings": {
-   "http": 200,
-   "body": "{\"status\":\"ok\",\"data\":{\"code\":\"epr\",\"name\":\"EPR\",\"adjunct\":\"MG\",\"url\":null,\"type\":\"HIGHWAY\",\"latitude\":null,\"longitude\":null,\"instanceAllSettings\":{\"textOfTermsOfUser\":nu"
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   },
   "tickets-by-plate": {
-   "http": 400,
-   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   },
   "open-tickets-multi": {
-   "http": 400,
-   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
-  },
-  "swagger-json": {
    "http": 403,
    "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   },
-  "v3-api-docs": {
+  "sp-IXN3E42": {
    "http": 403,
    "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   },
-  "login-ff-creds": {
+  "sp-IRQ4B16": {
    "http": 403,
    "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   },
-  "login-cis-creds": {
+  "sp-TLG3E95": {
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+  },
+  "sp-NWT5E64": {
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+  },
+  "sp-IYZ5E99": {
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+  },
+  "sp-ISF9D52": {
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+  },
+  "sp-DKS4D43": {
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+  },
+  "sp-RUG1I74": {
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+  },
+  "sp-SIR9D32": {
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+  },
+  "sp-HIU4J84": {
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+  },
+  "sp-RNH0F24": {
    "http": 403,
    "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   }
  },
- "epr_open": "search-plate",
+ "epr_epr_plates": [],
+ "epr_open": null,
  "n_debt": 0,
  "sum_total_cents": 0,
  "rows_n": 0,
