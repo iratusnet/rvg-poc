@@ -51,7 +51,7 @@ print("  expira:   %s"%time.strftime("%d/%m/%Y %H:%M UTC",time.gmtime(exp)) if e
 print("  refresh:  %s...  (%d chars)"%(rtok[:20],len(rtok)))
 H={"Authorization":"Bearer "+tok}
 for pl in plates:
-    s,b=req(BASE+"/app/v1/charge/open-summary?licensePlate="+pl,headers=H)
+    s,b=req(BASE+"/app/v1/charge/open-summary?licensePlate="+pl,hdr=H)
     if s==429:
         time.sleep(26); s,b=req(BASE+"/app/v1/charge/open-summary?licensePlate="+pl,headers=H)
     try: j=json.loads(b) if s==200 else {}
