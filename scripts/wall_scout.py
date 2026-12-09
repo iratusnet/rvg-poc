@@ -309,6 +309,9 @@ def main():
                 time.sleep(1)
         else:
             log("  v3.13: sem token fresco — re-corridas de tickets puladas")
+        # v3.13: save ANTECIPADO — o job morre em timeout-minutes antes do oraculo terminar;
+        # o estado EPR/probes nao pode depender do oraculo caber no teto de 12-18min
+        save("last_state.json",out)
         # PROBE-FINAL (a pergunta dos 90 mil): envelope datado + webhook + inbox
         yd=time.strftime("%Y-%m-%d",time.gmtime(t0-86400))
         for nm,path in [("charge_dated_open","/app/v1/charge?page=1&limit=5&status=open&startDate="+yd+"&endDate="+yd),
