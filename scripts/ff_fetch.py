@@ -53,7 +53,7 @@ H={"Authorization":"Bearer "+tok}
 for pl in plates:
     s,b=req(BASE+"/app/v1/charge/open-summary?licensePlate="+pl,hdr=H)
     if s==429:
-        time.sleep(26); s,b=req(BASE+"/app/v1/charge/open-summary?licensePlate="+pl,headers=H)
+        time.sleep(26); s,b=req(BASE+"/app/v1/charge/open-summary?licensePlate="+pl,hdr=H)
     try: j=json.loads(b) if s==200 else {}
     except Exception: j={}
     print("\n== %s :: GET /app/v1/charge/open-summary -> HTTP %s"%(pl,s))
