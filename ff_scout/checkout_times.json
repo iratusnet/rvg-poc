@@ -1,5 +1,5 @@
 {
- "ts": 1796850240,
+ "ts": 1796853969,
  "origin": "gh-actions",
  "wall": "open",
  "plates": {
@@ -9,26 +9,10 @@
    "count": 0,
    "total": 0,
    "rows": []
-  },
-  "IRQ4B16": {
-   "dono": "Rafael Martins",
-   "cidade": "",
-   "count": 0,
-   "total": 0,
-   "rows": []
-  },
-  "TLG3E95": {
-   "dono": "Adriane Cristina Palavro",
-   "cidade": "Caxias do Sul",
-   "count": 0,
-   "total": 0,
-   "rows": []
   }
  },
  "quitou": [
-  "IXN3E42",
-  "IRQ4B16",
-  "TLG3E95"
+  "IXN3E42"
  ],
  "erros": []
 }
