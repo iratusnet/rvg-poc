@@ -1,7 +1,7 @@
 {
- "ts": 1796801270,
+ "ts": 1796802134,
  "origin": "gh-actions",
- "scout": "v3.4",
+ "scout": "v3.5",
  "login": 200,
  "wall": "open",
  "tok_len": 387,
@@ -71,31 +71,35 @@
  "epr": {
   "search-plate": {
    "http": 403,
-   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+  },
+  "highway-settings": {
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   },
   "tickets-by-plate": {
    "http": 403,
-   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   },
   "open-tickets-multi": {
    "http": 403,
-   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   },
   "swagger-json": {
    "http": 403,
-   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   },
   "v3-api-docs": {
    "http": 403,
-   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   },
   "login-ff-creds": {
    "http": 403,
-   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   },
   "login-cis-creds": {
    "http": 403,
-   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   }
  },
  "epr_open": null,
