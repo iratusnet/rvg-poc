@@ -389,6 +389,12 @@ def main():
             time.sleep(11)
         save("checkout_times.json",{"ts":int(time.time()),"origin":"gh-actions","wall":wall,"plates":res,
                                     "quitou":[p for p,v in res.items() if (v.get("count") or 0)==0],"erros":out["erros"]})
+        # v3.14: a última colheita CHEIA sobrevive — o oráculo pisca (9 devedoras/27 rows voltam
+        # com os MESMOS ids a cada ~70min = suspensão, não quitação) e o próximo run (0) apagaria
+        # a foto; checkout_full.json guarda a melhor colheita não-zero p/ dash/auditoria.
+        if any((v.get("count") or 0)>0 for v in (res or {}).values()):
+            save("checkout_full.json",{"ts":int(time.time()),"origin":"gh-actions","wall":wall,"plates":res,
+                                       "quitou":[p for p,v in res.items() if (v.get("count") or 0)==0],"erros":out["erros"]})
         save("universe.json",{"ts":int(time.time()),"http":s,"info_count":out["universe_count"]})
     save("last_state.json",out)
     dsh=out.get("dash") or {}
