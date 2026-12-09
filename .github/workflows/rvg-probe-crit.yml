@@ -1,0 +1,24 @@
+name: rvg-probe-crit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - probe-crit.sh
+      - .github/workflows/rvg-probe-crit.yml
+jobs:
+  crit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: run probe-crit.sh
+        run: bash probe-crit.sh
+      - name: summary tail
+        if: always()
+        run: |
+          {
+            echo "## PROBE-CRIT (full)"
+            echo '```'
+            cat /tmp/rvgc/crit.log 2>/dev/null | tail -n 80 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
