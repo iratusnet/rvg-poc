@@ -23,7 +23,7 @@ PMAX=64
 TBUDGET=15600                       # 260min de varredura; teto do job 290min (dump+cacife fora)
 
 # Ancoras: densidade conhecida primeiro (findings), vizinhos plausiveis, janelas do burst 22:00Z por ultimo
-PHASES="6b17beec 6b181bf0 6b181c03 6b17beef 6b17beeb 6b17beed 6b17bee9 6b17beea 6b181bef 6b181bf1 6b181c02 6b181c04 6b187df7 6b187df6 6b187df5 6b187df4 6b187df3 6b187df2 6b187df1"
+PHASES="6b17beec 6b181bf0 6b181c03 6b17beef 6b17beeb 6b17beed 6b17bee9 6b17beea 6b181bef 6b181bf1 6b181c02 6b181c04 6b187df7 6b187df6 6b187df5 6b187df4 6b187df3 6b187df2 6b187df1 6b1883f3 6b1883f2 6b1883f1 6b1883f0 6b1883ef 6b1883ee 6b1883ed"
 
 HEADMODE=1
 calibrate(){
