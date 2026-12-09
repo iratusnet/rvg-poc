@@ -1,5 +1,5 @@
 {
- "ts": 1796854622,
+ "ts": 1796857188,
  "origin": "gh-actions",
  "scout": "v3.16",
  "login": 200,
@@ -24,32 +24,7 @@
    "body": "{\"message\":\"Acesso ao painel nao permitido a partir deste IP\",\"error\":\"Forbidden\",\"statusCode\":403}"
   }
  },
- "probes": {
-  "charge_dated_open": {
-   "http": 401,
-   "count": null,
-   "body": "{\"statusCode\":401,\"message\":\"Invalid or expired token\"}"
-  },
-  "charge_dated": {
-   "http": 401,
-   "count": null,
-   "body": "{\"statusCode\":401,\"message\":\"Invalid or expired token\"}"
-  },
-  "webhook_get": {
-   "http": 404,
-   "count": null,
-   "body": "{\"message\":\"Cannot GET /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
-  },
-  "inbox": {
-   "http": 401,
-   "count": null,
-   "body": "{\"statusCode\":401,\"message\":\"Invalid or expired token\"}"
-  },
-  "webhook_post": {
-   "http": 404,
-   "body": "{\"message\":\"Cannot POST /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
-  }
- },
+ "probes": {},
  "realm": {
   "csgmxw26794@euploading.com/dash/dev": {
    "http": 401,
@@ -98,7 +73,7 @@
   "54.21.22.79": "EXC"
  },
  "epr_good_ip": null,
- "epr_fresh_tok": 2233,
+ "epr_fresh_tok": 2318,
  "epr_browser_fetch": {
   "hs": {
    "s": "EXC",
@@ -175,6 +150,6 @@
  "n_debt": 0,
  "sum_total_cents": 0,
  "rows_n": 0,
- "partial": true,
+ "partial": false,
  "erros": []
 }
