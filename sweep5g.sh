@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # sweep5g - ENGINE DE CICLOS ponderado: UM job cobre OS 3 prefixos proporcionalmente.
 #   3 decks embaralhados: ua=6b181c03 ub=6b17beec uc=6b181bf0 (0..999999 + shuf).
-#   Lote = 20 URLs = 12 ua + 5 ub + 3 uc (caps quando um deck esgota: wa=min(12,N-la) etc).
+#   Lote = 40 URLs = 24 ua + 10 ub + 6 uc (caps quando um deck esgota: wa=min(24,N-la) etc).
 #   Atribuicao por prefixo via url_effective do curl -w (curl -Z nao garante ordem de saida).
 #   Muro e por-IP: degen>=3 -> modo sonda (sleep 90 + calib + wallbreak probes 5/12);
 #   probes > 15 sem lift -> "WALL PERSISTE -> DEADIP abort" (exit 1, slot livre p/ requeue).
@@ -112,8 +112,8 @@ while (( la < N || lb < N || lc < N )); do
     sleep 90
     read -r pi pd < <(calibpair)
     if [[ "$pi" == "200" && "$pd" == "404" ]]; then
+      log "WALL LIFTED: probe=$probes cycle=$((cycles+1)) -> retoma fast+"
       wall=0; probes=0; degen=0; cycles=$((cycles+1))
-      log "WALL LIFTED: probe=$probes cycle=$cycles -> retoma fast+"
       continue
     fi
     log "wall probe=$probes idx=$pi dead=$pd"
@@ -128,9 +128,9 @@ while (( la < N || lb < N || lc < N )); do
     continue
   fi
 
-  wa=12; (( la + wa > N )) && wa=$((N-la))
-  wb=5;  (( lb + wb > N )) && wb=$((N-lb))
-  wc=3;  (( lc + wc > N )) && wc=$((N-lc))
+  wa=24; (( la + wa > N )) && wa=$((N-la))
+  wb=10; (( lb + wb > N )) && wb=$((N-lb))
+  wc=6;  (( lc + wc > N )) && wc=$((N-lc))
   (( wa + wb + wc == 0 )) && break
 
   : > "$OUT/k.cfg"
@@ -147,7 +147,7 @@ while (( la < N || lb < N || lc < N )); do
     lc=$((lc+wc))
   fi
 
-  res=$(curl -s -Z --parallel-max 20 -K "$OUT/k.cfg" --head --max-time 20 --connect-timeout 8 \
+  res=$(curl -s -Z --parallel-max 40 -K "$OUT/k.cfg" --head --max-time 20 --connect-timeout 8 \
         --retry 1 --retry-delay 0.3 --retry-all-errors \
         -A "$UA" "${HDR[@]}" -o /dev/null -w '%{http_code} %{url_effective}\n' 2>/dev/null)
   c200=0; c404=0; r403=0; r000=0; oth=0
