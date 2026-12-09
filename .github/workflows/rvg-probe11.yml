@@ -1,0 +1,20 @@
+name: rvg-probe11
+on:
+  workflow_dispatch:
+jobs:
+  probe11:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: run probe11.sh
+        run: bash probe11.sh
+      - name: summary tail
+        if: always()
+        run: |
+          {
+            echo "## probe11 tail"
+            echo '```'
+            tail -n 70 /tmp/rvgp11/probe11.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
