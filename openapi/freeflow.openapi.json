@@ -1,0 +1,554 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "CSG Free Flow API",
+    "description": "Réplica observacional fiel da API FreeFlow (api.freeflow.csg.com.br). O produto NÃO publica swagger (todas as rotas clássicas de spec -> 404); este documento foi reconstruído byte-a-byte dos payloads observados entre 03 e 07/12/2026. REV2 (07/12): auth completo vazado dos bundles oficiais — refreshToken (Bearer=REFRESH, corpo vazio → 201), logout (204, stateless), send-code ('Conta já ativada.'), família biometric WebAuthn (8 paths) e validações reais (activate-account exige 6 alfanum; forgot aceita accountType extra).",
+    "version": "observada-2026-12-07",
+    "contact": {"name": "pentest nova381"}
+  },
+  "servers": [
+    {"url": "https://api.freeflow.csg.com.br", "description": "produção (portão de IP no prefixo /dashboard/v1/*)"},
+    {"url": "https://api.dev.csg.attri.com.br", "description": "dev-replica (store de usuários separado; SEM portão de IP)"}
+  ],
+  "tags": [
+    {"name": "auth", "description": "login/registro/reset (público)"},
+    {"name": "app", "description": "cobranças free-flow do motorista (rate-limit 30 req / janela 5 min por conta)"},
+    {"name": "dashboard", "description": "painel staff — TRAVA DUPLA: allowlist de IP de soquete (403 pré-auth) + conta accountType=dashboard"}
+  ],
+  "security": [{"bearerAuth": []}],
+  "paths": {
+    "/auth/v2/login": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Login (emite JWT)",
+        "operationId": "loginV2",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/LoginRequest"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Autenticado",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/LoginResponse"}}}
+          },
+          "400": {
+            "description": "accountType inválido (enum revelado pelo validador)",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ValidationError"}, "example": {"message": ["accountType must be one of the following values: dashboard, app"], "error": "Bad Request", "statusCode": 400}}}
+          },
+          "401": {
+            "description": "Credencial errada — mensagem distingue 'não encontrado' de 'senha inválida'",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SimpleError"}, "example": {"statusCode": 401, "message": "Senha inválida"}}}
+          }
+        }
+      }
+    },
+    "/auth/profile": {
+      "get": {
+        "tags": ["auth"],
+        "summary": "Perfil do token atual (funciona em QUALQUER realm, inclusive com token barrado no portão)",
+        "operationId": "getProfile",
+        "responses": {
+          "200": {"description": "Perfil", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Profile"}}}},
+          "401": {"description": "Token ausente/expirado", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SimpleError"}}}}
+        }
+      }
+    },
+    "/auth/forgot-password": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Dispara código de reset (v1; /auth/v2/forgot-password -> 404)",
+        "operationId": "forgotPassword",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ForgotRequest"}}}
+        },
+        "responses": {
+          "201": {
+            "description": "Sempre 201, mesmo para email desconhecido (orqueiro cego)",
+            "content": {"text/plain": {"schema": {"type": "string"}, "example": "Se os dados informados estiverem corretos, você receberá um código em breve."}}
+          }
+        }
+      }
+    },
+    "/auth/validate-recovery-password-code": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Valida o código alfanumérico de 6 chars (expira em 1h)",
+        "operationId": "validateRecoveryCode",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ValidateCodeRequest"}}}
+        },
+        "responses": {
+          "200": {"description": "Código válido", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SimpleError"}}}},
+          "400": {"description": "Código expirado/inexistente", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ValidationError"}}}}
+        }
+      }
+    },
+    "/auth/recovery-password": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Troca a senha usando código já validado (exige passwordConfirmation)",
+        "operationId": "recoveryPassword",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/RecoveryRequest"}}}
+        },
+        "responses": {
+          "200": {"description": "Senha redefinida", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SimpleError"}}}},
+          "400": {"description": "Corpo inválido (ex.: sem passwordConfirmation)", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ValidationError"}}}}
+        }
+      }
+    },
+    "/auth/activate-account": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Ativação de conta (elo perdido do fluxo de cadastro legacy)",
+        "operationId": "activateAccount",
+        "security": [],
+        "x-observed": "Rota viva (200/400 conforme payload); contrato completo não observado ao vivo.",
+        "responses": {
+          "200": {"description": "Ativada", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SimpleError"}}}}
+        }
+      }
+    },
+    "/auth/refreshToken": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Renova o par de tokens — o REFRESH token vai como Bearer, corpo vazio (descoberto nos bundles: post(\"/auth/refreshToken\",{},headers))",
+        "operationId": "refreshToken",
+        "security": [],
+        "requestBody": {
+          "required": false,
+          "content": {"application/json": {"schema": {"type": "object", "properties": {}}, "example": {}}}
+        },
+        "responses": {
+          "201": {
+            "description": "Par renovado (mesma forma do login). Com Bearer=accessToken em vez do refresh => 401",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/LoginResponse"}}}
+          },
+          "401": {"description": "Bearer errado (access em vez de refresh) ou expirado", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SimpleError"}}}}
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Logout (stateless: o token continua válido depois — verificado)",
+        "operationId": "logout",
+        "responses": {
+          "204": {"description": "Sem corpo; GET /auth/profile com o MESMO token ainda retorna 200"}
+        }
+      }
+    },
+    "/auth/send-code": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Reenvia código de ativação da conta",
+        "operationId": "sendCode",
+        "responses": {
+          "201": {"description": "Código enviado"},
+          "400": {"description": "Conta já ativada (resposta observada)", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SimpleError"}, "example": {"statusCode": 400, "message": "Conta já ativada."}}}}
+        }
+      }
+    },
+    "/auth/biometric/register/options": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "WebAuthn: opções de registro biométrico (challenge)",
+        "operationId": "bioRegisterOptions",
+        "responses": {
+          "200": {"description": "Challenge pronto", "content": {"application/json": {"schema": {"type": "object"}, "example": {"options": {"challenge": "m0jryCateylxcaB1bZBoHxwJQSMYiGW0nHwLPH_UqlE"}}}}}
+        }
+      }
+    },
+    "/auth/biometric/{qualquer}": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Família biométrica completa citada nos bundles",
+        "operationId": "bioFamily",
+        "description": "Paths exatos minerados: /auth/biometric/credentials · /biometric/login/options · /biometric/login/verify · /biometric/register/handoff/options · /biometric/register/handoff/verify · /biometric/register/options (200 verificado) · /biometric/register/verify. Perfil expõe webauthnUserId/roles quando cadastrados.",
+        "responses": {
+          "200": {"description": "Opções/verificação WebAuthn", "content": {"application/json": {"schema": {"type": "object"}}}}
+        }
+      }
+    },
+    "/app/v1/charge/open-summary": {
+      "get": {
+        "tags": ["app"],
+        "summary": "Resumo das cobranças ABERTAS de uma placa (oráculo público do free-flow)",
+        "operationId": "openSummary",
+        "parameters": [
+          {"name": "licensePlate", "in": "query", "required": true, "schema": {"type": "string"}, "example": "IRM2C63"}
+        ],
+        "responses": {
+          "200": {
+            "description": "Resumo (placa liquidada retorna tudo zero — histórico some do oráculo)",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/OpenSummary"}, "example": {"count": 4, "rateAmount": 4920, "discount": 0, "fee": 1080, "total": 6000, "maxChargesPerOrder": 2000}}}
+          },
+          "429": {"description": "Janela de rate-limit estourada (30 req / 5 min por conta)", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/RateLimit"}, "example": {"code": "RATE_LIMIT_EXCEEDED", "message": "Limite temporário atingido. Tente novamente em 3 minutos.", "retryAfter": 130, "limit": 30, "remaining": 0, "resetTime": "2026-12-07T07:49:27.000Z", "ip": "155.2.219.42", "endpoint": "/app/v1/charge/open-summary"}}}}
+        }
+      }
+    },
+    "/app/v1/charge": {
+      "get": {
+        "tags": ["app"],
+        "summary": "LISTAGEM paginada de cobrancas do account (sem filtro obrigatorio de placa) — a rota do censo",
+        "operationId": "appChargeList",
+        "x-observed": "200 ao vivo no DEV em 08/12: envelope {data:[],info:{page,pages,pageSize,count}}; filtros status/startDate/endDate/licensePlate aceitos (todos 200). Em PROD pendente de janela na parede.",
+        "parameters": [
+          {"name": "page", "in": "query", "schema": {"type": "integer"}},
+          {"name": "limit", "in": "query", "schema": {"type": "integer"}},
+          {"name": "pageSize", "in": "query", "schema": {"type": "integer"}},
+          {"name": "status", "in": "query", "schema": {"type": "string"}, "description": "ex.: open"},
+          {"name": "licensePlate", "in": "query", "schema": {"type": "string"}},
+          {"name": "startDate", "in": "query", "schema": {"type": "string", "format": "date"}},
+          {"name": "endDate", "in": "query", "schema": {"type": "string", "format": "date"}}
+        ],
+        "responses": {
+          "200": {"description": "Paginado", "content": {"application/json": {"schema": {"type": "object"}, "example": {"data": [], "info": {"page": 1, "pages": 0, "pageSize": 10, "count": 0}}}}}
+        }
+      }
+    },
+    "/app/v1/order/checkout-by-plate": {
+      "post": {
+        "tags": ["app"],
+        "summary": "Checkout por placa — devolve as COBRANÇAS com horário exato da passagem (fonte do ticker ⏱)",
+        "operationId": "checkoutByPlate",
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/CheckoutRequest"}}}
+        },
+        "responses": {
+          "201": {
+            "description": "Order montado com chargesArr[] — cada charge traz datetimeOccurrence (passagem), datetimeAvailable (+~4,5h cobraável), dueDate (+30d), praça/faixa e multa/juros",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Order"}}}
+          },
+          "400": {
+            "description": "Validation (ex.: expectedTotal < 1)",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ValidationError"}, "example": {"message": ["expectedTotal must not be less than 1"], "error": "Bad Request", "statusCode": 400}}}
+          },
+          "409": {
+            "description": "Guard de concorrência: total mudou entre summary e checkout",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/TotalGuard"}, "example": {"statusCode": 409, "code": "TOTAL_CHANGED", "message": "currentTotal divergente", "expectedTotal": 4710, "currentTotal": 4920, "chargesIncluded": 4, "remaining": 1}}}
+          }
+        }
+      }
+    },
+    "/dashboard/v1/user": {
+      "get": {
+        "tags": ["dashboard"],
+        "summary": "Usuário do painel staff",
+        "operationId": "dashUser",
+        "responses": {
+          "200": {"description": "Após allowlist de IP + conta realm dashboard", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Profile"}}}},
+          "403": {"description": "Trava de IP (pré-auth — ignora token/XFF; corpo identifica o motivo)", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GateDenied"}, "example": {"message": "Acesso ao painel nao permitido a partir deste IP", "error": "Forbidden", "statusCode": 403}}}}
+        }
+      }
+    },
+    "/dashboard/v1/allowed-ip": {
+      "get": {
+        "tags": ["dashboard"],
+        "summary": "Lista CRUD de IPs permitidos no painel (a chave que abre o portão)",
+        "operationId": "dashAllowedIpList",
+        "parameters": [{"name": "page", "in": "query", "schema": {"type": "integer"}}, {"name": "limit", "in": "query", "schema": {"type": "integer"}}],
+        "responses": {
+          "200": {"description": "Paginado", "content": {"application/json": {"schema": {"type": "object"}}}},
+          "403": {"description": "Gate de IP", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GateDenied"}}}}
+        }
+      }
+    },
+    "/dashboard/v1/report/charge-balance-details": {
+      "get": {
+        "tags": ["dashboard"],
+        "summary": "Relatório de saldo por cobrança (censal literal quando abrir)",
+        "operationId": "dashReportBalance",
+        "parameters": [{"name": "page", "in": "query", "schema": {"type": "integer"}}, {"name": "limit", "in": "query", "schema": {"type": "integer"}}],
+        "responses": {
+          "200": {"description": "Relatório", "content": {"application/json": {"schema": {"type": "object"}}}},
+          "403": {"description": "Gate de IP", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GateDenied"}}}}
+        }
+      }
+    },
+    "/dashboard/v1/metrics/passes": {
+      "get": {
+        "tags": ["dashboard"],
+        "summary": "Métricas de passagens por período (inclui quem pagou na hora — invisível no oráculo app)",
+        "operationId": "dashMetricsPasses",
+        "parameters": [{"name": "startDate", "in": "query", "schema": {"type": "string", "format": "date"}}, {"name": "endDate", "in": "query", "schema": {"type": "string", "format": "date"}}],
+        "responses": {
+          "200": {"description": "Métricas", "content": {"application/json": {"schema": {"type": "object"}}}},
+          "403": {"description": "Gate de IP", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GateDenied"}}}}
+        }
+      }
+    },
+    "/dashboard/v1/metrics/financial": {
+      "get": {
+        "tags": ["dashboard"],
+        "summary": "Métricas financeiras do corridor",
+        "operationId": "dashMetricsFinancial",
+        "responses": {
+          "200": {"description": "Métricas", "content": {"application/json": {"schema": {"type": "object"}}}},
+          "403": {"description": "Gate de IP", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GateDenied"}}}}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {"type": "http", "scheme": "bearer", "bearerFormat": "JWT"}
+    },
+    "schemas": {
+      "LoginRequest": {
+        "type": "object",
+        "required": ["email", "password", "accountType"],
+        "properties": {
+          "email": {"type": "string", "format": "email", "example": "csgff91@euploading.com"},
+          "password": {"type": "string", "format": "password"},
+          "accountType": {"type": "string", "enum": ["dashboard", "app"], "description": "Enum EXATO revelado pelo 400 do validador — só existem estes dois realms"}
+        }
+      },
+      "LoginResponse": {
+        "type": "object",
+        "properties": {
+          "accessToken": {"type": "string"},
+          "refreshToken": {"type": "string"},
+          "user": {"$ref": "#/components/schemas/UserCompact"}
+        }
+      },
+      "UserCompact": {
+        "type": "object",
+        "description": "Versão enxuta do user que vem DENTRO do login (o /auth/profile é mais rico)",
+        "properties": {
+          "id": {"type": "integer", "example": 660295},
+          "type": {"type": "string", "enum": ["PF", "PJ"]},
+          "accountType": {"type": "string", "enum": ["dashboard", "app"]},
+          "email": {"type": "string"},
+          "firstname": {"type": "string"},
+          "lastname": {"type": "string"},
+          "companyName": {"type": "string", "nullable": true},
+          "businessName": {"type": "string", "nullable": true},
+          "document": {"type": "string", "example": "111.444.777-35"},
+          "birthDate": {"type": "string", "format": "date", "nullable": true},
+          "postcode": {"type": "string"},
+          "address1": {"type": "string"},
+          "address2": {"type": "string"},
+          "state": {"type": "string"},
+          "phone": {"type": "string"},
+          "post": {"type": "string"},
+          "oneSignalToken": {"type": "string", "nullable": true},
+          "createdAt": {"type": "string", "format": "date-time"},
+          "updatedAt": {"type": "string", "format": "date-time"},
+          "deletedAt": {"type": "string", "format": "date-time", "nullable": true},
+          "isActive": {"type": "boolean"},
+          "isKapschSync": {"type": "boolean"}
+        }
+      },
+      "Profile": {
+        "allOf": [
+          {"$ref": "#/components/schemas/UserCompact"},
+          {"type": "object", "properties": {
+            "addressNumber": {"type": "string"},
+            "addressComplement": {"type": "string"},
+            "city": {"type": "string"},
+            "settings": {"type": "object", "properties": {
+              "sentSms": {"type": "boolean"}, "sentEmail": {"type": "boolean"},
+              "sentPush": {"type": "boolean"}, "sentWhatsapp": {"type": "boolean"}}},
+            "webauthnUserId": {"type": "string", "nullable": true},
+            "roles": {"type": "array", "items": {"type": "string"}}
+          }}
+        ]
+      },
+      "ForgotRequest": {
+        "type": "object",
+        "required": ["email", "type"],
+        "properties": {
+          "email": {"type": "string", "format": "email"},
+          "type": {"type": "string", "enum": ["dashboard", "app"]}
+        }
+      },
+      "ValidateCodeRequest": {
+        "type": "object",
+        "required": ["email", "code"],
+        "properties": {
+          "email": {"type": "string", "format": "email"},
+          "code": {"type": "string", "pattern": "^[A-Za-z0-9]{6}$", "example": "VGRPR9", "description": "6 alfanuméricos, expira em 1h"}
+        }
+      },
+      "RecoveryRequest": {
+        "type": "object",
+        "required": ["email", "code", "password", "newPassword", "passwordConfirmation"],
+        "properties": {
+          "email": {"type": "string", "format": "email"},
+          "code": {"type": "string"},
+          "password": {"type": "string", "format": "password"},
+          "newPassword": {"type": "string", "format": "password"},
+          "passwordConfirmation": {"type": "string", "format": "password"}
+        }
+      },
+      "OpenSummary": {
+        "type": "object",
+        "properties": {
+          "count": {"type": "integer", "description": "Nº de cobranças abertas"},
+          "rateAmount": {"type": "integer", "description": "Soma dos pedágios em centavos"},
+          "discount": {"type": "integer"},
+          "fee": {"type": "integer", "description": "Multa+juros+taxa em centavos"},
+          "total": {"type": "integer", "description": "Total em centavos"},
+          "maxChargesPerOrder": {"type": "integer", "example": 2000}
+        }
+      },
+      "CheckoutRequest": {
+        "type": "object",
+        "required": ["licensePlate", "expectedTotal", "paymentMethodCode"],
+        "properties": {
+          "licensePlate": {"type": "string", "example": "IRM2C63"},
+          "expectedTotal": {"type": "integer", "minimum": 1, "description": "Centavos; < 1 => 400 'must not be less than 1'"},
+          "paymentMethodCode": {"type": "string", "example": "pix"}
+        }
+      },
+      "Order": {
+        "type": "object",
+        "description": "Top-level real de /order/checkout-by-plate 201 (37 chaves observadas)",
+        "properties": {
+          "id": {"type": "integer"},
+          "status": {"type": "string"},
+          "type": {"type": "string"},
+          "personType": {"type": "string"},
+          "name": {"type": "string"},
+          "document": {"type": "string"},
+          "email": {"type": "string"},
+          "phone": {"type": "string"},
+          "nsu": {"type": "string", "nullable": true},
+          "clearSaleSessionId": {"type": "string", "nullable": true},
+          "clearsaleStatus": {"type": "string", "nullable": true},
+          "contractFrom": {"type": "string", "format": "date-time", "nullable": true},
+          "contractTo": {"type": "string", "format": "date-time", "nullable": true},
+          "createdAt": {"type": "string", "format": "date-time"},
+          "updatedAt": {"type": "string", "format": "date-time"},
+          "paidAt": {"type": "string", "format": "date-time", "nullable": true},
+          "expiresAt": {"type": "string", "format": "date-time", "nullable": true},
+          "idempotencyKey": {"type": "string"},
+          "ip": {"type": "string"},
+          "isFormated": {"type": "boolean"},
+          "isManualPayment": {"type": "boolean"},
+          "manualPaymentAt": {"type": "string", "nullable": true},
+          "manualPaymentById": {"type": "integer", "nullable": true},
+          "manualPaymentReason": {"type": "string", "nullable": true},
+          "paymentConfirmationNsu": {"type": "string", "nullable": true},
+          "paymentMethod": {"type": "string"},
+          "pix": {"type": "object", "nullable": true},
+          "pixChecked": {"type": "boolean"},
+          "rede": {"type": "object", "nullable": true},
+          "redeTransaction": {"type": "object", "nullable": true},
+          "reconciliationPending": {"type": "boolean"},
+          "remaining": {"type": "integer"},
+          "chargesIncluded": {"type": "integer"},
+          "charges": {"type": "array", "items": {"$ref": "#/components/schemas/Charge"}},
+          "chargesArr": {"type": "array", "items": {"$ref": "#/components/schemas/Charge"}, "description": "Mesmas cobranças em array plano — É AQUI que mora o horário exato da passagem"},
+          "tottem": {"type": "object"},
+          "totals": {"type": "object"},
+          "user": {"$ref": "#/components/schemas/UserCompact"},
+          "validator": {"type": "object", "nullable": true}
+        }
+      },
+      "Charge": {
+        "type": "object",
+        "description": "Amostra real id=2286447 (IRM2C63, passagem de 21/07/2024 ainda em aberto)",
+        "properties": {
+          "id": {"type": "integer", "example": 2286447},
+          "userId": {"type": "integer", "example": 414606},
+          "transactionId": {"type": "integer"},
+          "financialTransactionId": {"type": "integer"},
+          "datetimeOccurrence": {"type": "string", "format": "date-time", "example": "2024-07-21T18:59:36.713Z", "description": "PASSAGEM — horário exato no portal"},
+          "datetimeAvailable": {"type": "string", "format": "date-time", "example": "2024-07-21T19:00:12.793Z", "description": "Fica cobrável (+~4,5h observado em outros samples)"},
+          "dueDate": {"type": "string", "format": "date", "example": "2024-08-06", "description": "Vencimento (occurrence + ~15-30d)"},
+          "isOverdue": {"type": "boolean"},
+          "osa": {"type": "string", "nullable": true},
+          "licensePlate": {"type": "string", "example": "IRM2C63"},
+          "tagIdentifier": {"type": "string"},
+          "vehicleClassRated": {"type": "string", "example": "1"},
+          "rateAmount": {"type": "integer", "description": "Pedágio em centavos"},
+          "discount": {"type": "integer"},
+          "discountDuf": {"type": "integer"},
+          "discountDbt": {"type": "integer"},
+          "fine": {"type": "integer", "description": "Multa em centavos"},
+          "interest": {"type": "integer", "description": "Juros em centavos"},
+          "fee": {"type": "integer", "description": "Taxa em centavos"},
+          "shouldCalculateFees": {"type": "boolean"},
+          "surchargeRemovedAt": {"type": "string", "nullable": true},
+          "plazaCode": {"type": "string", "example": "70"},
+          "plazaDescription": {"type": "string", "example": "ERS122-Km4,6-Sul"},
+          "laneCode": {"type": "string", "example": "05"},
+          "externalCorrelationId": {"type": "string"},
+          "countryCode": {"type": "string", "example": "BR"},
+          "facilityAgencyCode": {"type": "string"},
+          "transactionStatusCode": {"type": "string"},
+          "status": {"type": "string", "enum": ["open", "closed"], "example": "open"},
+          "passageEventId": {"type": "integer", "nullable": true},
+          "isReSynchorization": {"type": "boolean"},
+          "isKapschSync": {"type": "boolean"},
+          "isPaymentSync": {"type": "boolean"},
+          "paymentRegisteredAt": {"type": "string", "nullable": true},
+          "paymentRegistrationTrails": {"type": "integer"},
+          "resyncData": {"type": "array", "items": {"type": "object"}},
+          "isFormated": {"type": "boolean"},
+          "createdAt": {"type": "string", "format": "date-time"},
+          "updatedAt": {"type": "string", "format": "date-time"}
+        }
+      },
+      "RateLimit": {
+        "type": "object",
+        "properties": {
+          "code": {"type": "string", "example": "RATE_LIMIT_EXCEEDED"},
+          "message": {"type": "string"},
+          "retryAfter": {"type": "integer", "description": "Segundos"},
+          "limit": {"type": "integer", "example": 30},
+          "remaining": {"type": "integer", "example": 0},
+          "resetTime": {"type": "string", "format": "date-time"},
+          "ip": {"type": "string", "description": "IP visto pelo servidor"},
+          "endpoint": {"type": "string"}
+        }
+      },
+      "GateDenied": {
+        "type": "object",
+        "properties": {
+          "message": {"type": "string", "example": "Acesso ao painel nao permitido a partir deste IP"},
+          "error": {"type": "string", "example": "Forbidden"},
+          "statusCode": {"type": "integer", "example": 403}
+        }
+      },
+      "TotalGuard": {
+        "type": "object",
+        "properties": {
+          "statusCode": {"type": "integer", "example": 409},
+          "code": {"type": "string"},
+          "message": {"type": "string"},
+          "expectedTotal": {"type": "integer"},
+          "currentTotal": {"type": "integer"},
+          "chargesIncluded": {"type": "integer"},
+          "remaining": {"type": "integer"}
+        }
+      },
+      "ValidationError": {
+        "type": "object",
+        "properties": {
+          "message": {"type": "array", "items": {"type": "string"}},
+          "error": {"type": "string"},
+          "statusCode": {"type": "integer"}
+        }
+      },
+      "SimpleError": {
+        "type": "object",
+        "properties": {
+          "statusCode": {"type": "integer"},
+          "message": {"type": "string"},
+          "error": {"type": "string"}
+        }
+      }
+    }
+  }
+}
