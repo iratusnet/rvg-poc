@@ -25,7 +25,9 @@ def brl(c):
     try: c=int(c or 0)
     except Exception: c=0
     return "R$ %d,%02d"%(c//100,c%100)
-plates=[p.upper().strip() for p in sys.argv[1:] if p.strip()] or ["IXN3E42"]
+ROSTER=["IXN3E42","IRQ4B16","TLG3E95","NWT5E64","IYZ5E99","ISF9D52","DKS4D43","RUG1I74","SIR9D32","HIU4J84","RNH0F24"]
+_args=[a for a in sys.argv[1:] if a.strip()]
+plates=ROSTER if (_args and _args[0]=="--roster") else [p.upper().strip() for p in _args] or ["IXN3E42"]
 tok="";rtok="";exp=0
 for i in range(1,9):
     s,b=req(BASE+"/auth/v2/login",{"email":EMAIL,"password":PW})
