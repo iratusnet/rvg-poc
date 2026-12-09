@@ -1,5 +1,5 @@
 {
- "ts": 1796840348,
+ "ts": 1796840950,
  "origin": "gh-actions",
  "scout": "v3.15",
  "login": 200,
@@ -24,32 +24,7 @@
    "body": "{\"message\":\"Acesso ao painel nao permitido a partir deste IP\",\"error\":\"Forbidden\",\"statusCode\":403}"
   }
  },
- "probes": {
-  "charge_dated_open": {
-   "http": 200,
-   "count": 0,
-   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
-  },
-  "charge_dated": {
-   "http": 200,
-   "count": 0,
-   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
-  },
-  "webhook_get": {
-   "http": 404,
-   "count": null,
-   "body": "{\"message\":\"Cannot GET /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
-  },
-  "inbox": {
-   "http": 200,
-   "count": 0,
-   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
-  },
-  "webhook_post": {
-   "http": 404,
-   "body": "{\"message\":\"Cannot POST /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
-  }
- },
+ "probes": {},
  "realm": {
   "csgff91@euploading.com": {
    "http": 429,
@@ -90,7 +65,7 @@
   "54.21.22.79": 403
  },
  "epr_good_ip": null,
- "epr_fresh_tok": 2297,
+ "epr_fresh_tok": 2318,
  "epr_browser_fetch": {
   "hs": {
    "s": "EXC",
