@@ -1,5 +1,5 @@
 {
- "ts": 1796771005,
+ "ts": 1796791159,
  "origin": "gh-actions",
  "wall": "open",
  "plates": {
@@ -18,7 +18,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 116,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km45,5-Sul",
+     "lane": "04",
+     "avail": "2026-11-24T11:16:33.243Z",
+     "cstatus": "open",
+     "feesAt": ""
     },
     {
      "id": 36503977,
@@ -29,7 +34,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 116,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km45,5-Sul",
+     "lane": "04",
+     "avail": "2026-11-25T12:03:31.900Z",
+     "cstatus": "open",
+     "feesAt": ""
     },
     {
      "id": 36642399,
@@ -40,7 +50,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 67,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km4,6-Sul",
+     "lane": "05",
+     "avail": "2026-11-27T17:18:30.240Z",
+     "cstatus": "open",
+     "feesAt": ""
     },
     {
      "id": 36777738,
@@ -51,7 +66,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 67,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km4,6-Norte",
+     "lane": "02",
+     "avail": "2026-11-30T00:02:24.950Z",
+     "cstatus": "open",
+     "feesAt": ""
     },
     {
      "id": 36907287,
@@ -62,7 +82,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 58,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km45,5-Sul",
+     "lane": "04",
+     "avail": "2026-12-02T12:43:49.463Z",
+     "cstatus": "open",
+     "feesAt": ""
     },
     {
      "id": 36961529,
@@ -73,7 +98,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 58,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km45,5-Sul",
+     "lane": "04",
+     "avail": "2026-12-03T12:29:39.717Z",
+     "cstatus": "open",
+     "feesAt": ""
     }
    ],
    "checkout_status": 201
@@ -93,7 +123,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 67,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km4,6-Norte",
+     "lane": "03",
+     "avail": "2026-11-22T12:46:49.267Z",
+     "cstatus": "open",
+     "feesAt": ""
     },
     {
      "id": 36321063,
@@ -104,7 +139,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 58,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km45,5-Norte",
+     "lane": "03",
+     "avail": "2026-11-22T13:17:50.890Z",
+     "cstatus": "open",
+     "feesAt": ""
     },
     {
      "id": 36379719,
@@ -115,7 +155,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 58,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km45,5-Sul",
+     "lane": "04",
+     "avail": "2026-11-23T10:05:01.380Z",
+     "cstatus": "open",
+     "feesAt": ""
     },
     {
      "id": 36381827,
@@ -126,7 +171,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 67,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km4,6-Sul",
+     "lane": "05",
+     "avail": "2026-11-23T10:32:56.240Z",
+     "cstatus": "open",
+     "feesAt": ""
     }
    ],
    "checkout_status": 201
@@ -153,7 +203,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 67,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km4,6-Norte",
+     "lane": "03",
+     "avail": "2026-11-14T09:40:31.230Z",
+     "cstatus": "open",
+     "feesAt": ""
     },
     {
      "id": 35848376,
@@ -164,7 +219,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 53,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS446-Km6,5-Norte",
+     "lane": "02",
+     "avail": "2026-11-14T10:08:26.687Z",
+     "cstatus": "open",
+     "feesAt": ""
     },
     {
      "id": 35884168,
@@ -175,7 +235,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 58,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km45,5-Sul",
+     "lane": "04",
+     "avail": "2026-11-14T20:19:32.733Z",
+     "cstatus": "open",
+     "feesAt": ""
     },
     {
      "id": 35885848,
@@ -186,7 +251,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 67,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km4,6-Sul",
+     "lane": "05",
+     "avail": "2026-11-14T20:48:15.243Z",
+     "cstatus": "open",
+     "feesAt": ""
     }
    ],
    "checkout_status": 201
@@ -206,7 +276,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 67,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km4,6-Norte",
+     "lane": "02",
+     "avail": "2026-12-02T12:49:35.060Z",
+     "cstatus": "open",
+     "feesAt": ""
     },
     {
      "id": 36901900,
@@ -217,7 +292,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 53,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS446-Km6,5-Norte",
+     "lane": "02",
+     "avail": "2026-12-02T13:47:04.237Z",
+     "cstatus": "open",
+     "feesAt": ""
     },
     {
      "id": 37046990,
@@ -228,7 +308,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 53,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS446-Km6,5-Sul",
+     "lane": "03",
+     "avail": "2026-12-04T15:47:05.330Z",
+     "cstatus": "open",
+     "feesAt": ""
     },
     {
      "id": 37054085,
@@ -239,7 +324,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 67,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km4,6-Sul",
+     "lane": "05",
+     "avail": "2026-12-04T17:47:30.947Z",
+     "cstatus": "open",
+     "feesAt": ""
     }
    ],
    "checkout_status": 201
@@ -259,7 +349,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 46,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km108-Sul",
+     "lane": "03",
+     "avail": "2026-12-05T09:52:08.013Z",
+     "cstatus": "open",
+     "feesAt": ""
     },
     {
      "id": 37221825,
@@ -270,7 +365,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 46,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km108-Norte",
+     "lane": "02",
+     "avail": "2026-12-07T16:38:05.167Z",
+     "cstatus": "open",
+     "feesAt": ""
     },
     {
      "id": 37223126,
@@ -281,7 +381,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 47,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km152-Norte",
+     "lane": "02",
+     "avail": "2026-12-07T16:53:25.170Z",
+     "cstatus": "open",
+     "feesAt": ""
     }
    ],
    "checkout_status": 201
@@ -301,7 +406,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 0,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS122-Km4,6-Norte",
+     "lane": "02",
+     "avail": "2026-11-30T12:42:11.147Z",
+     "cstatus": "open",
+     "feesAt": ""
     },
     {
      "id": 36805357,
@@ -312,7 +422,12 @@
      "fine": 0,
      "interest": 0,
      "disc": 0,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS446-Km6,5-Norte",
+     "lane": "02",
+     "avail": "2026-11-30T13:10:39.727Z",
+     "cstatus": "open",
+     "feesAt": ""
     }
    ],
    "checkout_status": 201
@@ -321,7 +436,7 @@
    "dono": "Herbert Ettore Santos",
    "cidade": "Maringá",
    "count": 2,
-   "total": 2348,
+   "total": 2349,
    "rows": [
     {
      "id": 2178519,
@@ -330,9 +445,14 @@
      "over": true,
      "rate": 900,
      "fine": 18,
-     "interest": 257,
+     "interest": 258,
      "disc": 0,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS240-Km30,5-Leste",
+     "lane": "03",
+     "avail": "2024-07-17T23:12:42.910Z",
+     "cstatus": "open",
+     "feesAt": "2026-12-09T03:42:33.757Z"
     },
     {
      "id": 2407216,
@@ -343,7 +463,12 @@
      "fine": 18,
      "interest": 255,
      "disc": 0,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS240-Km30,5-Oeste",
+     "lane": "02",
+     "avail": "2024-07-26T18:31:50.930Z",
+     "cstatus": "open",
+     "feesAt": "2026-12-09T03:43:36.125Z"
     }
    ],
    "checkout_status": 201
@@ -363,7 +488,12 @@
      "fine": 19,
      "interest": 173,
      "disc": 0,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS240-Km30,5-Leste",
+     "lane": "03",
+     "avail": "2025-05-13T13:00:16.857Z",
+     "cstatus": "open",
+     "feesAt": "2026-12-08T04:49:44.923Z"
     }
    ],
    "checkout_status": 201
@@ -383,7 +513,12 @@
      "fine": 19,
      "interest": 75,
      "disc": 0,
-     "osa": ""
+     "osa": "",
+     "plaza": "ERS240-Km30,5-Oeste",
+     "lane": "02",
+     "avail": "2026-03-15T18:43:08.803Z",
+     "cstatus": "open",
+     "feesAt": "2026-12-08T04:51:24.509Z"
     }
    ],
    "checkout_status": 201

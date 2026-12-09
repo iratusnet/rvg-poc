@@ -1,12 +1,31 @@
 {
- "ts": 1796770875,
+ "ts": 1796791016,
  "origin": "gh-actions",
+ "scout": "v2",
  "login": 200,
  "wall": "open",
  "tok_len": 387,
  "universe_count": 0,
+ "dash": {
+  "user": {
+   "http": 403,
+   "body": "{\"message\":\"Acesso ao painel nao permitido a partir deste IP\",\"error\":\"Forbidden\",\"statusCode\":403}"
+  },
+  "metrics_passes": {
+   "http": 403,
+   "body": "{\"message\":\"Acesso ao painel nao permitido a partir deste IP\",\"error\":\"Forbidden\",\"statusCode\":403}"
+  },
+  "report_balance": {
+   "http": 403,
+   "body": "{\"message\":\"Acesso ao painel nao permitido a partir deste IP\",\"error\":\"Forbidden\",\"statusCode\":403}"
+  },
+  "allowed_ip": {
+   "http": 403,
+   "body": "{\"message\":\"Acesso ao painel nao permitido a partir deste IP\",\"error\":\"Forbidden\",\"statusCode\":403}"
+  }
+ },
  "n_debt": 9,
- "sum_total_cents": 30208,
+ "sum_total_cents": 30209,
  "rows_n": 27,
  "partial": false,
  "erros": []
