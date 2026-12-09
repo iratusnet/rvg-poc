@@ -1,7 +1,7 @@
 {
- "ts": 1796806276,
+ "ts": 1796806629,
  "origin": "gh-actions",
- "scout": "v3.8",
+ "scout": "v3.9",
  "login": 200,
  "wall": "open",
  "tok_len": 387,
@@ -52,8 +52,8 @@
  },
  "realm": {
   "csgff91@euploading.com": {
-   "http": 401,
-   "body": "{\"statusCode\":401,\"message\":\"Senha inválida\"}"
+   "http": 429,
+   "body": "{\"code\":\"RATE_LIMIT_EXCEEDED\",\"reason\":\"LOGIN_THROTTLED\",\"message\":\"Muitas tenta"
   },
   "csgrecon.b@mailinator.com": {
    "http": 401,
@@ -70,20 +70,20 @@
  },
  "epr": {
   "search-plate": {
-   "http": 403,
-   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+   "http": 200,
+   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
   },
   "highway-settings": {
-   "http": 403,
-   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+   "http": 200,
+   "body": "{\"status\":\"ok\",\"data\":{\"code\":\"epr\",\"name\":\"EPR\",\"adjunct\":\"MG\",\"url\":null,\"type\":\"HIGHWAY\",\"latitude\":null,\"longitude\":null,\"instanceAllSettings\":{\"textOfTermsOfUser\":nu"
   },
   "tickets-by-plate": {
-   "http": 403,
-   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+   "http": 400,
+   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
   },
   "open-tickets-multi": {
-   "http": 403,
-   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+   "http": 400,
+   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
   },
   "swagger-json": {
    "http": 403,
@@ -102,7 +102,7 @@
    "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   }
  },
- "epr_open": null,
+ "epr_open": "search-plate",
  "n_debt": 0,
  "sum_total_cents": 0,
  "rows_n": 0,
