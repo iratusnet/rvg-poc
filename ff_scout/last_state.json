@@ -1,7 +1,7 @@
 {
- "ts": 1796800588,
+ "ts": 1796801270,
  "origin": "gh-actions",
- "scout": "v3.3",
+ "scout": "v3.4",
  "login": 200,
  "wall": "open",
  "tok_len": 387,
@@ -68,6 +68,37 @@
    "body": "{\"statusCode\":401,\"message\":\"Senha inválida\"}"
   }
  },
+ "epr": {
+  "search-plate": {
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
+  },
+  "tickets-by-plate": {
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
+  },
+  "open-tickets-multi": {
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
+  },
+  "swagger-json": {
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
+  },
+  "v3-api-docs": {
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
+  },
+  "login-ff-creds": {
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
+  },
+  "login-cis-creds": {
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
+  }
+ },
+ "epr_open": null,
  "n_debt": 0,
  "sum_total_cents": 0,
  "rows_n": 0,
