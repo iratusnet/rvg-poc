@@ -1,5 +1,8 @@
-name: ffdemo
+name: ff-demo
 on:
+  push:
+    branches: [ff-scout]
+    paths: ["scripts/ff_fetch.py"]
   workflow_dispatch:
 jobs:
   demo:
