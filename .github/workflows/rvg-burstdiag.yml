@@ -1,0 +1,24 @@
+name: rvg-burstdiag
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - burstdiag.sh
+      - .github/workflows/rvg-burstdiag.yml
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: run burstdiag.sh
+        run: bash burstdiag.sh
+      - name: summary tail
+        if: always()
+        run: |
+          {
+            echo "## BURSTDIAG (tail 60)"
+            echo '```'
+            tail -n 60 /tmp/rvg/diag.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
