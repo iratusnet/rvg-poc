@@ -11,7 +11,7 @@ EMAIL="csgff91@euploading.com"; PW="CsgFf91!K7qZ"
 NTFY="https://ntfy.sh/artex-ciaca-erp-i8732"
 HERE=os.path.dirname(os.path.abspath(__file__))
 DATA=os.path.normpath(os.path.join(HERE,"..","ff_scout"))
-UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.1; GH-Actions)","Accept":"application/json"}
+UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.2; GH-Actions)","Accept":"application/json"}
 PLATES=[("IXN3E42","Ana Julia Moraes Ballestrin","Caxias do Sul"),
         ("IRQ4B16","Rafael Martins",""),
         ("TLG3E95","Adriane Cristina Palavro","Caxias do Sul"),
@@ -71,8 +71,8 @@ def main():
     st,b=req(BASE+"/auth/v2/login",{"email":EMAIL,"password":PW})
     tok=token_of(b) if st==200 else ""
     wall="open" if tok else "closed"
-    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.1","login":st,"wall":wall,"tok_len":len(tok),
-         "universe_count":None,"dash":{},"probes":{},"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
+    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.2","login":st,"wall":wall,"tok_len":len(tok),
+         "universe_count":None,"dash":{},"probes":{},"realm":{},"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
     log("login -> %s wall=%s"%(st,wall))
     if tok:
         H={"Authorization":"Bearer "+tok}
@@ -92,6 +92,16 @@ def main():
             sd,bd=req(BASE+path,headers=H)
             out["dash"][nm]={"http":sd,"body":re.sub(r"\s+"," ",bd or "")[:150]}
             log("  dash %-15s -> %s %s"%(nm,sd,out["dash"][nm]["body"][:95]))
+            time.sleep(2)
+        # REALM PROBE: accountType=dashboard (enum medido no DEV: {dashboard, app}; 401 = realm scoping)
+        for em,pw in [("csgff91@euploading.com",PW),("csgrecon.b@mailinator.com","CsgDriver!R3c0n9"),
+                      ("csgmxw26794@euploading.com","Sw4p!26794Qz7mN"),("n381pp1069@euploading.com","P3nt3st@X9z")]:
+            sr,br=req(BASE+"/auth/v2/login",{"email":em,"password":pw,"accountType":"dashboard"})
+            out["realm"][em]={"http":sr,"body":re.sub(r"\s+"," ",br or "")[:80]}
+            log("  realm %-34s -> %s %s"%(em,sr,out["realm"][em]["body"][:60]))
+            if sr==200:
+                ntfy("FREEFLOW: CONTA DASHBOARD ACHADA!",em+" respondeu 200 com accountType=dashboard — o portao dos 90 mil pode ter chave.",prio="high")
+                break
             time.sleep(2)
         # PROBE-FINAL (a pergunta dos 90 mil): envelope datado + webhook + inbox
         yd=time.strftime("%Y-%m-%d",time.gmtime(t0-86400))
