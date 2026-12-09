@@ -1,8 +1,18 @@
 {
- "ts": 1796855103,
+ "ts": 1796857670,
  "origin": "gh-actions",
  "wall": "open",
- "plates": {},
- "quitou": [],
+ "plates": {
+  "IXN3E42": {
+   "dono": "Ana Julia Moraes Ballestrin",
+   "cidade": "Caxias do Sul",
+   "count": 0,
+   "total": 0,
+   "rows": []
+  }
+ },
+ "quitou": [
+  "IXN3E42"
+ ],
  "erros": []
 }
