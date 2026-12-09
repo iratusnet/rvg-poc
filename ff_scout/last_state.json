@@ -1,5 +1,5 @@
 {
- "ts": 1796799397,
+ "ts": 1796800588,
  "origin": "gh-actions",
  "scout": "v3.3",
  "login": 200,
@@ -68,9 +68,9 @@
    "body": "{\"statusCode\":401,\"message\":\"Senha inválida\"}"
   }
  },
- "n_debt": 9,
- "sum_total_cents": 30211,
- "rows_n": 27,
+ "n_debt": 0,
+ "sum_total_cents": 0,
+ "rows_n": 0,
  "partial": false,
  "erros": []
 }
