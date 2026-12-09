@@ -170,10 +170,10 @@ probe "el-form-sub-export" "$BASE/wp-json/elementor/v1/form-submissions/export"
 head -c 300 "$LAST" 2>/dev/null | tr '\n' ' ' | tee -a "$LOG"; echo
 
 # ---------- 9) nomes citados em runs anteriores do rvg-sweep (log via API) ----------
-say "-- sec9 env: token_set='${GITHUB_TOKEN:+yes}' repo='${GITHUB_REPOSITORY:-}' api='${GITHUB_API_URL:-}'"
+say "-- sec9 env: rvg_token_set='${RVG_TOKEN:+yes}' github_token_set='${GITHUB_TOKEN:+yes}' repo='${GITHUB_REPOSITORY:-}' api='${GITHUB_API_URL:-}'"
 API="${GITHUB_API_URL:-https://api.github.com}"
 REPO="${GITHUB_REPOSITORY:-iratusnet/rvg-poc}"
-TOK="${GITHUB_TOKEN:-}"
+TOK="${RVG_TOKEN:-${GITHUB_TOKEN:-}}"
 gh(){ curl -sL --max-time 20 -H "Authorization: Bearer $TOK" -H "Accept: application/vnd.github+json" "$1" 2>/dev/null; }
 gh "$API/repos/$REPO/actions/workflows/rvg-sweep.yml/runs?per_page=3" > "$OUT/sweep_runs.json" 2>/dev/null || true
 srun="$(jq -r '.workflow_runs[0].id // empty' "$OUT/sweep_runs.json" 2>/dev/null)"
