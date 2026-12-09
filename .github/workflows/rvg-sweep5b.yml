@@ -1,0 +1,24 @@
+name: rvg-sweep5b
+on:
+  workflow_dispatch:
+jobs:
+  sweep5b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      matrix:
+        idx: ["0", "1", "2"]
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: run sweep5b.sh
+        run: bash sweep5b.sh "${{ matrix.idx }}"
+      - name: summary tail
+        if: always()
+        run: |
+          {
+            echo "## sweep5b idx-${{ matrix.idx }} tail"
+            echo '```'
+            tail -n 30 /tmp/rvgs5/s5.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
