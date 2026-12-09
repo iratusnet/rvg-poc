@@ -11,7 +11,7 @@ EMAIL="csgff91@euploading.com"; PW="CsgFf91!K7qZ"
 NTFY="https://ntfy.sh/artex-ciaca-erp-i8732"
 HERE=os.path.dirname(os.path.abspath(__file__))
 DATA=os.path.normpath(os.path.join(HERE,"..","ff_scout"))
-UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.2; GH-Actions)","Accept":"application/json"}
+UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.3; GH-Actions)","Accept":"application/json"}
 PLATES=[("IXN3E42","Ana Julia Moraes Ballestrin","Caxias do Sul"),
         ("IRQ4B16","Rafael Martins",""),
         ("TLG3E95","Adriane Cristina Palavro","Caxias do Sul"),
@@ -67,11 +67,13 @@ def token_of(b):
     return ""
 def main():
     t0=time.time(); prev=load("last_state.json",{}); pw=prev.get("wall")
+    oldck=load("checkout_times.json",{})   # colheita anterior — base do delta POR PLACA
+    res={}
     s=None
     st,b=req(BASE+"/auth/v2/login",{"email":EMAIL,"password":PW})
     tok=token_of(b) if st==200 else ""
     wall="open" if tok else "closed"
-    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.2","login":st,"wall":wall,"tok_len":len(tok),
+    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.3","login":st,"wall":wall,"tok_len":len(tok),
          "universe_count":None,"dash":{},"probes":{},"realm":{},"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
     log("login -> %s wall=%s"%(st,wall))
     if tok:
@@ -180,8 +182,25 @@ def main():
     elif (prev.get("rows_n") or 0)!=out["rows_n"]:
         if out["rows_n"]==0 and (prev.get("rows_n") or 0)>0:
             n_prev=(prev.get("rows_n") or 0)
-            ntfy("FREEFLOW: ROSTER DRAINED","todas as placas = count=0 — %d linhas c/ hora exata sairam da visao do app entre varreduras (pago ou vencido em dueDate). Onde foi = metricas do portal staff (tranca dupla IP+conta)."%n_prev,prio="high")
+            ntfy("FREEFLOW: ROSTER DRAINED","todas as placas = count=0 — %d linhas sairam da visao do app entre varreduras; se voltarem com os MESMOS ids = suspensao do oraculo (nao quitacao); extrato real = metricas do portal staff (tranca dupla IP+conta)."%n_prev,prio="high")
         else:
             ntfy("FREEFLOW: hora-exata mudou","linhas=%d soma=R$%d"%(out["rows_n"],out["sum_total_cents"]//100),prio="high")
+    # DELTA POR PLACA: quem COMEÇOU a dever / PAROU de dever entre varreduras (a pergunta "ao vivo")
+    if wall=="open" and res:
+        omp=(oldck.get("plates") or {})
+        novos=[];pararam=[]
+        for pl,v in res.items():
+            pvent=omp.get(pl)
+            if not isinstance(pvent,dict): continue
+            c_now=v.get("count") or 0; c_was=pvent.get("count") or 0
+            if c_now>0 and c_was==0:
+                t=v.get("total") or 0
+                novos.append("%s (%s · %d pass · R$ %d,%02d)"%(pl,v.get("dono") or "?",len(v.get("rows") or []),t//100,t%100))
+            elif c_now==0 and c_was>0:
+                pararam.append(pl)
+        if novos:
+            ntfy("FREEFLOW: COMEÇOU A DEVER (ao vivo)","novas devedoras desde a colheita anterior: "+", ".join(novos)+" — varredura 30min; na hora: python ff_fetch.py PLACA",prio="high")
+        if pararam:
+            ntfy("FREEFLOW: PAROU DE DEVER?","count=0: "+", ".join(pararam)+" — quitação OU suspensão do oráculo (se voltarem com os MESMOS ids = suspensão; ledger real = portal staff).",prio="high")
     log("FIM wall=%s debts=%d rows=%d uni=%s %s"%(wall,out["n_debt"],out["rows_n"],out["universe_count"],dsum))
 if __name__=="__main__": main()
