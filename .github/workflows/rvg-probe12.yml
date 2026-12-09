@@ -1,0 +1,20 @@
+name: rvg-probe12
+on:
+  workflow_dispatch:
+jobs:
+  probe12:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: run probe12.sh
+        run: bash probe12.sh
+      - name: summary
+        if: always()
+        run: |
+          {
+            echo "## probe12 (padroes de request)"
+            echo '```'
+            cat /tmp/rvgp12/probe12.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
