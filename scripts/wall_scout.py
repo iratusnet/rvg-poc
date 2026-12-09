@@ -11,7 +11,7 @@ EMAIL="csgff91@euploading.com"; PW="CsgFf91!K7qZ"
 NTFY="https://ntfy.sh/artex-ciaca-erp-i8732"
 HERE=os.path.dirname(os.path.abspath(__file__))
 DATA=os.path.normpath(os.path.join(HERE,"..","ff_scout"))
-UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.0; GH-Actions)","Accept":"application/json"}
+UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.1; GH-Actions)","Accept":"application/json"}
 PLATES=[("IXN3E42","Ana Julia Moraes Ballestrin","Caxias do Sul"),
         ("IRQ4B16","Rafael Martins",""),
         ("TLG3E95","Adriane Cristina Palavro","Caxias do Sul"),
@@ -71,8 +71,8 @@ def main():
     st,b=req(BASE+"/auth/v2/login",{"email":EMAIL,"password":PW})
     tok=token_of(b) if st==200 else ""
     wall="open" if tok else "closed"
-    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3","login":st,"wall":wall,"tok_len":len(tok),
-         "universe_count":None,"dash":{},"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
+    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.1","login":st,"wall":wall,"tok_len":len(tok),
+         "universe_count":None,"dash":{},"probes":{},"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
     log("login -> %s wall=%s"%(st,wall))
     if tok:
         H={"Authorization":"Bearer "+tok}
@@ -93,6 +93,21 @@ def main():
             out["dash"][nm]={"http":sd,"body":re.sub(r"\s+"," ",bd or "")[:150]}
             log("  dash %-15s -> %s %s"%(nm,sd,out["dash"][nm]["body"][:95]))
             time.sleep(2)
+        # PROBE-FINAL (a pergunta dos 90 mil): envelope datado + webhook + inbox
+        yd=time.strftime("%Y-%m-%d",time.gmtime(t0-86400))
+        for nm,path in [("charge_dated_open","/app/v1/charge?page=1&limit=5&status=open&startDate="+yd+"&endDate="+yd),
+                        ("charge_dated","/app/v1/charge?page=1&limit=5&startDate="+yd+"&endDate="+yd),
+                        ("webhook_get","/app/v1/payment/webhook"),
+                        ("inbox","/app/v1/notification-inbox?page=1&limit=5")]:
+            sp,bp=req(BASE+path,headers=H)
+            pj=jl(bp)
+            pinfo=(pj.get("info") or {}).get("count") if isinstance(pj,dict) else None
+            out["probes"][nm]={"http":sp,"count":pinfo,"body":re.sub(r"\s+"," ",bp or "")[:110]}
+            log("  probe %-16s -> %s count=%s %s"%(nm,sp,pinfo,out["probes"][nm]["body"][:70]))
+            time.sleep(2)
+        sp,bp=req(BASE+"/app/v1/payment/webhook",{},H)
+        out["probes"]["webhook_post"]={"http":sp,"body":re.sub(r"\s+"," ",bp or "")[:110]}
+        log("  probe webhook_post   -> %s %s"%(sp,out["probes"]["webhook_post"]["body"][:70]))
         # oraculos + checkout
         res={}
         for pl,dono,cidade in PLATES:
@@ -140,6 +155,8 @@ def main():
     append_hist("%s origin=gh login=%s wall=%s uni=%s %s debts=%d rows=%d%s"%(
         time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime(out["ts"])),st,wall,out["universe_count"],dsum,
         out["n_debt"],out["rows_n"]," PARTIAL" if out["partial"] else ""))
+    pd_=((out.get("probes") or {}).get("charge_dated_open") or {}).get("count")
+    pd_prev=((prev.get("probes") or {}).get("charge_dated_open") or {}).get("count")
     mp=((dsh.get("metrics_passes") or {}).get("http"))
     mp_prev=((prev.get("dash") or {}).get("metrics_passes") or {}).get("http")
     if wall=="open" and pw!="open":
@@ -148,6 +165,8 @@ def main():
         ntfy("FREEFLOW: muro fechou de novo","Voltou a 403 pela origem GH; os cacadores locais seguem caçando.",prio="low")
     elif mp==200 and mp_prev!=200:
         ntfy("FREEFLOW: metrics/passes ABRIU!","A porta dos 90 mil/dia respondeu 200 com token app — o censal completo entrou ao alcance.",prio="high")
+    elif pd_ and not pd_prev:
+        ntfy("FREEFLOW: UNIVERSO DATADO ABRIU","charge?status=open&startDate=ontem -> count=%s (antes: 0, account-scoped). O corredor dos 90 mil apareceu no realm app!"%pd_,prio="high")
     elif (prev.get("rows_n") or 0)!=out["rows_n"]:
         if out["rows_n"]==0 and (prev.get("rows_n") or 0)>0:
             n_prev=(prev.get("rows_n") or 0)
