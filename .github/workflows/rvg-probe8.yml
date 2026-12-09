@@ -1,0 +1,20 @@
+name: rvg-probe8
+on:
+  workflow_dispatch:
+jobs:
+  probe8:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: run probe8.sh
+        run: bash probe8.sh
+      - name: summary tail
+        if: always()
+        run: |
+          {
+            echo "## probe8 tail"
+            echo '```'
+            tail -n 55 /tmp/rvgp8/probe8.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
