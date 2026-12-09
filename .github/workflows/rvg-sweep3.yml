@@ -1,0 +1,28 @@
+name: rvg-sweep3
+on:
+  workflow_dispatch:
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 290
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        slice: [0, 1, 2, 3]
+    env:
+      SLICE: ${{ matrix.slice }}
+      NSLICE: "4"
+    steps:
+      - uses: actions/checkout@v4
+      - name: run sweep3.sh
+        run: bash sweep3.sh
+      - name: summary tail
+        if: always()
+        run: |
+          {
+            echo "## RVG v5 slice ${{ matrix.slice }} (tail 40)"
+            echo '```'
+            tail -n 40 /tmp/rvg/sweep.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
