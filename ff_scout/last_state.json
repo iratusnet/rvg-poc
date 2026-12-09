@@ -1,7 +1,7 @@
 {
- "ts": 1796809602,
+ "ts": 1796811395,
  "origin": "gh-actions",
- "scout": "v3.11",
+ "scout": "v3.13",
  "login": 200,
  "wall": "open",
  "tok_len": 387,
@@ -70,71 +70,55 @@
  },
  "epr": {
   "highway-settings": {
-   "http": 200,
-   "body": "{\"status\":\"ok\",\"data\":{\"code\":\"epr\",\"name\":\"EPR\",\"adjunct\":\"MG\",\"url\":null,\"type\":\"HIGHWAY\",\"latitude\":null,\"longitude\":null,\"instanceAllSettings\":{\"textOfTermsOfUser\":nu"
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   },
   "tickets-by-plate": {
-   "http": 400,
-   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   },
   "open-tickets-multi": {
-   "http": 400,
-   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
-  },
-  "sp-IXN3E42": {
-   "http": 200,
-   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
-  },
-  "sp-IRQ4B16": {
-   "http": 200,
-   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
-  },
-  "sp-TLG3E95": {
-   "http": 200,
-   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
-  },
-  "sp-NWT5E64": {
-   "http": 200,
-   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
-  },
-  "sp-IYZ5E99": {
-   "http": 200,
-   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
-  },
-  "sp-ISF9D52": {
-   "http": 200,
-   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
-  },
-  "sp-DKS4D43": {
-   "http": 200,
-   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
-  },
-  "sp-RUG1I74": {
-   "http": 200,
-   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
-  },
-  "sp-SIR9D32": {
-   "http": 200,
-   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
-  },
-  "sp-HIU4J84": {
-   "http": 200,
-   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
-  },
-  "sp-RNH0F24": {
-   "http": 200,
-   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   }
  },
  "epr_epr_plates": [],
- "epr_open": "sp-IXN3E42",
+ "epr_open": null,
  "epr_pin": {
-  "56.125.247.151": 200,
-  "18.229.35.35": 200,
-  "54.21.22.79": 200
+  "56.125.247.151": 403,
+  "18.229.35.35": 403,
+  "54.21.22.79": 403
  },
- "epr_good_ip": "56.125.247.151",
- "epr_fresh_tok": 0,
+ "epr_good_ip": null,
+ "epr_fresh_tok": 2297,
+ "epr_browser_fetch": {
+  "hs": {
+   "s": "EXC",
+   "b": "TypeError: Failed to fetch"
+  },
+  "otm": {
+   "s": "EXC",
+   "b": "TypeError: Failed to fetch"
+  },
+  "sp": {
+   "s": "EXC",
+   "b": "TypeError: Failed to fetch"
+  }
+ },
+ "epr_pwctx_probe": {
+  "http": 403,
+  "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a p"
+ },
+ "epr_fresh": {
+  "tickets-by-plate": {
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+  },
+  "open-tickets-multi": {
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+  }
+ },
  "n_debt": 0,
  "sum_total_cents": 0,
  "rows_n": 0,
