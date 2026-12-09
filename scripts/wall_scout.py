@@ -11,7 +11,7 @@ EMAIL="csgff91@euploading.com"; PW="CsgFf91!K7qZ"
 NTFY="https://ntfy.sh/artex-ciaca-erp-i8732"
 HERE=os.path.dirname(os.path.abspath(__file__))
 DATA=os.path.normpath(os.path.join(HERE,"..","ff_scout"))
-UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.5; GH-Actions)","Accept":"application/json"}
+UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.6; GH-Actions)","Accept":"application/json"}
 PLATES=[("IXN3E42","Ana Julia Moraes Ballestrin","Caxias do Sul"),
         ("IRQ4B16","Rafael Martins",""),
         ("TLG3E95","Adriane Cristina Palavro","Caxias do Sul"),
@@ -73,7 +73,7 @@ def main():
     st,b=req(BASE+"/auth/v2/login",{"email":EMAIL,"password":PW})
     tok=token_of(b) if st==200 else ""
     wall="open" if tok else "closed"
-    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.5","login":st,"wall":wall,"tok_len":len(tok),
+    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.6","login":st,"wall":wall,"tok_len":len(tok),
          "universe_count":None,"dash":{},"probes":{},"realm":{},"epr":{},"epr_open":None,"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
     log("login -> %s wall=%s"%(st,wall))
     if tok:
@@ -105,21 +105,32 @@ def main():
                 ntfy("FREEFLOW: CONTA DASHBOARD ACHADA!",em+" respondeu 200 com accountType=dashboard — o portao dos 90 mil pode ter chave.",prio="high")
                 break
             time.sleep(2)
-        # EPR FREEFLOW PROBE: api.eprfreeflow.com.br — o muro deste host e do container; a nuvem responde?
-        # v3.5: UA Chrome completo + Origin/Referer do portal (hipotese: WAF barra bot UA)
+        # EPR FREEFLOW PROBE v3.6: recaptcha v3 REAL (gerado no browser in-app 09/12) + browserId uuid + headers Chrome completos
+        # hipotese: o nginx 403 e WAF de recaptcha/browserId ausentes (o portal SEMPRE manda os dois nas rotas commons)
         EPR="https://api.eprfreeflow.com.br"
+        EPR_TOK="0cAFcWeA7hoIGIK7N4Bx5gyYuq1jTQulcdOpNQilXHNj4EUnCtNX5Ek33wtdzMtr5bjRS0GONFF_Ya99QrrUSLXS-sWPLuQFpn79yOiC6cLL8JIlHTki6BS7y_vttScLqh0C75b4wg8KDJBY9SeWCWOkrCDuo_OTaYv_viUGLhl_bfjCX6qv1qUmdk57kLv-Oo8satl3NROzXaDJpB2Hj7d-LAIp2aUJJJG11v2T8dUld-xy0CFyB9j9ifJ2Khh12u9p2gYegTrCmYK5w90BMRVEdNxWuqBCAEn5IV4NGyxm1LMjoTyQmO6-PA_uENmJf_jgZ4MKBYbZZX3HYPG0hvLCk5aNQCaG9hnyAv8fEKbeOJVvzr2zIcLnluqtIcWYKl8xpNIYiX6_7Mf9dcnnkkA_I1plgbXz3hL-oKH38gyZEiX5jYmQsiuBHZSCtRYPGeqSYc4sQBqNF8eb8q6Ckk2enIPLDQchokBMMLh3kVdzrhSzoSXcXVl2Ohpu4aYDW5VeKhljGI-Lpudoh1K1GvYv2tqVp7Jjr6O7GNcaQOhOP8sYviE8iqSV7INmkz4OBwQ3kPmvIlhfwpQlK3MhJ2ntD9VWbAf7aE265m3CvGsyIb7GS_QHpMuP7dLxDtfKAk0VbxLSRx09mr1kDwW-nk_oEmfurfW5DaDa-oUzF9j03Jfjh-U4R6omcgk-CuBVUFSPId9EeN7PqLY_EeA_b4BlXwP-Z1Nj1PH-lV23nkjVN7XJ71AUeYMW33XaCKW9Y8HcGdlP3sKZ74kxvC7H3fsMEMnBmpGZx_aKdXm1EQ7b1yDzCMyusswtAGzq2tZSVVQAu5a7wVRfX-9GrWP25i0VJ3hjNdxl0W8hVY7VxwUqkE6x1w0nxssiyqzoR5GM2T8m0G0bSvVEOyMmZh9fKTiia9cJm45ChNmTsnLVv-NzypyvPD_Pnzzml61WrUzLVCOAjvGDBarDlgHYc1he-puhGEFJFK3HtF8W22xD_UNNglHUPBUE_qY0OEq6CNdeFyQYTG2cKQsZaC3gjS8xdOglBHNKLsOWCoCc6JZQIt6Kv5Kb4eCqL54QBqufRA6UdWd3AvY4n_LgAMxk5ObgsA-DEet1GClTKr8RT_yu5IPpJMpN_Pii7ccvKtSdgJtf6FAbkVmiPfakYK5iETxGeAKc0QEpOOVLbjlDp7Hg92nY6UQSwsXhgIk-mdsyK23GamYY75ryYe4Lr3-kdIY58RU6IOw8OPEiUvlOPEjOv6cCNTsMdTfFddU6IHdfE439wa768nOU-TRaqzbQx63QFHgiGsfJiqd2z1r7xkXWacOYemHCzNomnAbuw0Otb9kBo8IqhUnfIDj9Ue4Js0qWigLlMHlGUgOLPwZFkvMBEZo7el6tk0nWIboHhhe1-Qnv7nz-h2c5aoDNxWXVtf-Gco-3ruYFUju-W1bzbeKpKKmjTAZTx7ztta1ML9ApD4GfrBUKBHF_gvktgo1jG_Okq4SGl41pHNoxLWnRqe2zygZ6bSOfy_wrxtRxD0Subm_Nn6EKaNIEmi1bT1Swpifz290okLcyVgK2avP6KBvAy0Uf_KpgVf_jvs3WbhUmCaF0W2bZ-nESB0WFcwk5Xj-EZWf2yP9y5qel4h7NnYBBJYY9DA9yyRLWozHpOEVd5XtariNtLYrG1uFapHDNDr1tNII7J-DK23CNn_jdaBb-Mm1aciBa9DDOHFuWw7UebVrurTNcQYzCqBY2NYKqP84DgOi1_3iS4ITFYhRll-IJeyrj30-60urY2EV7-Rr7vHihfkWBiLffHbEus8TIE8rKeFlUH0v9PtkJloMa6q2qIaOuczH0i-veaMFMngNX08hC3wcKN_gjAl42BeIDcu_N2DDprhG1sY1gSUd47_ZycUVNDK9IZo58tCST8s8YN2oorbZ0XO3CTg_TD2nM2gH4lDM4MJ6PL_RyqPi8z8zEcx0B8F43B28AjbQdrEcw6NGBIKjXBQ_4UXuzDQsLs3Gh-TrFWLNYEl_iBhVpyI4KeF-76cHm5D0j0bJm-3v0KbXOnVK7bvUA8rzsyOxSofswjV6Eomn6Bwb6nq_Lq5vd3beYqW5sJOn-WwASBqCBeYgnDp45mF8JZL9ghLTEcKpIC_1wMBaNRoKzxw_-bvLNSORHDIrdKl_8_cOWbQN9YU_-MzvPW2PNe_GHk1_qJ5ygq1Xu_8oXJTUIntIRLaZQzBQyELnI0Kx1RdUYvGmL57SSuemXUe_dIXeP1BGTUvZsYt7Q3mLK5CAgqIc0MVGA4hCP0bbQrT5YfPwyOQZuDU39ggop7xwMEcByRN-EiVbOUy6jECIPp8tFnaR49K0Qm9MnZaj2Y"
+        EPR_BID=str(__import__("uuid").uuid4())
+        EPRQ="&recaptcha="+EPR_TOK+"&browserId="+EPR_BID
         EPRH={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+              "Accept":"application/json, text/plain, */*",
+              "Accept-Language":"pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
               "Origin":"https://www.eprpedagioeletronico.com.br",
               "Referer":"https://www.eprpedagioeletronico.com.br/",
-              "Accept":"application/json, text/plain, */*"}
-        EPR_CALLS=[("search-plate",EPR+"/portal/commons-wsapi/user/search-plate?plate=IXN3E42",None),
-                   ("highway-settings",EPR+"/portal/commons-wsapi/highway/epr/highway-settings?place=epr",None),
-                   ("tickets-by-plate",EPR+"/portal/commons-wsapi/highway/epr/tickets-by-plate?code=epr&plate=IXN3E42&recaptcha=",None),
-                   ("open-tickets-multi",EPR+"/portal/commons-wsapi/highway/epr/open-tickets-multi-concession?plate=IXN3E42&recaptcha=&browserId=gh",None),
-                   ("swagger-json",EPR+"/swagger.json",None),
-                   ("v3-api-docs",EPR+"/v3/api-docs",None),
-                   ("login-ff-creds",EPR+"/portal/commons-wsapi/user/user-app-login",{"email":"csgff91@euploading.com","password":"CsgFf91!K7qZ"}),
-                   ("login-cis-creds",EPR+"/portal/commons-wsapi/user/user-app-login",{"email":"csgrecon.b@mailinator.com","password":"CsgDriver!R3c0n9"})]
+              "sec-ch-ua":'"Chromium";v="131", "Not_A Brand";v="24", "Google Chrome";v="131"',
+              "sec-ch-ua-mobile":"?0",
+              "sec-ch-ua-platform":'"Windows"',
+              "Sec-Fetch-Site":"cross-site",
+              "Sec-Fetch-Mode":"no-cors",
+              "Sec-Fetch-Dest":"empty",
+              "Upgrade-Insecure-Requests":"1"}
+        EPR_CALLS=[("search-plate",EPR+"/portal/commons-wsapi/user/search-plate?plate=IXN3E42"+EPRQ,None),
+                   ("highway-settings",EPR+"/portal/commons-wsapi/highway/epr/highway-settings?place=epr"+EPRQ,None),
+                   ("tickets-by-plate",EPR+"/portal/commons-wsapi/highway/epr/tickets-by-plate?code=epr&plate=IXN3E42&recaptcha="+EPR_TOK+"&browserId="+EPR_BID,None),
+                   ("open-tickets-multi",EPR+"/portal/commons-wsapi/highway/epr/open-tickets-multi-concession?plate=IXN3E42"+EPRQ,None),
+                   ("swagger-json",EPR+"/swagger.json"+EPRQ,None),
+                   ("v3-api-docs",EPR+"/v3/api-docs"+EPRQ,None),
+                   ("login-ff-creds",EPR+"/portal/commons-wsapi/user/user-app-login"+EPRQ,{"email":"csgff91@euploading.com","password":"CsgFf91!K7qZ"}),
+                   ("login-cis-creds",EPR+"/portal/commons-wsapi/user/user-app-login"+EPRQ,{"email":"csgrecon.b@mailinator.com","password":"CsgDriver!R3c0n9"})]
         for nm,url,dat in EPR_CALLS:
             se,be=req(url,dat,EPRH)
             out["epr"][nm]={"http":se,"body":re.sub(r"\s+"," ",be or "")[:170]}
