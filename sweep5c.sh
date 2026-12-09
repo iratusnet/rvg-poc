@@ -33,12 +33,24 @@ warmup(){
       pi=$(curl -s -b "$OUT/wj.txt" -o /dev/null -w '%{http_code}' --max-time 15 -A "$UA" "$BASE/")
       [[ "$pi" == "200" ]] && { log "warmup: E3 md5+page=200 rodada $r"; return 0; }
     fi
-    # E4: sequencia probe8 (validate GET/POST/PUT/HEAD + jschallenge GET/POST)
+    # E4: sequencia EXATA do probe8 (o que destravou: 10 requests /hcdn-cgi/* + page)
+    MD5b=$(printf '%s' "${CJS:-x}" | md5sum | cut -d' ' -f1)
+    curl -s -o /dev/null --max-time 12 -A "$UA" -H "Referer: $BASE/" -X POST "$BASE/hcdn-cgi/jschallenge-validate" --data-urlencode "challenge=$MD5b" 2>/dev/null
     curl -s -o /dev/null --max-time 12 -A "$UA" -H "Referer: $BASE/" "$BASE/hcdn-cgi/jschallenge-validate" 2>/dev/null
-    curl -s -o /dev/null --max-time 12 -A "$UA" -H "Referer: $BASE/" -X POST "$BASE/hcdn-cgi/jschallenge-validate" --data-urlencode "challenge=x" 2>/dev/null
+    curl -s -o /dev/null --max-time 12 -A "$UA" -H "Referer: $BASE/" "$BASE/hcdn-cgi/jschallenge-validate?challenge=$MD5b" 2>/dev/null
+    curl -s -o /dev/null --max-time 12 -A "$UA" -H "Referer: $BASE/" "$BASE/hcdn-cgi/jschallenge-validate?c=$MD5b" 2>/dev/null
+    curl -s -o /dev/null --max-time 12 -A "$UA" -H "Referer: $BASE/" -X PUT "$BASE/hcdn-cgi/jschallenge-validate" --data-urlencode "challenge=$MD5b" 2>/dev/null
+    curl -s -o /dev/null --max-time 12 -A "$UA" -H "Referer: $BASE/" --head "$BASE/hcdn-cgi/jschallenge-validate" 2>/dev/null
     curl -s -o /dev/null --max-time 12 -A "$UA" -H "Referer: $BASE/" "$BASE/hcdn-cgi/jschallenge" 2>/dev/null
+    curl -s -o /dev/null --max-time 12 -A "$UA" -H "Referer: $BASE/" "$BASE/hcdn-cgi/jschallenge?challenge=$MD5b" 2>/dev/null
+    curl -s -o /dev/null --max-time 12 -A "$UA" -H "Referer: $BASE/" -X POST "$BASE/hcdn-cgi/jschallenge" --data-urlencode "challenge=$MD5b" 2>/dev/null
     pi=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 -A "$UA" "$BASE/")
     [[ "$pi" == "200" ]] && { log "warmup: E4 seq-probe8=200 rodada $r"; return 0; }
+    # E5: brute de paginas sequenciais (teoria de contagem por request na pagina)
+    for k in $(seq 1 12); do
+      pi=$(curl -s -o /dev/null -w '%{http_code}' --max-time 12 -A "$UA" "$BASE/")
+      [[ "$pi" == "200" ]] && { log "warmup: E5 brute-page=200 rodada $r k=$k"; return 0; }
+    done
     sleep 0.4
   done
   return 1
