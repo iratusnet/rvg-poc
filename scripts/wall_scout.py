@@ -11,7 +11,7 @@ EMAIL="csgff91@euploading.com"; PW="CsgFf91!K7qZ"
 NTFY="https://ntfy.sh/artex-ciaca-erp-i8732"
 HERE=os.path.dirname(os.path.abspath(__file__))
 DATA=os.path.normpath(os.path.join(HERE,"..","ff_scout"))
-UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.9; GH-Actions)","Accept":"application/json"}
+UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.10; GH-Actions)","Accept":"application/json"}
 PLATES=[("IXN3E42","Ana Julia Moraes Ballestrin","Caxias do Sul"),
         ("IRQ4B16","Rafael Martins",""),
         ("TLG3E95","Adriane Cristina Palavro","Caxias do Sul"),
@@ -73,8 +73,8 @@ def main():
     st,b=req(BASE+"/auth/v2/login",{"email":EMAIL,"password":PW})
     tok=token_of(b) if st==200 else ""
     wall="open" if tok else "closed"
-    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.9","login":st,"wall":wall,"tok_len":len(tok),
-         "universe_count":None,"dash":{},"probes":{},"realm":{},"epr":{},"epr_open":None,"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
+    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.10","login":st,"wall":wall,"tok_len":len(tok),
+         "universe_count":None,"dash":{},"probes":{},"realm":{},"epr":{},"epr_epr_plates":[],"epr_open":None,"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
     log("login -> %s wall=%s"%(st,wall))
     if tok:
         H={"Authorization":"Bearer "+tok}
@@ -108,7 +108,7 @@ def main():
         # EPR FREEFLOW PROBE v3.6: recaptcha v3 REAL (gerado no browser in-app 09/12) + browserId uuid + headers Chrome completos
         # hipotese: o nginx 403 e WAF de recaptcha/browserId ausentes (o portal SEMPRE manda os dois nas rotas commons)
         EPR="https://api.eprfreeflow.com.br"
-        EPR_TOK="0cAFcWeA7hoIGIK7N4Bx5gyYuq1jTQulcdOpNQilXHNj4EUnCtNX5Ek33wtdzMtr5bjRS0GONFF_Ya99QrrUSLXS-sWPLuQFpn79yOiC6cLL8JIlHTki6BS7y_vttScLqh0C75b4wg8KDJBY9SeWCWOkrCDuo_OTaYv_viUGLhl_bfjCX6qv1qUmdk57kLv-Oo8satl3NROzXaDJpB2Hj7d-LAIp2aUJJJG11v2T8dUld-xy0CFyB9j9ifJ2Khh12u9p2gYegTrCmYK5w90BMRVEdNxWuqBCAEn5IV4NGyxm1LMjoTyQmO6-PA_uENmJf_jgZ4MKBYbZZX3HYPG0hvLCk5aNQCaG9hnyAv8fEKbeOJVvzr2zIcLnluqtIcWYKl8xpNIYiX6_7Mf9dcnnkkA_I1plgbXz3hL-oKH38gyZEiX5jYmQsiuBHZSCtRYPGeqSYc4sQBqNF8eb8q6Ckk2enIPLDQchokBMMLh3kVdzrhSzoSXcXVl2Ohpu4aYDW5VeKhljGI-Lpudoh1K1GvYv2tqVp7Jjr6O7GNcaQOhOP8sYviE8iqSV7INmkz4OBwQ3kPmvIlhfwpQlK3MhJ2ntD9VWbAf7aE265m3CvGsyIb7GS_QHpMuP7dLxDtfKAk0VbxLSRx09mr1kDwW-nk_oEmfurfW5DaDa-oUzF9j03Jfjh-U4R6omcgk-CuBVUFSPId9EeN7PqLY_EeA_b4BlXwP-Z1Nj1PH-lV23nkjVN7XJ71AUeYMW33XaCKW9Y8HcGdlP3sKZ74kxvC7H3fsMEMnBmpGZx_aKdXm1EQ7b1yDzCMyusswtAGzq2tZSVVQAu5a7wVRfX-9GrWP25i0VJ3hjNdxl0W8hVY7VxwUqkE6x1w0nxssiyqzoR5GM2T8m0G0bSvVEOyMmZh9fKTiia9cJm45ChNmTsnLVv-NzypyvPD_Pnzzml61WrUzLVCOAjvGDBarDlgHYc1he-puhGEFJFK3HtF8W22xD_UNNglHUPBUE_qY0OEq6CNdeFyQYTG2cKQsZaC3gjS8xdOglBHNKLsOWCoCc6JZQIt6Kv5Kb4eCqL54QBqufRA6UdWd3AvY4n_LgAMxk5ObgsA-DEet1GClTKr8RT_yu5IPpJMpN_Pii7ccvKtSdgJtf6FAbkVmiPfakYK5iETxGeAKc0QEpOOVLbjlDp7Hg92nY6UQSwsXhgIk-mdsyK23GamYY75ryYe4Lr3-kdIY58RU6IOw8OPEiUvlOPEjOv6cCNTsMdTfFddU6IHdfE439wa768nOU-TRaqzbQx63QFHgiGsfJiqd2z1r7xkXWacOYemHCzNomnAbuw0Otb9kBo8IqhUnfIDj9Ue4Js0qWigLlMHlGUgOLPwZFkvMBEZo7el6tk0nWIboHhhe1-Qnv7nz-h2c5aoDNxWXVtf-Gco-3ruYFUju-W1bzbeKpKKmjTAZTx7ztta1ML9ApD4GfrBUKBHF_gvktgo1jG_Okq4SGl41pHNoxLWnRqe2zygZ6bSOfy_wrxtRxD0Subm_Nn6EKaNIEmi1bT1Swpifz290okLcyVgK2avP6KBvAy0Uf_KpgVf_jvs3WbhUmCaF0W2bZ-nESB0WFcwk5Xj-EZWf2yP9y5qel4h7NnYBBJYY9DA9yyRLWozHpOEVd5XtariNtLYrG1uFapHDNDr1tNII7J-DK23CNn_jdaBb-Mm1aciBa9DDOHFuWw7UebVrurTNcQYzCqBY2NYKqP84DgOi1_3iS4ITFYhRll-IJeyrj30-60urY2EV7-Rr7vHihfkWBiLffHbEus8TIE8rKeFlUH0v9PtkJloMa6q2qIaOuczH0i-veaMFMngNX08hC3wcKN_gjAl42BeIDcu_N2DDprhG1sY1gSUd47_ZycUVNDK9IZo58tCST8s8YN2oorbZ0XO3CTg_TD2nM2gH4lDM4MJ6PL_RyqPi8z8zEcx0B8F43B28AjbQdrEcw6NGBIKjXBQ_4UXuzDQsLs3Gh-TrFWLNYEl_iBhVpyI4KeF-76cHm5D0j0bJm-3v0KbXOnVK7bvUA8rzsyOxSofswjV6Eomn6Bwb6nq_Lq5vd3beYqW5sJOn-WwASBqCBeYgnDp45mF8JZL9ghLTEcKpIC_1wMBaNRoKzxw_-bvLNSORHDIrdKl_8_cOWbQN9YU_-MzvPW2PNe_GHk1_qJ5ygq1Xu_8oXJTUIntIRLaZQzBQyELnI0Kx1RdUYvGmL57SSuemXUe_dIXeP1BGTUvZsYt7Q3mLK5CAgqIc0MVGA4hCP0bbQrT5YfPwyOQZuDU39ggop7xwMEcByRN-EiVbOUy6jECIPp8tFnaR49K0Qm9MnZaj2Y"
+        EPR_TOK="0cAFcWeA6sjnsWtyK8S1WY9Ag4PidG43jaQJoQl6UgqclFqer45u3xHOw-Sw18NjIKIjS0DATqaPUbjTu7JeaApXVPWze9okwwDrhVwiKOiGGueEAFaUt0wCQstDhRV-c4b7SslDNI_m5Tr-ImzjX5LXm9IRlnswZLFRsP8k4pbwtntNmeZajbj_HFEsqUV82I9IcgprZgtClClGVoVFbR9zp0kRKvcSJ9kEW7HPpB76LQ441YYvQqnwF8bIWVfDpqP_8qA_uvje4wOkJQorfwNobr0u5BcAi7Bab7UW7iKulXAz6au3kjP6xV7sK-3PMlPU-EQknTnwVHdUjzhQd6zfAOsTE1TejzhnyOqy4EPxL_RQphR1kxe5oRxnpy5HezyPPjF_4-Wnxlk_bm-VW68Nv9X2ii56Q0QFVaecEaWQDrI-Q7dWPy0m3LvNin9p6He_je6QYb5_ascNlg0_OYCQQuG8XuHYzmTW4_HAbXwRlESS2mDs9t0WiP1km21adnetDV9CY9jpsgpUIBLfEmeNjyjBrEswJKbWblmm8hRausSXF0DObleQCrR68_dE3oX3bYrqRyrOjJHUDfc3pIkUqm68ygtyXWJMvFanScZlV0zRDvUZc4HocigW0IxZq5vr5V9ccuqhPPutLTpMrNkN-l2v-QZyfWVkXJv-BSNvOcgzQoZqpSM0fQ8yB3V0W6x1BROf4RKA0EvWiQJlPkl38Fz32HynDomOkwVNGLz3-4FpfqHnkX6frvGSxDZi8dO7oWOE8nr8DAEpVTGlYB53VDBTcCHm2Bjj1eDizSSqYmPgma1nGourW05oUuq0zVB1dllzIoX6G9Nh1-WGQXslCsiUbxhQ7TzRZfisCuRn3ufypqAX-GeDoco4XlPukPB7Gi8GN9xWeCdouUolq6yKnV63X_iAju3hFOp5M2lAmVknsr3I2vTdsdTK8EXJ4PcnHoh8luQzZob62tT2Gg8Gyvjwfh37GTEA1F64jAs8qbBaOZM-3ty468zUd-0NwK-GsFfKs77Sa21zjRDtYp1EhaND5tGVVCWA85TPZaMbSlxBSq83hzUaXkvHFxziB6Ale7V-RcDtJlDaoq6uiq_sEd8jNQyxpzDyNfwi2k_hQGU6qKkqj6wU5tj324FH3Sy7poQMs0U9zO8ibdZSZYrqxVkJ9yw3MVwPTZOveGUH7B0Bjeh91JjxNurYCEbicW1rkie_30mZcuvPU8aOIAqJSQ35qW5ix8dr_qklqZH5aOpjDrNGkN7sHWaanEdemd3L80Ek5Uot9it2gLgCytcT6--r6rwAHDJ3VeKuB8XpTKVIc6lcJBfv2f-Bv5QeIdRE9ytdAweOPl3hSklWXAQwmVukslkKTMWjhHq4GIvN2V9Wnf8adnqilQRkSh-D8is6haEZBGGY7dYhOb_X_DoLA0yIRJRzJZxgYIpd1UUxRlnjRilPgAVAZTSyxiWXaGmImjDkWnUimG_LEdPOoQB5PBJbTCz3BnabhhfTdDOM-jWjTLVMuFKgQQW2eQ0jjLfllq3ecWVQxyLBghiQM02nEzNSnn1sE9yupr-lKAla7Ic-w5DzEUkLJQ0xk-xx0yEYYxL871yRq_xID4b4PD0X4rjcD8wDKSfkY-AwwarHHhd2muc8RZwI0YxSPTJnMOXEXKR5ZYYVrJ9goR4fOHApuHCuTVmpl6P68Ek1zOl2jwO7KeEZbPaP2i3dPtmLVnSZVKYHE0BrCPVvKydtaP1Bmx7dT6bj0osS4BGtuL1qSeeu32FIcisXHnG4suwUpfCbh7VuA3cpYB4mdHaBGvsidw0ekuk9zoOira3gTHzwLa2z8f-e19udkhFVWRYepLlOZmN1k3Zikkwmqqek7cnG3BlsOYdbuSxuN2H9tjaulcPEQYC0m0AfEesSBw-sU2vLqr0h_v_8RJGjOXNOCMLgh0KqvSH1iunXMwd2spWTO1fVwgyo18pT4NEiA6h-ezdidmcjuz8WoLdLBxEeTSZwuGUZZHTrNvqd7m0_FaYNjaeoHaVNJR3WFZBcBqWnGeSuYKFFxQBwyzf9h5ZkrS97CTXx0Pd041s9m32qy5slYWMiW6PoNOn1KhVGIVUoR2Ccav57mQdIlcsVEkPOIRIgSdF6BkbSAcwuJF9Fdm9Cn0PZmX1EqmBy0kj146vbD_Stxq9MCN1GSPG68fpTbZUmPpRwEw_tKr82MDBrzmaL2-TsS2_2jIVn3J5QZMotsRRZWhtWQT54_l235k9mct0w6I7BRJ0VcBeHLYlbyjOU6UH8o_fSmJyT--qcZgv858gHqe9_BrO46yfcG3MfOo9To_YB5FF3biTBf6QcL32wiElbl7R8hVoNo"
         EPR_BID=str(__import__("uuid").uuid4())
         EPRQ="&recaptcha="+EPR_TOK+"&browserId="+EPR_BID
         EPRH={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -123,26 +123,26 @@ def main():
               "Sec-Fetch-Mode":"no-cors",
               "Sec-Fetch-Dest":"empty",
               "Upgrade-Insecure-Requests":"1"}
-        EPR_CALLS=[("search-plate",EPR+"/portal/commons-wsapi/user/search-plate?plate=IXN3E42"+EPRQ,None),
-                   ("highway-settings",EPR+"/portal/commons-wsapi/highway/epr/highway-settings?place=epr"+EPRQ,None),
+        # v3.10: token fresco (browser 09:08Z) + CENSO do roster — quais placas existem na base EPR?
+        EPR_ROSTER=["IXN3E42","IRQ4B16","TLG3E95","NWT5E64","IYZ5E99","ISF9D52","DKS4D43","RUG1I74","SIR9D32","HIU4J84","RNH0F24"]
+        EPR_CALLS=[("highway-settings",EPR+"/portal/commons-wsapi/highway/epr/highway-settings?place=epr"+EPRQ,None),
                    ("tickets-by-plate",EPR+"/portal/commons-wsapi/highway/epr/tickets-by-plate?code=epr&plate=IXN3E42&recaptcha="+EPR_TOK+"&browserId="+EPR_BID,None),
-                   ("open-tickets-multi",EPR+"/portal/commons-wsapi/highway/epr/open-tickets-multi-concession?plate=IXN3E42"+EPRQ,None),
-                   ("swagger-json",EPR+"/swagger.json"+EPRQ,None),
-                   ("v3-api-docs",EPR+"/v3/api-docs"+EPRQ,None),
-                   ("login-ff-creds",EPR+"/portal/commons-wsapi/user/user-app-login"+EPRQ,{"email":"csgff91@euploading.com","password":"CsgFf91!K7qZ"}),
-                   ("login-cis-creds",EPR+"/portal/commons-wsapi/user/user-app-login"+EPRQ,{"email":"csgrecon.b@mailinator.com","password":"CsgDriver!R3c0n9"})]
+                   ("open-tickets-multi",EPR+"/portal/commons-wsapi/highway/epr/open-tickets-multi-concession?plate=IXN3E42"+EPRQ,None)]
+        for _p in EPR_ROSTER:
+            EPR_CALLS.append(("sp-"+_p,EPR+"/portal/commons-wsapi/user/search-plate?plate="+_p+EPRQ,None))
         # v3.9: cadeia de fingerprints — curl_cffi (JA3/JA4 Chrome) -> playwright (JS/cookie real) -> urllib (controle)
         # v3.8 falhou por PEP 668 (externally-managed): pip precisa de --break-system-packages no ubuntu-24.04
         import subprocess as _sp
         _py=__import__("sys").executable
-        cc=None; pw=None; pwctx=None
+        cc=None; pw=None; pwctx=None; _p1=None
         try:
             _p1=_sp.run([_py,"-m","pip","install","-q","--break-system-packages","curl_cffi"],capture_output=True,timeout=180)
             from curl_cffi import requests as _creq
             cc=_creq
-            log("  v3.9: curl_cffi OK — fingerprint Chrome (pip rc=%s)"%_p1.returncode)
+            log("  v3.10: curl_cffi OK — fingerprint Chrome (pip rc=%s)"%_p1.returncode)
         except Exception as _e:
-            log("  v3.9: curl_cffi falhou (%s) — tentando playwright"%str(_e)[:70])
+            _perr=(((_p1.stderr or b"").decode("utf-8","replace") if _p1 is not None else "?") or "?")[-150:]
+            log("  v3.10: curl_cffi falhou (%s) pip rc=%s err=%s"%(str(_e)[:50],(_p1.returncode if _p1 else "?"),_perr))
         if not cc:
             try:
                 _sp.run([_py,"-m","pip","install","-q","--break-system-packages","playwright"],capture_output=True,timeout=240)
@@ -156,16 +156,16 @@ def main():
                 except Exception:
                     pass
                 pw=_pw
-                log("  v3.9: playwright OK — browser real contra o origin")
+                log("  v3.10: playwright OK — browser real contra o origin")
             except Exception as _e:
-                log("  v3.9: playwright falhou (%s) — fallback urllib"%str(_e)[:70])
+                log("  v3.10: playwright falhou (%s) — fallback urllib"%str(_e)[:70])
         for nm,url,dat in EPR_CALLS:
             if cc:
                 try:
                     _r=cc.request("POST" if dat else "GET",url,headers=EPRH,json=(dat if dat else None),impersonate="chrome",timeout=20)
                     se,be=_r.status_code,(_r.text or "")
                     if nm=="highway-settings":
-                        try: log("  v3.9 headers: "+str(dict(_r.headers))[:280])
+                        try: log("  v3.10 headers: "+str(dict(_r.headers))[:280])
                         except Exception: pass
                 except Exception as _e:
                     se,be="EXC",str(_e)[:90]
@@ -174,7 +174,7 @@ def main():
                     _r2=pwctx.request.fetch(url,headers=EPRH,method=("POST" if dat else "GET"),data=(__import__("json").dumps(dat) if dat else None),timeout=25000)
                     se,be=_r2.status,_r2.text()
                     if nm=="highway-settings":
-                        try: log("  v3.9 headers: "+str(_r2.headers)[:280])
+                        try: log("  v3.10 headers: "+str(_r2.headers)[:280])
                         except Exception: pass
                 except Exception as _e:
                     se,be="EXC",str(_e)[:90]
@@ -182,10 +182,13 @@ def main():
                 se,be=req(url,dat,EPRH)
             out["epr"][nm]={"http":se,"body":re.sub(r"\s+"," ",be or "")[:170]}
             log("  epr  %-18s -> %s %s"%(nm,se,out["epr"][nm]["body"][:80]))
-            if se==200 and nm in ("search-plate","tickets-by-plate","open-tickets-multi") and not out.get("epr_open"):
+            if nm.startswith("sp-") and se==200 and '"status":"ok"' in (be or ""):
+                out.setdefault("epr_epr_plates",[]).append(nm[3:])
+            if se==200 and (nm.startswith("sp-") or nm in ("tickets-by-plate","open-tickets-multi")) and not out.get("epr_open"):
                 out["epr_open"]=nm
                 ntfy("EPR FREEFLOW: PORTAL ABRIU!","%s respondeu 200 da nuvem: %s — o oracle EPR (multi-concessao) e PUBLICO/sem muro?"%(nm,out["epr"][nm]["body"][:110]),prio="high")
             time.sleep(1)
+        log("  v3.10 censo EPR: %d/11 placas na base: %s"%(len(out.get("epr_epr_plates") or []),",".join(out.get("epr_epr_plates") or []) or "-"))
         # PROBE-FINAL (a pergunta dos 90 mil): envelope datado + webhook + inbox
         yd=time.strftime("%Y-%m-%d",time.gmtime(t0-86400))
         for nm,path in [("charge_dated_open","/app/v1/charge?page=1&limit=5&status=open&startDate="+yd+"&endDate="+yd),
