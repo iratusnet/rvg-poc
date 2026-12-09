@@ -139,7 +139,7 @@ sweep_prefix(){ # $1=pfx $2=cap -> rc 0=HIT 1=esgotou 2=orcamento
     (( SECONDS > TBUDGET )) && { log "sweep $pfx: orcamento"; return 2; }
     local end=$(( n + BATCH - 1 )); (( end >= cap )) && end=$(( cap - 1 ))
     : > "$OUT/b.txt"
-    local i; for (( i=n; i<=end; i++ )); do printf '%s%05x.php/\n' "$pfx" "$i" >> "$OUT/b.txt"; done
+    local i; for (( i=n; i<=end; i++ )); do printf '%s%05x.php/\n' "$FORMS$pfx" "$i" >> "$OUT/b.txt"; done
     local t0=$SECONDS
     probe_batch "$OUT/b.txt" > "$OUT/res.txt"
     local dt=$(( SECONDS - t0 ))
@@ -168,12 +168,14 @@ sweep_prefix(){ # $1=pfx $2=cap -> rc 0=HIT 1=esgotou 2=orcamento
 # ---------- fluxo principal ----------
 log "=== SPRINT START ==="
 OK=0
-try_burst "v1-atual"      "(62)99999-9999" 400 1 && OK=1
-(( OK )) || try_burst "v2-digits"   "62999999999"    400 1 && OK=1
-(( OK )) || try_burst "v3-mask"     "(62) 99999-9999" 400 1 && OK=1
-(( OK )) || try_burst "v4-40partes" "(62)99999-9999"  40 1 && OK=1
-(( OK )) || try_burst "v5-semempty" "(62) 99999-9999" 400 0 && OK=1
-(( OK )) || try_burst "v6-mini"     "62999999999"     40 0 && OK=1
+# diag2 T7: phones que PASSAM = 62-99999-9999 | 62.99999-9999 | 6299999999 | 999999999 | +5562999999999
+#           reprovam = parenteses/espaços. Parte vazia MORTA (suspect nº1 do 400/"0" do sprint v1).
+try_burst "v1-dash400"   "62-99999-9999"  400 0 && OK=1
+(( OK )) || try_burst "v2-dot400"   "62.99999-9999" 400 0 && OK=1
+(( OK )) || try_burst "v3-d10-400"  "6299999999"    400 0 && OK=1
+(( OK )) || try_burst "v4-dash40"   "62-99999-9999"  40 0 && OK=1
+(( OK )) || try_burst "v5-e164"     "+5562999999999" 40 0 && OK=1
+(( OK )) || try_burst "v6-d9"       "999999999"      40 0 && OK=1
 (( OK )) || log "todas as variantes falharam - fallback: fatia slice0 de 6b17beec"
 
 if (( OK )) && (( ${#WIN_PREFIXES[@]} )); then
