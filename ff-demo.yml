@@ -1,0 +1,10 @@
+name: ffdemo
+on:
+  workflow_dispatch:
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: demo ao vivo (IXN3E42 devedora + TLG3E95 quitada)
+        run: python3 scripts/ff_fetch.py IXN3E42 TLG3E95
