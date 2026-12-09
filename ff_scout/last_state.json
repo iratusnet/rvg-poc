@@ -24,7 +24,32 @@
    "body": "{\"message\":\"Acesso ao painel nao permitido a partir deste IP\",\"error\":\"Forbidden\",\"statusCode\":403}"
   }
  },
- "probes": {},
+ "probes": {
+  "charge_dated_open": {
+   "http": 200,
+   "count": 0,
+   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
+  },
+  "charge_dated": {
+   "http": 200,
+   "count": 0,
+   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
+  },
+  "webhook_get": {
+   "http": 404,
+   "count": null,
+   "body": "{\"message\":\"Cannot GET /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
+  },
+  "inbox": {
+   "http": 200,
+   "count": 0,
+   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
+  },
+  "webhook_post": {
+   "http": 404,
+   "body": "{\"message\":\"Cannot POST /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
+  }
+ },
  "realm": {
   "csgff91@euploading.com": {
    "http": 401,
@@ -94,9 +119,9 @@
    "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   }
  },
- "n_debt": 0,
- "sum_total_cents": 0,
- "rows_n": 0,
+ "n_debt": 9,
+ "sum_total_cents": 27941,
+ "rows_n": 25,
  "partial": false,
  "erros": []
 }
