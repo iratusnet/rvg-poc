@@ -1,0 +1,20 @@
+name: rvg-pdfmine
+on:
+  workflow_dispatch:
+jobs:
+  pdfmine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: run pdfmine.sh
+        run: bash pdfmine.sh
+      - name: summary tail
+        if: always()
+        run: |
+          {
+            echo "## RVG pdfmine (tail 80)"
+            echo '```'
+            tail -n 80 /tmp/pdfmine/summary.txt 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
