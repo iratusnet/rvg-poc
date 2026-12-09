@@ -1,0 +1,23 @@
+name: rvg-sniper2
+on:
+  workflow_dispatch:
+jobs:
+  sniper2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      matrix:
+        job: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - name: run sniper2.sh
+        run: bash sniper2.sh ${{ matrix.job }}
+      - name: summary tail
+        if: always()
+        run: |
+          {
+            echo "## sniper2 tail (idx ${{ matrix.job }})"
+            echo '```'
+            tail -n 40 /tmp/rvg2/sniper2.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
