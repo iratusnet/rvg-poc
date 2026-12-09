@@ -136,18 +136,24 @@ while (( lo < N )); do
   # saude do lote
   if (( c200 + c404 > 0 )); then
     degen=0; streak=$((streak+1))
-    if (( streak >= 64 )) && (( ACCELED == 0 )); then
+    if [[ "$MODE" != "fast" && "$MODE" != "fast+" ]] && (( streak >= 32 )); then
+      PMAX=16; BATCH=16; PACING=0.4; MODE="fast"; log "RECOVERED: 32 lotes sãos -> volta fast"
+      streak=0
+    elif (( streak >= 64 )) && (( ACCELED == 0 )); then
       PACING=0.15; MODE="fast+"; ACCELED=1; log "ACCEL: 64 lotes sãos -> pacing 0.15 ($MODE)"
     fi
   else
     streak=0; degen=$((degen+1))
-    if (( degen == 2 )); then
-      log "DEGEN x2 (lote=$nb) -> solve integral"
+    if (( degen % 16 == 2 )); then
+      log "DEGEN x$degen (lote=$nb) -> solve integral"
       fullsolve
     elif (( degen == 8 )) && [[ "$MODE" == "fast" || "$MODE" == "fast+" ]]; then
       PMAX=4; BATCH=8; PACING=1.0; MODE="slow"; log "SLOWMODE: degen x8 -> P4/batch8/pacing1s"
     elif (( degen == 20 )) && [[ "$MODE" == "slow" ]]; then
       PMAX=2; BATCH=4; PACING=1.0; MODE="crawl"; log "CRAWLMODE: degen x20 -> P2/batch4/pacing1s"
+    elif (( degen == 40 )); then
+      log "COOLDOWN: degen x40 -> sleep 90s + solve"
+      sleep 90; fullsolve; degen=0
     fi
   fi
   (( nb % 128 == 0 )) && {
