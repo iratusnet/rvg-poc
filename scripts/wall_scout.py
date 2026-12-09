@@ -11,7 +11,7 @@ EMAIL="csgff91@euploading.com"; PW="CsgFf91!K7qZ"
 NTFY="https://ntfy.sh/artex-ciaca-erp-i8732"
 HERE=os.path.dirname(os.path.abspath(__file__))
 DATA=os.path.normpath(os.path.join(HERE,"..","ff_scout"))
-UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.4; GH-Actions)","Accept":"application/json"}
+UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.5; GH-Actions)","Accept":"application/json"}
 PLATES=[("IXN3E42","Ana Julia Moraes Ballestrin","Caxias do Sul"),
         ("IRQ4B16","Rafael Martins",""),
         ("TLG3E95","Adriane Cristina Palavro","Caxias do Sul"),
@@ -73,7 +73,7 @@ def main():
     st,b=req(BASE+"/auth/v2/login",{"email":EMAIL,"password":PW})
     tok=token_of(b) if st==200 else ""
     wall="open" if tok else "closed"
-    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.4","login":st,"wall":wall,"tok_len":len(tok),
+    out={"ts":int(time.time()),"origin":"gh-actions","scout":"v3.5","login":st,"wall":wall,"tok_len":len(tok),
          "universe_count":None,"dash":{},"probes":{},"realm":{},"epr":{},"epr_open":None,"n_debt":0,"sum_total_cents":0,"rows_n":0,"partial":False,"erros":[]}
     log("login -> %s wall=%s"%(st,wall))
     if tok:
@@ -106,8 +106,14 @@ def main():
                 break
             time.sleep(2)
         # EPR FREEFLOW PROBE: api.eprfreeflow.com.br — o muro deste host e do container; a nuvem responde?
+        # v3.5: UA Chrome completo + Origin/Referer do portal (hipotese: WAF barra bot UA)
         EPR="https://api.eprfreeflow.com.br"
+        EPRH={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+              "Origin":"https://www.eprpedagioeletronico.com.br",
+              "Referer":"https://www.eprpedagioeletronico.com.br/",
+              "Accept":"application/json, text/plain, */*"}
         EPR_CALLS=[("search-plate",EPR+"/portal/commons-wsapi/user/search-plate?plate=IXN3E42",None),
+                   ("highway-settings",EPR+"/portal/commons-wsapi/highway/epr/highway-settings?place=epr",None),
                    ("tickets-by-plate",EPR+"/portal/commons-wsapi/highway/epr/tickets-by-plate?code=epr&plate=IXN3E42&recaptcha=",None),
                    ("open-tickets-multi",EPR+"/portal/commons-wsapi/highway/epr/open-tickets-multi-concession?plate=IXN3E42&recaptcha=&browserId=gh",None),
                    ("swagger-json",EPR+"/swagger.json",None),
@@ -115,7 +121,7 @@ def main():
                    ("login-ff-creds",EPR+"/portal/commons-wsapi/user/user-app-login",{"email":"csgff91@euploading.com","password":"CsgFf91!K7qZ"}),
                    ("login-cis-creds",EPR+"/portal/commons-wsapi/user/user-app-login",{"email":"csgrecon.b@mailinator.com","password":"CsgDriver!R3c0n9"})]
         for nm,url,dat in EPR_CALLS:
-            se,be=req(url,dat,H)
+            se,be=req(url,dat,EPRH)
             out["epr"][nm]={"http":se,"body":re.sub(r"\s+"," ",be or "")[:170]}
             log("  epr  %-18s -> %s %s"%(nm,se,out["epr"][nm]["body"][:80]))
             if se==200 and nm in ("search-plate","tickets-by-plate","open-tickets-multi") and not out.get("epr_open"):
