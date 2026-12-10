@@ -1,0 +1,33 @@
+name: dash-scout
+on:
+  workflow_dispatch:
+  push:
+    branches: [ff-scout]
+    paths:
+      - "scripts/dash_scout.py"
+      - ".github/workflows/dash-scout.yml"
+permissions:
+  contents: write
+concurrency:
+  group: dash-scout
+  cancel-in-progress: false
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: correr forge
+        run: python3 scripts/dash_scout.py
+      - name: commitar resultados
+        run: |
+          git config user.name "dash-scout"
+          git config user.email "dash-scout@users.noreply.github.com"
+          git add ff_scout/
+          if git diff --cached --quiet; then
+            echo "sem mudancas nesta corrida"
+          else
+            TS=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+            git commit -m "dash ${TS} [skip ci]"
+            git push
+          fi
