@@ -1,0 +1,18 @@
+name: ff-watch
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ff-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ff-scout
+      - name: sonda esparcada de api.rotaverdegoias.com.br + auto-chain
+        run: python3 scripts/ff_watch.py
