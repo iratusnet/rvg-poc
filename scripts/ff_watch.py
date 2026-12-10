@@ -235,4 +235,4 @@ def chain(out, log, save):
     log("cadeia FIM verdict=%s tok_len=%d" % (out["verdict"], len(tok)))
 
 if __name__ == "__main__":
-    main()
+    main()# trigger touch 2 (reindex push trigger)
