@@ -1,5 +1,5 @@
 {
- "ts": 1796908508,
+ "ts": 1796909088,
  "origin": "gh-actions",
  "scout": "v3.16",
  "login": 200,
@@ -24,32 +24,7 @@
    "body": "{\"message\":\"Acesso ao painel nao permitido a partir deste IP\",\"error\":\"Forbidden\",\"statusCode\":403}"
   }
  },
- "probes": {
-  "charge_dated_open": {
-   "http": 200,
-   "count": 0,
-   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
-  },
-  "charge_dated": {
-   "http": 200,
-   "count": 0,
-   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
-  },
-  "webhook_get": {
-   "http": 404,
-   "count": null,
-   "body": "{\"message\":\"Cannot GET /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
-  },
-  "inbox": {
-   "http": 200,
-   "count": 0,
-   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
-  },
-  "webhook_post": {
-   "http": 404,
-   "body": "{\"message\":\"Cannot POST /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
-  }
- },
+ "probes": {},
  "realm": {
   "csgmxw26794@euploading.com/dash/dev": {
    "http": 401,
