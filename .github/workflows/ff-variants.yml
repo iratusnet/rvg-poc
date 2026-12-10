@@ -1,0 +1,33 @@
+name: ff-variants
+on:
+  workflow_dispatch:
+  push:
+    branches: [ff-scout]
+    paths:
+      - "scripts/ff_variants.py"
+      - ".github/workflows/ff-variants.yml"
+permissions:
+  contents: write
+concurrency:
+  group: ff-variants
+  cancel-in-progress: false
+jobs:
+  variants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: correr matriz de variantes
+        run: python3 scripts/ff_variants.py
+      - name: commitar resultados
+        run: |
+          git config user.name "ff-scout"
+          git config user.email "ff-scout@users.noreply.github.com"
+          git add ff_variants/
+          if git diff --cached --quiet; then
+            echo "sem mudancas nesta corrida"
+          else
+            TS=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+            git commit -m "variants ${TS} [skip ci]"
+            git push
+          fi
