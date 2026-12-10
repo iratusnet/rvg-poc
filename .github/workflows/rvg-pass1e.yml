@@ -11,6 +11,9 @@ on:
       end:
         description: 'slice end'
         default: '1000000'
+      pfx:
+        description: 'epoch prefix (8 hex chars)'
+        default: '6b181c03'
 jobs:
   pass1e:
     runs-on: ubuntu-latest
@@ -18,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: run pass1e.sh
-        run: bash pass1e.sh "${{ inputs.idx }}" "${{ inputs.start }}" "${{ inputs.end }}"
+        run: bash pass1e.sh "${{ inputs.idx }}" "${{ inputs.start }}" "${{ inputs.end }}" "${{ inputs.pfx }}"
       - name: upload pass1e artifact
         if: always()
         uses: actions/upload-artifact@v4
