@@ -1,0 +1,330 @@
+{
+ "ts": "2026-12-10T22:42:01Z",
+ "total_requests": 15,
+ "status_counts": {
+  "403": 11,
+  "118": 1,
+  "404": 3
+ },
+ "any_200": [],
+ "results": [
+  {
+   "name": "rot_GET_root_baseline",
+   "ts": "2026-12-10T22:41:37Z",
+   "host": "api.rotaverdegoias.com.br",
+   "method": "GET",
+   "path": "/",
+   "status": 403,
+   "reason": "Forbidden",
+   "headers": {
+    "server": "awselb/2.0",
+    "date": "Thu, 10 Dec 2026 22:41:38 GMT",
+    "content-type": "text/html",
+    "content-length": "118",
+    "connection": "close",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload"
+   },
+   "body_head": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n",
+   "error": null
+  },
+  {
+   "name": "rot_GET_health",
+   "ts": "2026-12-10T22:41:39Z",
+   "host": "api.rotaverdegoias.com.br",
+   "method": "GET",
+   "path": "/health",
+   "status": 403,
+   "reason": "Forbidden",
+   "headers": {
+    "server": "awselb/2.0",
+    "date": "Thu, 10 Dec 2026 22:41:40 GMT",
+    "content-type": "text/html",
+    "content-length": "118",
+    "connection": "close",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload"
+   },
+   "body_head": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n",
+   "error": null
+  },
+  {
+   "name": "rot_GET_searchstates",
+   "ts": "2026-12-10T22:41:41Z",
+   "host": "api.rotaverdegoias.com.br",
+   "method": "GET",
+   "path": "/portal/commons-wsapi/user/search-states",
+   "status": 403,
+   "reason": "Forbidden",
+   "headers": {
+    "server": "awselb/2.0",
+    "date": "Thu, 10 Dec 2026 22:41:41 GMT",
+    "content-type": "text/html",
+    "content-length": "118",
+    "connection": "close",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload"
+   },
+   "body_head": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n",
+   "error": null
+  },
+  {
+   "name": "rot_POST_login_plain",
+   "ts": "2026-12-10T22:41:42Z",
+   "host": "api.rotaverdegoias.com.br",
+   "method": "POST",
+   "path": "/portal/commons-wsapi/user/user-app-login?recaptcha=&browserId=ff-variants",
+   "status": 403,
+   "reason": "Forbidden",
+   "headers": {
+    "server": "awselb/2.0",
+    "date": "Thu, 10 Dec 2026 22:41:43 GMT",
+    "content-type": "text/html",
+    "content-length": "118",
+    "connection": "close",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload"
+   },
+   "body_head": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n",
+   "error": null
+  },
+  {
+   "name": "rot_POST_login_portal_hdrs",
+   "ts": "2026-12-10T22:41:44Z",
+   "host": "api.rotaverdegoias.com.br",
+   "method": "POST",
+   "path": "/portal/commons-wsapi/user/user-app-login?recaptcha=&browserId=ff-variants",
+   "status": 403,
+   "reason": "Forbidden",
+   "headers": {
+    "server": "awselb/2.0",
+    "date": "Thu, 10 Dec 2026 22:41:45 GMT",
+    "content-type": "text/html",
+    "content-length": "520",
+    "connection": "close",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload"
+   },
+   "body_head": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n",
+   "error": null
+  },
+  {
+   "name": "rot_GET_root_portal_hdrs",
+   "ts": "2026-12-10T22:41:46Z",
+   "host": "api.rotaverdegoias.com.br",
+   "method": "GET",
+   "path": "/",
+   "status": 403,
+   "reason": "Forbidden",
+   "headers": {
+    "server": "awselb/2.0",
+    "date": "Thu, 10 Dec 2026 22:41:46 GMT",
+    "content-type": "text/html",
+    "content-length": "520",
+    "connection": "close",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload"
+   },
+   "body_head": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n",
+   "error": null
+  },
+  {
+   "name": "rot_GET_root_sni_eb",
+   "ts": "2026-12-10T22:41:47Z",
+   "host": "api.rotaverdegoias.com.br",
+   "method": "GET",
+   "path": "/",
+   "status": 403,
+   "reason": "Forbidden",
+   "headers": {
+    "server": "awselb/2.0",
+    "date": "Thu, 10 Dec 2026 22:41:48 GMT",
+    "content-type": "text/html",
+    "content-length": "118",
+    "connection": "close",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload"
+   },
+   "body_head": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n",
+   "error": null
+  },
+  {
+   "name": "rot_GET_root_host_eb",
+   "ts": "2026-12-10T22:41:49Z",
+   "host": "api.rotaverdegoias.com.br",
+   "method": "GET",
+   "path": "/",
+   "status": 403,
+   "reason": "Forbidden",
+   "headers": {
+    "server": "awselb/2.0",
+    "date": "Thu, 10 Dec 2026 22:41:50 GMT",
+    "content-type": "text/html",
+    "content-length": "118",
+    "connection": "close",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload"
+   },
+   "body_head": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n",
+   "error": null
+  },
+  {
+   "name": "rot_POST_login_accept_html",
+   "ts": "2026-12-10T22:41:51Z",
+   "host": "api.rotaverdegoias.com.br",
+   "method": "POST",
+   "path": "/portal/commons-wsapi/user/user-app-login?recaptcha=&browserId=ff-variants",
+   "status": 403,
+   "reason": "Forbidden",
+   "headers": {
+    "server": "awselb/2.0",
+    "date": "Thu, 10 Dec 2026 22:41:51 GMT",
+    "content-type": "text/html",
+    "content-length": "520",
+    "connection": "close",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload"
+   },
+   "body_head": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n",
+   "error": null
+  },
+  {
+   "name": "rot_GET_root_http2_curl",
+   "ts": "2026-12-10T22:41:52Z",
+   "host": "api.rotaverdegoias.com.br",
+   "method": "GET",
+   "path": "/",
+   "curl_out": "2 403 118",
+   "status": 118,
+   "error": null
+  },
+  {
+   "name": "epr_GET_root",
+   "ts": "2026-12-10T22:41:54Z",
+   "host": "api.eprfreeflow.com.br",
+   "method": "GET",
+   "path": "/",
+   "status": 403,
+   "reason": "Forbidden",
+   "headers": {
+    "server": "awselb/2.0",
+    "date": "Thu, 10 Dec 2026 22:41:55 GMT",
+    "content-type": "text/html",
+    "content-length": "118",
+    "connection": "close",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload"
+   },
+   "body_head": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n",
+   "error": null
+  },
+  {
+   "name": "epr_POST_login",
+   "ts": "2026-12-10T22:41:56Z",
+   "host": "api.eprfreeflow.com.br",
+   "method": "POST",
+   "path": "/portal/commons-wsapi/user/user-app-login?recaptcha=&browserId=ff-variants",
+   "status": 403,
+   "reason": "Forbidden",
+   "headers": {
+    "server": "awselb/2.0",
+    "date": "Thu, 10 Dec 2026 22:41:56 GMT",
+    "content-type": "text/html",
+    "content-length": "118",
+    "connection": "close",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload"
+   },
+   "body_head": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n",
+   "error": null
+  },
+  {
+   "name": "csg_GET_searchstates_control",
+   "ts": "2026-12-10T22:41:57Z",
+   "host": "api.freeflow.csg.com.br",
+   "method": "GET",
+   "path": "/portal/commons-wsapi/user/search-states",
+   "status": 404,
+   "reason": "Not Found",
+   "headers": {
+    "server": "nginx",
+    "date": "Thu, 10 Dec 2026 22:41:58 GMT",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "102",
+    "connection": "close",
+    "cross-origin-opener-policy": "same-origin",
+    "cross-origin-resource-policy": "same-origin",
+    "origin-agent-cluster": "?1",
+    "referrer-policy": "no-referrer",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-dns-prefetch-control": "off",
+    "x-download-options": "noopen",
+    "x-frame-options": "SAMEORIGIN",
+    "x-permitted-cross-domain-policies": "none",
+    "x-xss-protection": "0",
+    "vary": "Origin",
+    "access-control-expose-headers": "Retry-After,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset,X-RateLimit-Retry-After",
+    "x-trace-id": "d816f6e1-1c99-4cae-b902-36382ca9928e",
+    "etag": "W/\"66-IEyV2iemrNQPMNkm3FVjJwTeGLA\""
+   },
+   "body_head": "{\"message\":\"Cannot GET /portal/commons-wsapi/user/search-states\",\"error\":\"Not Found\",\"statusCode\":404}",
+   "error": null
+  },
+  {
+   "name": "csg_POST_login_contract",
+   "ts": "2026-12-10T22:41:59Z",
+   "host": "api.freeflow.csg.com.br",
+   "method": "POST",
+   "path": "/portal/commons-wsapi/user/user-app-login?recaptcha=&browserId=ff-variants",
+   "status": 404,
+   "reason": "Not Found",
+   "headers": {
+    "server": "nginx",
+    "date": "Thu, 10 Dec 2026 22:41:59 GMT",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "137",
+    "connection": "close",
+    "cross-origin-opener-policy": "same-origin",
+    "cross-origin-resource-policy": "same-origin",
+    "origin-agent-cluster": "?1",
+    "referrer-policy": "no-referrer",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-dns-prefetch-control": "off",
+    "x-download-options": "noopen",
+    "x-frame-options": "SAMEORIGIN",
+    "x-permitted-cross-domain-policies": "none",
+    "x-xss-protection": "0",
+    "vary": "Origin",
+    "access-control-expose-headers": "Retry-After,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset,X-RateLimit-Retry-After",
+    "x-trace-id": "2f7bd90d-408e-4160-81af-f1886c767122",
+    "etag": "W/\"89-oYfz9F1W5ET59mHBelUAkjxKZxM\""
+   },
+   "body_head": "{\"message\":\"Cannot POST /portal/commons-wsapi/user/user-app-login?recaptcha=&browserId=ff-variants\",\"error\":\"Not Found\",\"statusCode\":404}",
+   "error": null
+  },
+  {
+   "name": "csg_GET_root",
+   "ts": "2026-12-10T22:42:00Z",
+   "host": "api.freeflow.csg.com.br",
+   "method": "GET",
+   "path": "/",
+   "status": 404,
+   "reason": "Not Found",
+   "headers": {
+    "server": "nginx",
+    "date": "Thu, 10 Dec 2026 22:42:00 GMT",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "63",
+    "connection": "close",
+    "cross-origin-opener-policy": "same-origin",
+    "cross-origin-resource-policy": "same-origin",
+    "origin-agent-cluster": "?1",
+    "referrer-policy": "no-referrer",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "x-dns-prefetch-control": "off",
+    "x-download-options": "noopen",
+    "x-frame-options": "SAMEORIGIN",
+    "x-permitted-cross-domain-policies": "none",
+    "x-xss-protection": "0",
+    "vary": "Origin",
+    "access-control-expose-headers": "Retry-After,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset,X-RateLimit-Retry-After",
+    "x-trace-id": "cfd25b0b-8808-480d-b51c-778d60244a3c",
+    "etag": "W/\"3f-BunLb98SCK6azHy0RO08GDnFBek\""
+   },
+   "body_head": "{\"message\":\"Cannot GET /\",\"error\":\"Not Found\",\"statusCode\":404}",
+   "error": null
+  }
+ ]
+}
