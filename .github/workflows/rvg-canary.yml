@@ -1,0 +1,40 @@
+name: rvg-canary
+on:
+  workflow_dispatch:
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - name: run canary.sh
+        run: bash canary.sh
+      - name: upload canary artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: canary-out
+          path: /tmp/rvgcanary/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: summary
+        if: always()
+        run: |
+          {
+            echo "## canario decisivo (epoch conhecido)"
+            echo '```'
+            grep -E 'epoch|resposta|direct|HIT|CENSUS|FECHADO|ALLMISS|wall|WALL|orcamento|budget|calib|warmup' /tmp/rvgcanary/canary.log 2>/dev/null | tail -n 60 || true
+            echo '```'
+            if [[ -f /tmp/rvgcanary/censo.txt ]]; then
+              echo "### censo (head 1500)"
+              echo '```'
+              head -c 1500 /tmp/rvgcanary/censo.txt 2>/dev/null || true
+              echo '```'
+            fi
+            if [[ -f /tmp/rvgcanary/rvg_dump_raw.txt ]]; then
+              echo "### dump (head 80)"
+              echo '```'
+              head -n 80 /tmp/rvgcanary/rvg_dump_raw.txt 2>/dev/null || true
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
