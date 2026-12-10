@@ -76,14 +76,21 @@ warmup(){
 
 log "=== S5E START idx=$IDX pfx=$PFX ==="
 beacon "s5e-start idx=$IDX pfx=$PFX ts=$(date -u +%s)"
-if ! warmup; then log "WARMUP FALHOU - abort"; beacon "s5e-dead idx=$IDX warmup=fail"; exit 1; fi
+# calib PRIMEIRO: forms/ acessivel = oracle valido (a pagina pode estar no muro -
+# o que NAO invalida o probe de forms/). warmup vira fallback, nao porta de entrada.
+# (fix 10/dez: jobs morrendo em "WARMUP FALHOU - abort" durante muro)
 read -r pi pd < <(calibpair)
 log "calib: existe=$pi ausente=$pd"
 if [[ "$pi" != "200" || "$pd" != "404" ]]; then
-  log "calib ruim - wallbreak + recalib"
-  wallbreak
+  log "calib ruim - warmup de socorro"
+  if ! warmup; then log "WARMUP FALHOU - abort"; beacon "s5e-dead idx=$IDX warmup=fail"; exit 1; fi
   read -r pi pd < <(calibpair)
   log "recalib: existe=$pi ausente=$pd"
+  if [[ "$pi" != "200" || "$pd" != "404" ]]; then
+    wallbreak
+    read -r pi pd < <(calibpair)
+    log "recalib2: existe=$pi ausente=$pd"
+  fi
   [[ "$pi" != "200" || "$pd" != "404" ]] && { log "CALIB RUIM - abort"; beacon "s5e-dead idx=$IDX"; exit 1; }
 fi
 
