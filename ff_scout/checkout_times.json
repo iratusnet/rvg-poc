@@ -1,5 +1,5 @@
 {
- "ts": 1796873274,
+ "ts": 1796882674,
  "origin": "gh-actions",
  "wall": "open",
  "plates": {
@@ -404,7 +404,7 @@
    "dono": "Herbert Ettore Santos",
    "cidade": "Maringá",
    "count": 2,
-   "total": 2349,
+   "total": 2350,
    "rows": [
     {
      "id": 2178519,
@@ -420,7 +420,7 @@
      "lane": "03",
      "avail": "2024-07-17T23:12:42.910Z",
      "cstatus": "open",
-     "feesAt": "2026-12-09T03:42:33.757Z"
+     "feesAt": "2026-12-10T04:27:10.767Z"
     },
     {
      "id": 2407216,
@@ -429,14 +429,14 @@
      "over": true,
      "rate": 900,
      "fine": 18,
-     "interest": 255,
+     "interest": 256,
      "disc": 0,
      "osa": "",
      "plaza": "ERS240-Km30,5-Oeste",
      "lane": "02",
      "avail": "2024-07-26T18:31:50.930Z",
      "cstatus": "open",
-     "feesAt": "2026-12-09T03:43:36.125Z"
+     "feesAt": "2026-12-10T04:27:10.767Z"
     }
    ],
    "checkout_status": 201
@@ -461,7 +461,7 @@
      "lane": "03",
      "avail": "2025-05-13T13:00:16.857Z",
      "cstatus": "open",
-     "feesAt": "2026-12-09T05:40:01.290Z"
+     "feesAt": "2026-12-10T05:48:01.283Z"
     }
    ],
    "checkout_status": 201
@@ -486,7 +486,7 @@
      "lane": "02",
      "avail": "2026-03-15T18:43:08.803Z",
      "cstatus": "open",
-     "feesAt": "2026-12-09T05:40:01.290Z"
+     "feesAt": "2026-12-10T05:48:01.283Z"
     }
    ],
    "checkout_status": 201
