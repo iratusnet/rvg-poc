@@ -1,0 +1,45 @@
+name: rvg-rest
+on:
+  workflow_dispatch:
+jobs:
+  rest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: rest routes discovery
+        run: |
+          set -u
+          BASE="https://rotaverdegoias.com.br"
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          mkdir -p /tmp/rvgrestr
+          echo "=== elementor-pro/v1 INDEX ==="
+          curl -s --max-time 25 -A "$UA" "$BASE/?rest_route=/elementor-pro/v1" -o /tmp/rvgrestr/ep1.json
+          echo "bytes: $(wc -c < /tmp/rvgrestr/ep1.json)"
+          head -c 4000 /tmp/rvgrestr/ep1.json
+          echo ""
+          echo "=== ROOT routes filtradas (form/entry/upload/file/elementor) ==="
+          curl -s --max-time 30 -A "$UA" "$BASE/?rest_route=/" -o /tmp/rvgrestr/root.json
+          echo "bytes: $(wc -c < /tmp/rvgrestr/root.json)"
+          python3 - <<'PY'
+          import json
+          d = json.load(open('/tmp/rvgrestr/root.json'))
+          routes = d.get('routes', {})
+          print("total routes:", len(routes))
+          for r in sorted(routes):
+            rl = r.lower()
+            if any(k in rl for k in ('form', 'entry', 'entries', 'upload', 'file', 'elementor')):
+              methods = set()
+              for m, spec in routes[r].items():
+                if isinstance(spec, dict) and m in ('get', 'post', 'methods', 'namespace', 'endpoints'):
+                  methods.add(m)
+              print(r, '->', ','.join(sorted(methods))[:120])
+          PY
+          echo "=== END ==="
+      - name: upload rest artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rest-probe
+          path: /tmp/rvgrestr/
+          if-no-files-found: ignore
+          retention-days: 7
