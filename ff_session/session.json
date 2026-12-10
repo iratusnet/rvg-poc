@@ -1,0 +1,77 @@
+{
+ "ts": 1796940896,
+ "origin": "gh-actions",
+ "script": "ff_session/1.0",
+ "email": "rvg.i69.1796940896@mailinator.com",
+ "plate": "IXN3E42",
+ "probes": {
+  "https://api.rotaverdegoias.com.br": {
+   "http": 403,
+   "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
+  },
+  "https://api.eprfreeflow.com.br": {
+   "http": 403,
+   "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
+  },
+  "https://api.freeflow.csg.com.br": {
+   "http": 404,
+   "body": "{\"message\":\"Cannot GET /portal/commons-wsapi/user/search-states\",\"error\":\"Not Found\",\"statusCode\":404}"
+  }
+ },
+ "chain": {
+  "create_user": {
+   "path": "/portal/commons-wsapi/user/create-user",
+   "http": 403,
+   "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
+  },
+  "activation_code_snapshot": "",
+  "activate": {
+   "http": null,
+   "body": "sem codigo na resposta do create-user"
+  },
+  "login": {
+   "http": 403,
+   "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
+  },
+  "login_alt": {
+   "http": 403,
+   "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
+  },
+  "refresh": {
+   "http": null,
+   "body": "sem refreshToken na resposta do login"
+  },
+  "jwt_claims": {
+   "_none": "sem token"
+  }
+ },
+ "samples": {
+  "open_tickets_IXN3E42": {
+   "path": "/portal/commons-wsapi/highway/rotaverde/open-tickets-multi-concession?plate=IXN3E42",
+   "http": 403,
+   "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
+  },
+  "open_summary": {
+   "path": "/app/v1/charge/open-summary?licensePlate=IXN3E42",
+   "http": 403,
+   "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
+  },
+  "metrics_passes": {
+   "path": "/dashboard/v1/metrics/passes?page=1&limit=5",
+   "http": 403,
+   "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
+  },
+  "user_wsapi": {
+   "path": "/portal/user-wsapi/user",
+   "http": 403,
+   "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
+  },
+  "highway_settings": {
+   "path": "/portal/commons-wsapi/highway/rotaverde/highway-settings?place=rotaverde",
+   "http": 403,
+   "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
+  }
+ },
+ "base": "https://api.rotaverdegoias.com.br",
+ "verdict": "chain-incomplete"
+}

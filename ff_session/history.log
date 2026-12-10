@@ -1,0 +1,34 @@
+2026-12-10T22:14:57Z probe https://api.rotaverdegoias.com.br -> 403
+2026-12-10T22:14:59Z probe https://api.eprfreeflow.com.br -> 403
+2026-12-10T22:15:00Z probe https://api.freeflow.csg.com.br -> 404
+2026-12-10T22:15:01Z base escolhida: https://api.rotaverdegoias.com.br (http probe 403)
+2026-12-10T22:15:02Z create-user /portal/commons-wsapi/user/create-user -> 403 <html>
+<head><title>403 Forbidden</title></head>
+<body>
+<center><h1>403 Forbi
+2026-12-10T22:15:02Z codigo de ativacao snapshotado: ''
+2026-12-10T22:15:02Z activate PULADO (sem codigo)
+2026-12-10T22:15:02Z login -> 403 tok_len=0
+2026-12-10T22:15:04Z login_alt -> 403
+2026-12-10T22:15:05Z refresh PULADO (sem refreshToken)
+2026-12-10T22:15:06Z sample open_tickets_IXN3E42 -> 403 <html>
+<head><title>403 Forbidden</title></head>
+<body>
+<center><h1
+2026-12-10T22:15:07Z sample open_summary -> 403 <html>
+<head><title>403 Forbidden</title></head>
+<body>
+<center><h1
+2026-12-10T22:15:09Z sample metrics_passes -> 403 <html>
+<head><title>403 Forbidden</title></head>
+<body>
+<center><h1
+2026-12-10T22:15:11Z sample user_wsapi -> 403 <html>
+<head><title>403 Forbidden</title></head>
+<body>
+<center><h1
+2026-12-10T22:15:13Z sample highway_settings -> 403 <html>
+<head><title>403 Forbidden</title></head>
+<body>
+<center><h1
+2026-12-10T22:15:14Z FIM verdict=chain-incomplete base=https://api.rotaverdegoias.com.br tok_len=0
