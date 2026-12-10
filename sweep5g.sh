@@ -94,7 +94,7 @@ awk -v p="6b181bf0" -v f="$FORMS" 'BEGIN{for(i=0;i<1000000;i++) printf "%s%s%05x
 shuf /tmp/rvgs5g_ua.txt -o /tmp/rvgs5g_ua.txt
 shuf /tmp/rvgs5g_ub.txt -o /tmp/rvgs5g_ub.txt
 shuf /tmp/rvgs5g_uc.txt -o /tmp/rvgs5g_uc.txt
-log "decks embaralhados ($N cada; lote=12A+5B+3C)"
+log "decks embaralhados ($N cada; lote=36A+2B+2C)"
 
 hitUrl=""
 drawn=0; t0=$(date +%s); nb=0
