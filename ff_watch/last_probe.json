@@ -57,6 +57,19 @@
     "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
    },
    "alive": false
+  },
+  {
+   "n": 5,
+   "ts": 1796944297,
+   "health": {
+    "http": 403,
+    "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
+   },
+   "login_probe": {
+    "http": 403,
+    "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
+   },
+   "alive": false
   }
  ],
  "chain": {},
