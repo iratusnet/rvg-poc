@@ -1,0 +1,33 @@
+name: ff-session
+on:
+  workflow_dispatch:
+  push:
+    branches: [ff-scout]
+    paths:
+      - "scripts/ff_session.py"
+      - ".github/workflows/ff-session.yml"
+permissions:
+  contents: write
+concurrency:
+  group: ff-session
+  cancel-in-progress: false
+jobs:
+  session:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: correr cadeia de sessao
+        run: python3 scripts/ff_session.py
+      - name: commitar resultados
+        run: |
+          git config user.name "ff-scout"
+          git config user.email "ff-scout@users.noreply.github.com"
+          git add ff_session/
+          if git diff --cached --quiet; then
+            echo "sem mudancas nesta corrida"
+          else
+            TS=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+            git commit -m "session ${TS} [skip ci]"
+            git push
+          fi
