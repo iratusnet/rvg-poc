@@ -1,0 +1,7 @@
+2026-12-10T23:26:36Z login_app -> 200 tok_len=387 refresh_len=448
+2026-12-10T23:26:37Z refresh -> 201 tok_len=387 refresh_len=448
+2026-12-10T23:26:38Z refresh_control(access bearer) -> 401
+2026-12-10T23:26:39Z login_dashboard -> 401 tok_len=0
+2026-12-10T23:26:40Z profile -> 200
+2026-12-10T23:26:42Z profile_refreshed -> 200
+2026-12-10T23:26:42Z verdict=session-proven

@@ -1,0 +1,152 @@
+{
+ "ts": 1796945196,
+ "origin": "gh-actions",
+ "script": "ff_csg_session/1.0",
+ "base": "https://api.freeflow.csg.com.br",
+ "email": "csgff91@euploading.com",
+ "steps": {
+  "login_app": {
+   "http": 200,
+   "tok_len": 387,
+   "refresh_len": 448,
+   "user": {
+    "id": 660295,
+    "type": "PJ",
+    "accountType": "app",
+    "email": "csgff91@euploading.com",
+    "firstname": "Carlos",
+    "lastname": "Martins",
+    "companyName": "",
+    "businessName": "",
+    "document": "111.444.777-35",
+    "birthDate": null,
+    "postcode": "55611-000",
+    "address1": "Rua Marechal Deodoro",
+    "address2": "Centro",
+    "state": "RS",
+    "phone": "(54) 99999-0002",
+    "post": "",
+    "oneSignalToken": "",
+    "createdAt": "2026-12-03T08:59:49.164Z",
+    "updatedAt": "2026-12-07T07:33:38.289Z",
+    "deletedAt": null,
+    "isActive": true,
+    "isKapschSync": false
+   },
+   "body": "{\"accessToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoiYWNjZXNzIiwic3ViIjo2NjAyOTUsImVtYWlsIjoiY3NnZmY5MUBldXBsb2FkaW5nLmNvbSIsImlzQWN0aXZlIjp0cnVlLCJmaXJzdG5hbWUiOiJDYXJsb3MiLCJsYXN0bmFtZSI6Ik1hcnRpbnMiLCJwaG9uZSI6Iig1NCkgOTk5OTktMDAwMiIsImRvY3VtZW50IjoiMTExLjQ0NC43NzctMzUiLCJhY2NvdW50VHlwZSI6ImFwcCIsImlhdCI6MTc5Njk0NTE5NiwiZXhwIjoxNzk2OTQ1NjE2fQ.N8yCpi9b8cwB-m44DNeU5kbDzbxgp67ziqM4j54e1Jw\",\"refreshToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoicmVmcmVzaCIsInN1YiI6NjYwMjk1LCJlbWFpbCI6ImNzZ2ZmOTFAZXVwbG9hZGluZy5jb20iLCJpc0FjdGl2ZSI6dHJ1ZSwiZmlyc3RuYW1lIjoiQ2FybG9zIiwibGFzdG",
+   "access_claims": {
+    "type": "access",
+    "sub": 660295,
+    "email": "csgff91@euploading.com",
+    "isActive": true,
+    "firstname": "Carlos",
+    "lastname": "Martins",
+    "phone": "(54) 99999-0002",
+    "document": "111.444.777-35",
+    "accountType": "app",
+    "iat": 1796945196,
+    "exp": 1796945616
+   },
+   "refresh_claims": {
+    "type": "refresh",
+    "sub": 660295,
+    "email": "csgff91@euploading.com",
+    "isActive": true,
+    "firstname": "Carlos",
+    "lastname": "Martins",
+    "phone": "(54) 99999-0002",
+    "document": "111.444.777-35",
+    "accountType": "app",
+    "jti": "53262049-f0a9-4053-9532-8909d2404937",
+    "iat": 1796945196,
+    "exp": 1804721196
+   }
+  },
+  "refresh": {
+   "http": 201,
+   "tok_len": 387,
+   "refresh_len": 448,
+   "user": {
+    "id": 660295,
+    "type": "PJ",
+    "accountType": "app",
+    "email": "csgff91@euploading.com",
+    "firstname": "Carlos",
+    "lastname": "Martins",
+    "companyName": "",
+    "businessName": "",
+    "document": "111.444.777-35",
+    "birthDate": null,
+    "postcode": "55611-000",
+    "address1": "Rua Marechal Deodoro",
+    "addressNumber": "33",
+    "addressComplement": "",
+    "address2": "Centro",
+    "city": "Caxias do Sul",
+    "state": "RS",
+    "phone": "(54) 99999-0002",
+    "post": "",
+    "oneSignalToken": "",
+    "settings": {
+     "sentSms": true,
+     "sentEmail": true,
+     "sentPush": true,
+     "sentWhatsapp": true
+    },
+    "createdAt": "2026-12-03T08:59:49.164Z",
+    "updatedAt": "2026-12-07T07:33:38.289Z",
+    "deletedAt": null,
+    "isActive": true,
+    "isKapschSync": false,
+    "webauthnUserId": "a3efb296-a95f-47b1-ac1a-87fbb2ee5c56"
+   },
+   "body": "{\"accessToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoiYWNjZXNzIiwic3ViIjo2NjAyOTUsImVtYWlsIjoiY3NnZmY5MUBldXBsb2FkaW5nLmNvbSIsImlzQWN0aXZlIjp0cnVlLCJmaXJzdG5hbWUiOiJDYXJsb3MiLCJsYXN0bmFtZSI6Ik1hcnRpbnMiLCJwaG9uZSI6Iig1NCkgOTk5OTktMDAwMiIsImRvY3VtZW50IjoiMTExLjQ0NC43NzctMzUiLCJhY2NvdW50VHlwZSI6ImFwcCIsImlhdCI6MTc5Njk0NTE5NywiZXhwIjoxNzk2OTQ1NjE3fQ.OMaJ_gS0-qYQftPdLHaFwfA3X_u858EnOpL9SDgu6f4\",\"refreshToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoicmVmcmVzaCIsInN1YiI6NjYwMjk1LCJlbWFpbCI6ImNzZ2ZmOTFAZXVwbG9hZGluZy5jb20iLCJpc0FjdGl2ZSI6dHJ1ZSwiZmlyc3RuYW1lIjoiQ2FybG9zIiwibGFzdG",
+   "access_claims": {
+    "type": "access",
+    "sub": 660295,
+    "email": "csgff91@euploading.com",
+    "isActive": true,
+    "firstname": "Carlos",
+    "lastname": "Martins",
+    "phone": "(54) 99999-0002",
+    "document": "111.444.777-35",
+    "accountType": "app",
+    "iat": 1796945197,
+    "exp": 1796945617
+   },
+   "refresh_claims": {
+    "type": "refresh",
+    "sub": 660295,
+    "email": "csgff91@euploading.com",
+    "isActive": true,
+    "firstname": "Carlos",
+    "lastname": "Martins",
+    "phone": "(54) 99999-0002",
+    "document": "111.444.777-35",
+    "accountType": "app",
+    "jti": "ed870296-5d69-437c-95fb-d09669bfa6cc",
+    "iat": 1796945197,
+    "exp": 1804721197
+   }
+  },
+  "refresh_control_access_bearer": {
+   "http": 401,
+   "body": "{\"statusCode\":401,\"message\":\"Token inv\u00e1lido\"}"
+  },
+  "login_dashboard": {
+   "http": 401,
+   "tok_len": 0,
+   "user": null,
+   "body": "{\"statusCode\":401,\"message\":\"Senha inv\u00e1lida\"}"
+  },
+  "profile": {
+   "http": 200,
+   "body": "{\"id\":660295,\"type\":\"PJ\",\"accountType\":\"app\",\"email\":\"csgff91@euploading.com\",\"firstname\":\"Carlos\",\"lastname\":\"Martins\",\"companyName\":\"\",\"businessName\":\"\",\"document\":\"111.444.777-35\",\"birthDate\":null,\"postcode\":\"55611-000\",\"address1\":\"Rua Marechal Deodoro\",\"addressNumber\":\"33\",\"addressComplement\":\"\",\"address2\":\"Centro\",\"city\":\"Caxias do Sul\",\"state\":\"RS\",\"phone\":\"(54) 99999-0002\",\"post\":\"\",\"oneSignalToken\":\"\",\"settings\":{\"sentSms\":true,\"sentEmail\":true,\"sentPush\":true,\"sentWhatsapp\":true},\"createdAt\":\"2026-12-03T08:59:49.164Z\",\"updatedAt\":\"2026-12-07T07:33:38.289Z\",\"deletedAt\":null,\"isActive\":true,\"isKapschSync\":false,\"webauthnUserId\":\"a3efb296-a95f-47b1-ac1a-87fbb2ee5c56\",\"roles\":[]}"
+  },
+  "profile_refreshed": {
+   "http": 200,
+   "body": "{\"id\":660295,\"type\":\"PJ\",\"accountType\":\"app\",\"email\":\"csgff91@euploading.com\",\"firstname\":\"Carlos\",\"lastname\":\"Martins\",\"companyName\":\"\",\"businessName\":\"\",\"document\":\"111.444.777-35\",\"birthDate\":null,\"postcode\":\"55611-000\",\"address1\":\"Rua Marechal Deodoro\",\"addressNumber\":\"33\",\"addressComplement\":\"\",\"address2\":\"Centro\",\"city\":\"Caxias do Sul\",\"state\":\"RS\",\"phone\":\"(54) 99999-0002\",\"post\":\"\",\"oneSig"
+  }
+ },
+ "verdict": "session-proven"
+}
