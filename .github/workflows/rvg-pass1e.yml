@@ -1,0 +1,38 @@
+name: rvg-pass1e
+on:
+  workflow_dispatch:
+    inputs:
+      idx:
+        description: 'slice id'
+        default: 'x'
+      start:
+        description: 'slice start (0..999999)'
+        default: '0'
+      end:
+        description: 'slice end'
+        default: '1000000'
+jobs:
+  pass1e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - name: run pass1e.sh
+        run: bash pass1e.sh "${{ inputs.idx }}" "${{ inputs.start }}" "${{ inputs.end }}"
+      - name: upload pass1e artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pass1e-idx-${{ inputs.idx }}
+          path: /tmp/rvgpass1e/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: summary
+        if: always()
+        run: |
+          {
+            echo "## pass1e slice idx=${{ inputs.idx }} [${{ inputs.start }},${{ inputs.end }})"
+            echo '```'
+            grep -E 'calib|SLICE|FINAL|HIT|CENSUS|censo|dump|wall|WALL|orcamento|NFILES|TABLES' /tmp/rvgpass1e/pass1e.log 2>/dev/null | tail -n 40 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
