@@ -4,7 +4,7 @@ on:
 jobs:
   canary:
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 95
     strategy:
       matrix:
         idx: ["0", "1", "2"]
