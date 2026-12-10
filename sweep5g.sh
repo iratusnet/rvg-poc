@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # sweep5g - ENGINE DE CICLOS ponderado: UM job cobre OS 3 prefixos proporcionalmente.
 #   3 decks embaralhados: ua=6b181c03 ub=6b17beec uc=6b181bf0 (0..999999 + shuf).
-#   Lote = 40 URLs = 24 ua + 10 ub + 6 uc (caps quando um deck esgota: wa=min(24,N-la) etc).
+#   Lote = 40 URLs = 36 ua + 2 ub + 2 uc (caps quando um deck esgota: wa=min(36,N-la) etc).
 #   Atribuicao por prefixo via url_effective do curl -w (curl -Z nao garante ordem de saida).
 #   Muro e por-IP: degen>=3 -> modo sonda (sleep 90 + calib + wallbreak probes 5/12);
 #   probes > 25 sem lift -> "WALL PERSISTE -> DEADIP abort" (exit 1, slot livre p/ requeue).
