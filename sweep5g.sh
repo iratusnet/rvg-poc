@@ -129,7 +129,7 @@ while (( la < N || lb < N || lc < N )); do
   fi
 
   wa=36; (( la + wa > N )) && wa=$((N-la))
-  wb=10; (( lb + wb > N )) && wb=$((N-lb))
+  wb=2; (( lb + wb > N )) && wb=$((N-lb))
   wc=6;  (( lc + wc > N )) && wc=$((N-lc))
   (( wa + wb + wc == 0 )) && break
 
