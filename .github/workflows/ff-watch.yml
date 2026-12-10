@@ -1,6 +1,11 @@
 name: ff-watch
 on:
   workflow_dispatch:
+  push:
+    branches: [ff-scout]
+    paths:
+      - "scripts/ff_watch.py"
+      - ".github/workflows/ff-watch.yml"
 permissions:
   contents: write
 concurrency:
