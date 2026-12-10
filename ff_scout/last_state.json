@@ -1,5 +1,5 @@
 {
- "ts": 1796938182,
+ "ts": 1796939489,
  "origin": "gh-actions",
  "scout": "v3.16",
  "login": 200,
@@ -24,32 +24,7 @@
    "body": "{\"message\":\"Acesso ao painel nao permitido a partir deste IP\",\"error\":\"Forbidden\",\"statusCode\":403}"
   }
  },
- "probes": {
-  "charge_dated_open": {
-   "http": 200,
-   "count": 0,
-   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
-  },
-  "charge_dated": {
-   "http": 200,
-   "count": 0,
-   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
-  },
-  "webhook_get": {
-   "http": 404,
-   "count": null,
-   "body": "{\"message\":\"Cannot GET /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
-  },
-  "inbox": {
-   "http": 200,
-   "count": 0,
-   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
-  },
-  "webhook_post": {
-   "http": 404,
-   "body": "{\"message\":\"Cannot POST /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
-  }
- },
+ "probes": {},
  "realm": {
   "csgmxw26794@euploading.com/dash/dev": {
    "http": 401,
@@ -79,15 +54,15 @@
  "epr": {
   "highway-settings": {
    "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "body": "URLError(TimeoutError('timed out'))"
   },
   "tickets-by-plate": {
    "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "body": "URLError(TimeoutError('timed out'))"
   },
   "open-tickets-multi": {
    "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "body": "URLError(TimeoutError('timed out'))"
   }
  },
  "epr_epr_plates": [],
@@ -120,55 +95,55 @@
  "epr_fresh": {
   "tickets-by-plate": {
    "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "body": "URLError(TimeoutError('timed out'))"
   },
   "open-tickets-multi": {
    "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "body": "URLError(TimeoutError('timed out'))"
   },
   "otm-IXN3E42": {
    "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "body": "URLError(TimeoutError('timed out'))"
   },
   "otm-IRQ4B16": {
    "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "body": "URLError(TimeoutError('timed out'))"
   },
   "otm-TLG3E95": {
    "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "body": "URLError(TimeoutError('timed out'))"
   },
   "otm-NWT5E64": {
    "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "body": "URLError(TimeoutError('timed out'))"
   },
   "otm-IYZ5E99": {
    "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "body": "URLError(TimeoutError('timed out'))"
   },
   "otm-ISF9D52": {
    "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "body": "URLError(TimeoutError('timed out'))"
   },
   "otm-DKS4D43": {
    "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "body": "URLError(TimeoutError('timed out'))"
   },
   "otm-RUG1I74": {
    "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "body": "URLError(TimeoutError('timed out'))"
   },
   "otm-SIR9D32": {
    "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "body": "URLError(TimeoutError('timed out'))"
   },
   "otm-HIU4J84": {
    "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "body": "URLError(TimeoutError('timed out'))"
   },
   "otm-RNH0F24": {
    "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "body": "URLError(TimeoutError('timed out'))"
   }
  },
  "epr_user": {},
