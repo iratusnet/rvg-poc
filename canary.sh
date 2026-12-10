@@ -206,10 +206,11 @@ if [[ -n "$NAMES" ]]; then
   done <<< "$NAMES"
 fi
 
-# varredura: span REAL [E0-5 .. E1+5] - o upload preenche epoch a epoch (cada parte
-# usa o segundo corrente); +-5 cobre skew de relogio runner<->origin. Janela apertada
-# = mais budget por epoch (TBUDGET/NE).
-loE=$(( 0x$E0 - 5 )); hiE=$(( 0x$E1 + 5 ))
+# varredura: span REAL [E0-2 .. E1+2] - o upload preenche epoch a epoch (cada parte
+# usa o segundo corrente); +-2 cobre skew de relogio runner<->origin (evidencia:
+# epoch 6b17beec do m4 casou com o relogio do runner em <=1s). Janela apertada
+# = mais draws por epoch = mais P(hit). (round 2+; round 1 rodou com +-5)
+loE=$(( 0x$E0 - 2 )); hiE=$(( 0x$E1 + 2 ))
 EPOCHS=""
 for (( v=loE; v<=hiE; v++ )); do EPOCHS+=$(printf '%08x' "$v")$'\n'; done
 EPOCHS=$(printf '%s' "$EPOCHS" | grep -E '^[0-9a-f]{8}$' | sort -u)
