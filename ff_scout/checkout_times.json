@@ -1,5 +1,5 @@
 {
- "ts": 1796938432,
+ "ts": 1796939977,
  "origin": "gh-actions",
  "wall": "open",
  "plates": {
@@ -23,76 +23,12 @@
    "count": 0,
    "total": 0,
    "rows": []
-  },
-  "NWT5E64": {
-   "dono": "Gustavo Pires da Silva",
-   "cidade": "Osório",
-   "count": 0,
-   "total": 0,
-   "rows": []
-  },
-  "IYZ5E99": {
-   "dono": "Luiza (Sitek)",
-   "cidade": "Canoas",
-   "count": 0,
-   "total": 0,
-   "rows": []
-  },
-  "ISF9D52": {
-   "dono": "Felipe Epifanio de Mello",
-   "cidade": "Bento Gonçalves",
-   "count": 0,
-   "total": 0,
-   "rows": []
-  },
-  "DKS4D43": {
-   "dono": "Shyeimilli Y",
-   "cidade": "Bento Gonçalves",
-   "count": 0,
-   "total": 0,
-   "rows": []
-  },
-  "RUG1I74": {
-   "dono": "Herbert Ettore Santos",
-   "cidade": "Maringá",
-   "count": 0,
-   "total": 0,
-   "rows": []
-  },
-  "SIR9D32": {
-   "dono": "Tiago Anchieta",
-   "cidade": "Cachoeirinha",
-   "count": 0,
-   "total": 0,
-   "rows": []
-  },
-  "HIU4J84": {
-   "dono": "Edinara Fortes de Mello",
-   "cidade": "Salto do Jacuí",
-   "count": 0,
-   "total": 0,
-   "rows": []
-  },
-  "RNH0F24": {
-   "dono": "Sheila Cardoso Pereira",
-   "cidade": "São Leopoldo",
-   "count": 0,
-   "total": 0,
-   "rows": []
   }
  },
  "quitou": [
   "IXN3E42",
   "IRQ4B16",
-  "TLG3E95",
-  "NWT5E64",
-  "IYZ5E99",
-  "ISF9D52",
-  "DKS4D43",
-  "RUG1I74",
-  "SIR9D32",
-  "HIU4J84",
-  "RNH0F24"
+  "TLG3E95"
  ],
  "erros": []
 }
