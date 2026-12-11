@@ -365,26 +365,21 @@ def main():
         # CENSO REAL por open-tickets-multi-concession?plate=<PLACA> (search-plate provou-se
         # user-scoped: status:error data:null sempre). Se o muro abrir + token fresco =
         # os tickets abertos de cada placa do roster = o "avisa na hora" da EPR.
-        # v3.24: NOVA 381 - MARÉ. v3.21 (22:48) pegou 400 do app; v3.22/v3.23 (22:54+)
-        #  pegaram 403 awselb em TUDO (matriz, retry, até o app via DOM). O alvo mudou
-        #  de estado entre runs (deploy/EB/rate-limit no IP do runner). Remédio:
-        #  LOOP DE MARÉ - token FRESCO por rodada (TTL ~2min; a página fica ABERTA e
-        #  só re-executa o grecaptcha), sonda da 1a placa via pw fetch + 3 pins de IP
-        #  (A records do DoH), ~50s entre rodadas, 8 rodadas. Primeiro 200 vence ->
-        #  censo as 11 pela rota vencedora. Seco = ntfy "maré seca" (continua caçando).
+        # v3.25: NOVA 381 - TIRO CURTO. A maré v3.24: 403 em 32 sondas/9min (o alvo
+        #  escureceu ~22:52 e não voltou; app.nova381.com=CF/S3 estádio, api=EB mudo).
+        #  Tiro curto = POUCAS requests (se for rate-limit no IP do runner, cabe na
+        #  cota) + TRÊS fingerprints TLS (pw-h2, curl_cffi-chrome, urllib-h1).
+        #  Primeiro 200 (ou 400 não-invalid.token) -> censo as 11. ~3min de run.
         NOVA_BASE="https://api.nova381.com"
         NOVA_URL=NOVA_BASE+"/portal/commons-wsapi/highway/nova381/open-tickets-multi-concession?plate="
         NOVA_PLATES=[p for p,_,_ in PLATES]
-        NOVA_IPS=["54.94.64.214","18.230.243.107","18.228.183.91"]
         NOVA_HDRS={"Accept":"application/json, text/plain, */*","Referer":"https://pedagioeletronico.nova381.com/","Origin":"https://pedagioeletronico.nova381.com","Accept-Language":"pt-BR,pt;q=0.9,en;q=0.8"}
-        out["nova381_token"]={}
-        _npag=[None]
-        def _nova_tok():
+        _tok=None
+        if pwctx is not None:
             try:
-                if _npag[0] is None:
-                    _npag[0]=pwctx.new_page()
-                    _npag[0].goto("https://pedagioeletronico.nova381.com/",timeout=45000)
-                _r=_npag[0].evaluate("""async () => {
+                _tp=pwctx.new_page()
+                _tp.goto("https://pedagioeletronico.nova381.com/",timeout=45000)
+                _tr=_tp.evaluate("""async () => {
                     const SK="6Le39yArAAAAAJzXOfm_d2zcnEopbf_rfqfwzgBv";
                     const has=()=>(typeof grecaptcha!=="undefined"&&grecaptcha&&grecaptcha.execute);
                     let n=0; while(!has()&&n<60){await new Promise(r=>setTimeout(r,500));n++;}
@@ -399,53 +394,40 @@ def main():
                     catch(e){ try{ t=await grecaptcha.execute(SK); }catch(e2){ return {err:"execute: "+String(e2).slice(0,70)}; } }
                     return {ok:true,tok:t};
                 }""")
-                return _r.get("tok") if _r.get("ok") else None
+                _tok=_tr.get("tok") if _tr.get("ok") else None
+                out["nova381_token"]={"ok":bool(_tr.get("ok")),"len":len(_tr.get("tok") or ""),"err":_tr.get("err")}
             except Exception as _e:
-                log("  v3.24 token EXC %s"%str(_e)[:80])
-                return None
-        def _nova_route(p,tok):
-            u=NOVA_URL+p+"&recaptcha="+tok
-            try:
-                _r=pwctx.request.fetch(u,headers=NOVA_HDRS,timeout=25000)
-                if _r.status!=403: return ("pw",_r.status,_r.text() or "")
-            except Exception:
-                pass
-            for _ip in NOVA_IPS:
-                se,be=_pin(u,_ip,hdr=NOVA_HDRS)
-                if se!=403: return ("pin:"+_ip,se,be or "")
-                time.sleep(0.3)
-            return ("403all",403,"")
-        tide=[]
+                out["nova381_token"]={"err":str(_e)[:80]}
+        def _nova_get(p):
+            u=NOVA_URL+p+"&recaptcha="+(_tok or "")
+            if pwctx is not None:
+                try:
+                    _r=pwctx.request.fetch(u,headers=NOVA_HDRS,timeout=25000)
+                    if _r.status!=403: return ("pw",_r.status,_r.text() or "")
+                except Exception: pass
+            if cc is not None:
+                try:
+                    _r=cc.request("GET",u,headers=NOVA_HDRS,timeout=25,impersonate="chrome")
+                    if _r.status_code!=403: return ("cc",_r.status_code,_r.text or "")
+                except Exception: pass
+            se,be=req(u,headers=NOVA_HDRS)
+            return ("ul",se,be or "")
+        _probes=[]
         _win=None
-        for _rnd in range(8):
-            _tk=_nova_tok()
-            out["nova381_token"]["r%d"%_rnd]={"len":len(_tk or "")}
-            if _tk:
-                _rt,_st,_bf=_nova_route(NOVA_PLATES[0],_tk)
-            else:
-                _rt,_st,_bf="notok","-",""
-            tide.append({"rnd":_rnd,"tok":len(_tk or ""),"route":_rt,"http":_st,"b":_bf[:160]})
-            log("  v3.24 maré r%d: tok=%s route=%s http=%s %s"%(_rnd,len(_tk or ""),_rt,_st,_bf[:80]))
-            if _st==200:
-                _win=(_rt,_tk); break
-            time.sleep(50)
-        out["nova381_tide"]=tide
+        for _p in NOVA_PLATES[:3]:
+            _via,_st,_bf=_nova_get(_p)
+            _probes.append({"plate":_p,"via":_via,"http":_st,"len":len(_bf),"b":_bf[:200]})
+            log("  v3.25 tiro %s: via=%s http=%s %s"%(_p,_via,_st,_bf[:80]))
+            if _win is None and (_st==200 or (_st==400 and "invalid.token" not in (_bf or ""))):
+                _win=_via
+        out["nova381_triple"]=_probes
+        out["nova381_win"]={"via":_win} if _win else None
         cen={}
         if _win:
-            _rt,_tk=_win
             for _p in NOVA_PLATES:
-                _u=NOVA_URL+_p+"&recaptcha="+_tk
-                if _rt.startswith("pin:"):
-                    _st,_bf=_pin(_u,_rt[4:],hdr=NOVA_HDRS)
-                else:
-                    try:
-                        _r=pwctx.request.fetch(_u,headers=NOVA_HDRS,timeout=25000)
-                        _st,_bf=_r.status,_r.text() or ""
-                    except Exception:
-                        _st,_bf="EXC",""
-                cen[_p]={"via":_rt,"http":_st,"len":len(_bf),"b":_bf[:320]}
+                _via2,_st2,_bf2=_nova_get(_p)
+                cen[_p]={"via":_via2,"http":_st2,"len":len(_bf2),"b":_bf2[:320]}
                 time.sleep(0.4)
-            out["nova381_win"]={"route":_rt}
         out["nova381_census"]=cen
         def _n_tickets(v):
             try: j=json.loads(v.get("b") or "")
@@ -459,11 +441,12 @@ def main():
             return 0
         _hit=[p for p,v in cen.items() if v.get("http")==200 and _n_tickets(v)>0]
         out["nova381_debt_plates"]=_hit
-        log("  v3.24 Nova381 censo: win=%s hits=%d/11 -> %s"%(bool(_win),len(_hit),",".join(_hit)[:120] or "-"))
+        log("  v3.25 Nova381: win=%s hits=%d/11 -> %s"%(_win,len(_hit),",".join(_hit)[:120] or "-"))
         if _hit:
             ntfy("NOVA 381: PLACA COM DEBITO!","%d placa(s) c/ tickets abertos: %s"%(len(_hit),",".join(_hit)[:120]),prio="high")
         elif not _win:
-            ntfy("NOVA 381: MARÉ SECA","8 rodadas sem 200 (última route=%s http=%s) - continuo caçando no próximo run"%((tide[-1] or {}).get("route"),(tide[-1] or {}).get("http")))
+            _lt=(_probes[-1] if _probes else {})
+            ntfy("NOVA 381: TIRO SECO","3 probes: %s - o EB api.nova381.com segue mudo (último: %s %s)"%(",".join("%s=%s"%(p.get("plate"),p.get("http")) for p in _probes),_lt.get("via"),_lt.get("http")))
         if out.get("epr_fresh_tok"):
             _fresh_ok=None
             _epr_otm=[]
