@@ -1,0 +1,20 @@
+name: rvg-dirprobe
+on:
+  workflow_dispatch:
+jobs:
+  dirprobe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: run dirprobe
+        run: bash canary.sh "D0" "DIRPROBE"
+      - name: summary
+        if: always()
+        run: |
+          {
+            echo "## dirprobe (R7E)"
+            echo '```'
+            grep -E 'dirprobe|DIRPROBE' /tmp/rvgcanary/canary.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
