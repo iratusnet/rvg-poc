@@ -415,7 +415,7 @@ for E in $EPOCHS; do
           if [[ -z "$hitUrl" ]]; then
             u="${ln#* }"
             b2=$(curl -s --max-time 20 -A "$UA" "$u" | head -c 2000)
-            if [[ "$b2" == *"RVG-POC"* ]]; then hitUrl="$u"; log "HIT NO EPOCH $E: $u"; fi
+            if [[ "$b2" == *"RVG-"* ]]; then hitUrl="$u"; log "HIT NO EPOCH $E: $u (cobre RVG-POC/RVG-POC2/RVG-PHONE)"; fi
           fi;;
         404) c404=$((c404+1));;
         403) r403=$((r403+1));;
