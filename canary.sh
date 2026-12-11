@@ -155,7 +155,7 @@ SPEC="${2:-}"
 # pathinfo EXT = "php " -> o arquivo em disco carrega o espaco (upload.php
 # L423-424: ext = pathinfo(name); filename = uniqid().'.'.ext).
 if [[ -n "$SPEC" ]]; then
-  LADDER=0; WINSET="SPEC"; TBUDGET=900; WALLMAX=2
+  LADDER=0; WINSET="SPEC"; TBUDGET=1500; WALLMAX=2
   DECKV="${SPEC##*-}"
   SPEC_E="${SPEC%%-*}"
   log "=== HOTSPOT START spec=$SPEC (epoch $SPEC_E, deck $DECKV) ==="
