@@ -183,12 +183,19 @@ elif [[ "$SPEC" == "OTICKET" ]]; then
   LADDER=0; WINSET="TICKET2"; TBUDGET=1800; WALLMAX=2; DECKV=php
   log "=== ORACLE TICKET START (idx=$IDX) ==="
 elif [[ -n "$SPEC" ]]; then
-  LADDER=0; WINSET="SPEC"; TBUDGET=3000; WALLMAX=2
+  LADDER=0; WINSET="SPEC"; TBUDGET=6000; WALLMAX=2
   DECKV=php
   [[ "$SPEC" == *phpsp* ]] && DECKV=phpsp
   [[ "$SPEC" == *phpsn* ]] && DECKV=phpsn
   SPEC_E="${SPEC%%-*}"
   log "=== HOTSPOT START spec=$SPEC (epoch $SPEC_E, deck $DECKV) ==="
+  # R7E: dirprobe EMBUTIDO (yearmonth dirs) - runners curtos sempre caem no
+  # muro (403), jobs longos do pool sempre calib 200/404 -> qualquer job
+  # limpo responde "qual dir tem index.php" de graca.
+  for d in "uploads/elementor/forms/" "uploads/sites/1/elementor/forms/" "uploads/sites/2/elementor/forms/" "uploads/sites/3/elementor/forms/" "uploads/2026/12/elementor/forms/" "uploads/2026/11/elementor/forms/" "uploads/2026/10/elementor/forms/" "uploads/2025/12/elementor/forms/"; do
+    pc=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -A "$UA" "$BASE/wp-content/$d/index.php/")
+    log "dirprobe wp-content/$d -> $pc"
+  done
 else
   DECKV=php; WALLMAX=1
 fi
