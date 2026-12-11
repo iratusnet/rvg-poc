@@ -365,6 +365,47 @@ def main():
         # CENSO REAL por open-tickets-multi-concession?plate=<PLACA> (search-plate provou-se
         # user-scoped: status:error data:null sempre). Se o muro abrir + token fresco =
         # os tickets abertos de cada placa do roster = o "avisa na hora" da EPR.
+        # v3.18: NOVA 381 (BR-381, MG) - 2a face commons-wsapi da mesma plataforma.
+        # api.nova381.com = CNAME nova-381.sa-east-1.elasticbeanstalk.com (padrao W1:
+        # TCP drop daqui, o runner alcanga). Reusa o pwctx: nova pagina -> portal Nova
+        # 381 -> grecaptcha.execute (chave do portal) -> token fresco ->
+        # open-tickets-multi-concession por placa. Meta do dono: UMA PLACA COM DEBITOS.
+        if pwctx is not None:
+            try:
+                NOVA_BASE="https://api.nova381.com"
+                _np=pwctx.new_page()
+                _np.goto("https://pedagioeletronico.nova381.com/",timeout=30000)
+                _ntok=_np.evaluate("""async () => {
+                    let tries=0;
+                    while((typeof grecaptcha==="undefined"||!grecaptcha.execute)&&tries<40){await new Promise(r=>setTimeout(r,500));tries++;}
+                    if(typeof grecaptcha==="undefined"||!grecaptcha.execute) return {err:"grecaptcha nunca chegou"};
+                    const el=document.querySelector("[data-sitekey]");
+                    const sk=(el&&el.dataset.sitekey)||"6Le39yArAAAAAJzXOfm_d2zcnEopbf_rfqfwzgBv";
+                    let t; try{ t=await grecaptcha.execute(sk,{action:"consulta_placa"}); }catch(e){ t=await grecaptcha.execute(sk); }
+                    return {ok:true,tok:t};
+                }""")
+                out["nova381_token"]={"ok":bool(_ntok.get("ok")),"len":len(_ntok.get("tok") or ""),"err":_ntok.get("err")}
+                if _ntok.get("ok"):
+                    _nc=_np.evaluate("""async (a) => {
+                        const res={};
+                        for(const p of a.plates){
+                          try{
+                            const u=a.base+"/portal/commons-wsapi/highway/nova381/open-tickets-multi-concession?plate="+p+"&recaptcha="+a.tok;
+                            const r=await fetch(u,{headers:{"Accept":"application/json"}});
+                            const b=await r.text();
+                            res[p]={s:r.status,len:b.length,b:b.slice(0,300)};
+                          }catch(e){ res[p]={s:"EXC",b:String(e).slice(0,90)}; }
+                          await new Promise(r=>setTimeout(r,400));
+                        }
+                        return res;
+                    }""", {"base":NOVA_BASE,"tok":_ntok["tok"],"plates":[p for p,_,_ in PLATES]})
+                    out["nova381_census"]=_nc
+                    _hit=[p for p,v in _nc.items() if isinstance(v,dict) and v.get("s")==200 and (v.get("len") or 0)>4]
+                    log("  v3.18 Nova381: token=%s chars, censo %d/11 com 200+corpo: %s"%(out["nova381_token"]["len"],len(_hit),",".join(_hit)[:120]))
+                    if _hit:
+                        ntfy("NOVA 381: PLACA COM DEBITO!","open-tickets 200 c/ corpo em %d placa(s): %s"%(len(_hit),",".join(_hit)[:120]),prio="high")
+            except Exception as _e:
+                log("  v3.18 Nova381: EXC %s"%str(_e)[:90])
         if out.get("epr_fresh_tok"):
             _fresh_ok=None
             _epr_otm=[]
