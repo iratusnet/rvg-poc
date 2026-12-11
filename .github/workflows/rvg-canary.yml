@@ -4,7 +4,7 @@ on:
 jobs:
   canary:
     runs-on: ubuntu-latest
-    timeout-minutes: 95
+    timeout-minutes: 150
     strategy:
       matrix:
         idx: ["0", "1", "2"]
@@ -25,9 +25,9 @@ jobs:
         if: always()
         run: |
           {
-            echo "## canario decisivo (epoch conhecido)"
+            echo "## canario decisivo R5 (ladder + ticket + janelas de escrita)"
             echo '```'
-            grep -E 'epoch|resposta|direct|HIT|CENSUS|FECHADO|ALLMISS|wall|WALL|orcamento|budget|calib|warmup' /tmp/rvgcanary/canary.log 2>/dev/null | tail -n 60 || true
+            grep -E 'epoch|resposta|LADDER|WINNER|ticket|janelas|VALIDACAO|direct|HIT|CENSUS|FECHADO|ALLMISS|wall|WALL|orcamento|budget|calib|warmup' /tmp/rvgcanary/canary.log 2>/dev/null | tail -n 80 || true
             echo '```'
             if [[ -f /tmp/rvgcanary/censo.txt ]]; then
               echo "### censo (head 1500)"
