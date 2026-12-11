@@ -1,5 +1,5 @@
 {
- "ts": 1796956606,
+ "ts": 1796957900,
  "origin": "gh-actions",
  "scout": "v3.16",
  "login": 200,
@@ -24,32 +24,7 @@
    "body": "{\"message\":\"Acesso ao painel nao permitido a partir deste IP\",\"error\":\"Forbidden\",\"statusCode\":403}"
   }
  },
- "probes": {
-  "charge_dated_open": {
-   "http": 200,
-   "count": 0,
-   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
-  },
-  "charge_dated": {
-   "http": 200,
-   "count": 0,
-   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
-  },
-  "webhook_get": {
-   "http": 404,
-   "count": null,
-   "body": "{\"message\":\"Cannot GET /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
-  },
-  "inbox": {
-   "http": 200,
-   "count": 0,
-   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
-  },
-  "webhook_post": {
-   "http": 404,
-   "body": "{\"message\":\"Cannot POST /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
-  }
- },
+ "probes": {},
  "realm": {
   "csgmxw26794@euploading.com/dash/dev": {
    "http": 401,
@@ -64,8 +39,8 @@
    "body": "{\"statusCode\":401,\"message\":\"Senha inválida\"}"
   },
   "csgff91@euploading.com/app/dash-ff91": {
-   "http": 401,
-   "body": "{\"statusCode\":401,\"message\":\"Senha inválida\"}"
+   "http": 429,
+   "body": "{\"code\":\"RATE_LIMIT_EXCEEDED\",\"reason\":\"LOGIN_THROTTLED\",\"message\":\"Muitas tenta"
   },
   "csgrecon.b@mailinator.com/cis/dash": {
    "http": 401,
@@ -78,24 +53,24 @@
  },
  "epr": {
   "highway-settings": {
-   "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   },
   "tickets-by-plate": {
-   "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   },
   "open-tickets-multi": {
-   "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   }
  },
  "epr_epr_plates": [],
  "epr_open": null,
  "epr_pin": {
-  "56.125.247.151": "EXC",
-  "18.229.35.35": "EXC",
-  "54.21.22.79": "EXC"
+  "54.20.186.128": 403,
+  "18.228.175.77": 403,
+  "54.21.2.210": 403
  },
  "epr_good_ip": null,
  "epr_fresh_tok": 2361,
@@ -119,56 +94,12 @@
  },
  "epr_fresh": {
   "tickets-by-plate": {
-   "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   },
   "open-tickets-multi": {
-   "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
-  },
-  "otm-IXN3E42": {
-   "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
-  },
-  "otm-IRQ4B16": {
-   "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
-  },
-  "otm-TLG3E95": {
-   "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
-  },
-  "otm-NWT5E64": {
-   "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
-  },
-  "otm-IYZ5E99": {
-   "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
-  },
-  "otm-ISF9D52": {
-   "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
-  },
-  "otm-DKS4D43": {
-   "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
-  },
-  "otm-RUG1I74": {
-   "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
-  },
-  "otm-SIR9D32": {
-   "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
-  },
-  "otm-HIU4J84": {
-   "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
-  },
-  "otm-RNH0F24": {
-   "http": "EXC",
-   "body": "URLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mis"
+   "http": 403,
+   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
   }
  },
  "epr_user": {},
