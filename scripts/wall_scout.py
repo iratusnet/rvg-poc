@@ -6,7 +6,7 @@
 #          (c) ntfy quando metrics/passes devolver 200 (portao dos 90mil abre).
 # Cada corrida: login -> universo -> dash-probe -> oraculo x11 -> checkout POST.
 # Rate limit app: 30 req/5min -> pacing 11s. Tetos: 480s corrida, 12min job.
-import json,os,re,time,urllib.request,urllib.error
+import json,os,re,time,random,urllib.request,urllib.error
 BASE="https://api.freeflow.csg.com.br"
 EMAIL="csgff91@euploading.com"; PW="CsgFf91!K7qZ"
 NTFY="https://ntfy.sh/artex-ciaca-erp-i8732"
@@ -365,17 +365,17 @@ def main():
         # CENSO REAL por open-tickets-multi-concession?plate=<PLACA> (search-plate provou-se
         # user-scoped: status:error data:null sempre). Se o muro abrir + token fresco =
         # os tickets abertos de cada placa do roster = o "avisa na hora" da EPR.
-        # v3.21: NOVA 381 - diagnostico fechou o circulo (v3.20 morreu por CAIR o
-        #  fallback de injection do script recaptcha - o v3.19 provou que ele salva):
-        #  - runner ALCANCA api.nova381.com (403 do WAF sem token = HTTP de verdade)
-        #  - token v3 sai do playwright (ok, ~2300 chars no v3.19)
-        #  - o que matou o censo v3.19 = fetch NO PAGE (CORS: resposta sem ACAO vira
-        #    "TypeError: Failed to fetch"). Fix: pwctx.request.fetch (APIRequestContext,
-        #    SEM CORS - o mesmo que o _do() ja usa pra EPR) + headers de browser;
-        #    fallback urllib req(). Se 403: regenera o token e refaz 1x.
+        # v3.22: NOVA 381 - os DOIS contratos que faltavam (o JS do portal cravou):
+        #  1. action do recaptcha v3 = "ticketSearch" (nao "consulta_placa") - o app
+        #     valida a action no siteverify -> "invalid.token" sem isso.
+        #  2. browserId NOS PARAMS - a URL do proprio portal termina em
+        #     &browserId=<10 digitos> (a rede capturou: ?plate=X&recaptcha=TOK&browserId=...).
+        #  Ja provado antes: runner alcanca (403=WAF sem token), token sai (injection),
+        #  pwctx.request.fetch = SEM CORS (400 JSON do app, nao 403 do WAF).
         NOVA_BASE="https://api.nova381.com"
         NOVA_URL=NOVA_BASE+"/portal/commons-wsapi/highway/nova381/open-tickets-multi-concession?plate="
         NOVA_PLATES=[p for p,_,_ in PLATES]
+        NOVA_BID=str(random.randint(1000000000,9999999999))
         NOVA_HDRS={"Accept":"application/json, text/plain, */*","Referer":"https://pedagioeletronico.nova381.com/","Origin":"https://pedagioeletronico.nova381.com","Accept-Language":"pt-BR,pt;q=0.9,en;q=0.8"}
         def _nova_token():
             _t=pwctx.new_page()
@@ -391,7 +391,7 @@ def main():
                 if(!has()) return {err:"grecaptcha nunca chegou"};
                 try{ if(grecaptcha.ready) await new Promise(r=>grecaptcha.ready(r)); }catch(e){}
                 let t;
-                try{ t=await grecaptcha.execute(SK,{action:"consulta_placa"}); }
+                try{ t=await grecaptcha.execute(SK,{action:"ticketSearch"}); }
                 catch(e){ try{ t=await grecaptcha.execute(SK); }catch(e2){ return {err:"execute: "+String(e2).slice(0,70)}; } }
                 return {ok:true,tok:t};
             }""")
@@ -407,7 +407,7 @@ def main():
         if _ntok and _ntok.get("ok"):
             _tok=[_ntok["tok"]]
             def _nova_fetch(p):
-                u=NOVA_URL+p+"&recaptcha="+_tok[0]
+                u=NOVA_URL+p+"&recaptcha="+_tok[0]+"&browserId="+NOVA_BID
                 if pwctx is not None:
                     try:
                         _r=pwctx.request.fetch(u,headers=NOVA_HDRS,timeout=25000)
