@@ -7,72 +7,50 @@ jobs:
     timeout-minutes: 100
     strategy:
       matrix:
-        # R7C = PUSH DECISIVO (TBUDGET 3000 -> ~40k draws/job limpo = 4%).
-        # R7B (66 jobs): muro 07:19-07:31Z comeu ~30 warmup + 9 cancelled
-        # (travados no ciclo de muro ate timeout 50min - por isso timeout 100).
-        # Cobertura limpa final R7B: 968a ~0,8% | 968b ~3,5% | 968c ~4,0% |
-        # 5215 1,09% (1a varredura) | 5213/5214 inalteradas | 5c7e/5cd7 = 0.
+        # R7D = SPAN COMPLETO do ticket oracle (R7A: T0=6b1b967f T1=6b1b968b,
+        # span 12s) + re-amostras dos finais. Se o corpo do POST demora ~12s
+        # (61 uploads), os writes dos 60 arquivos span [T0..T1] - o R7B/C
+        # cobriu so' [968a,968b,968c] = os ultimos ~3/12 do span. A banda m4
+        # de dezembro (beec=14,5% cob) ja foi varrida inteira em 0 hits.
         #
-        # Alvos (P(0) pos-R7C se arquivos estao la):
-        #   5214 x6 -> idx0 lambda ~13 (P0 ~0,07%) | 5215 x6 -> idx0 skew
-        #   968c-php x5 -> oracleA lambda ~6,7 | 968b-phpsn x5 -> oracleB
-        #   + 968a/b/c phpsn/phpsp (mirror) + 5213 x2 + anchors B1/B2 (2a)
-        #   + banda m4 (beef/bef2/bef5 phpsn = +3/+6/+9).
+        # 11 span oracle (967f..9689, epochs nunca varridos)
+        # 3 finais oracle php + 3 finais oracle phpsn (re-amostras)
+        # 6 pile-on idx0 (5214x3, 5215x3)
+        # 4 finais idx1/idx2 (512d/e, 5130/1)
         #
         # Parse SPEC: DECKV por substring (phpsp/phpsn), epoch = antes do 1o '-'.
         spec:
-          # --- oracle smooth (deck php) ---
-          - "6b1b968a-php-c8"
-          - "6b1b968a-php-c9"
-          - "6b1b968a-php-c10"
-          - "6b1b968b-php-c8"
-          - "6b1b968b-php-c9"
-          - "6b1b968b-php-c10"
-          - "6b1b968c-php-c8"
-          - "6b1b968c-php-c11"
-          - "6b1b968c-php-c12"
-          # (968c-php-c9/c10 ja existiram no R7B; re-dispatch = novasamostras)
-          # --- oracle espaco (deck phpsn) ---
-          - "6b1b968a-phpsn-c8"
-          - "6b1b968a-phpsn-c9"
-          - "6b1b968a-phpsn-c10"
-          - "6b1b968b-phpsn-c8"
-          - "6b1b968b-phpsn-c9"
-          - "6b1b968b-phpsn-c10"
-          - "6b1b968b-phpsn-c11"
-          - "6b1b968b-phpsn-c12"
-          - "6b1b968c-phpsn-c8"
-          - "6b1b968c-phpsn-c9"
-          - "6b1b968c-phpsn-c10"
-          # --- oracle espaco com barra (deck phpsp - controle de variante) ---
-          - "6b1b968c-phpsp-c8"
-          - "6b1b968c-phpsp-c9"
-          - "6b1b968c-phpsp-c10"
-          # --- pile-on idx0 (5214=T1, 5215=T1+1 skew, 5213=T1-1) ---
-          - "6b1b5214-php-b5"
-          - "6b1b5214-php-b6"
-          - "6b1b5214-php-b7"
-          - "6b1b5214-php-b8"
-          - "6b1b5214-php-b9"
-          - "6b1b5214-php-b10"
-          - "6b1b5215-php-b3"
-          - "6b1b5215-php-b8"
-          - "6b1b5215-php-b9"
-          - "6b1b5215-php-b10"
-          - "6b1b5215-php-b11"
-          - "6b1b5215-php-b12"
-          - "6b1b5213-php-b5"
-          - "6b1b5213-php-b6"
-          # --- anchors B1/B2 (2a tentativa - phpsp+phpsn) ---
-          - "6b185c7e-phpsp-c2"
-          - "6b185c7e-phpsn-c2"
-          - "6b185cd7-phpsp-c2"
-          - "6b185cd7-phpsn-c2"
-          # --- banda m4 de dezembro (beef=m4+3, bef2=+6, bef5=+9; deck espaco) ---
-          - "6b17beef-phpsp-c3"
-          - "6b17beef-phpsn-c3"
-          - "6b17bef2-phpsn-c2"
-          - "6b17bef5-phpsn-c2"
+          # --- span completo do oracle (deck php - liso) ---
+          - "6b1b967f-php-s1"
+          - "6b1b9680-php-s1"
+          - "6b1b9681-php-s1"
+          - "6b1b9682-php-s1"
+          - "6b1b9683-php-s1"
+          - "6b1b9684-php-s1"
+          - "6b1b9685-php-s1"
+          - "6b1b9686-php-s1"
+          - "6b1b9687-php-s1"
+          - "6b1b9688-php-s1"
+          - "6b1b9689-php-s1"
+          # --- finais do oracle (re-amostras, novos IPs) ---
+          - "6b1b968a-php-c11"
+          - "6b1b968b-php-c11"
+          - "6b1b968c-php-c13"
+          - "6b1b968a-phpsn-c11"
+          - "6b1b968b-phpsn-c13"
+          - "6b1b968c-phpsn-c11"
+          # --- pile-on idx0 (mais amostras: 5214 ja tem 7,67% -> P(0)=32%) ---
+          - "6b1b5214-php-b11"
+          - "6b1b5214-php-b12"
+          - "6b1b5214-php-b13"
+          - "6b1b5215-php-b13"
+          - "6b1b5215-php-b14"
+          - "6b1b5215-php-b15"
+          # --- finais idx1/idx2 (spans 5125-512d / 512a-5130) ---
+          - "6b1b512d-php-s2"
+          - "6b1b512e-php-s2"
+          - "6b1b5130-php-s2"
+          - "6b1b5131-php-s2"
       fail-fast: false
     steps:
       - uses: actions/checkout@v4
