@@ -1,5 +1,5 @@
 {
- "ts": 1797030289,
+ "ts": 1797030998,
  "origin": "gh-actions",
  "scout": "v3.16",
  "login": 200,
@@ -24,32 +24,7 @@
    "body": "{\"message\":\"Acesso ao painel nao permitido a partir deste IP\",\"error\":\"Forbidden\",\"statusCode\":403}"
   }
  },
- "probes": {
-  "charge_dated_open": {
-   "http": 401,
-   "count": null,
-   "body": "{\"statusCode\":401,\"message\":\"Invalid or expired token\"}"
-  },
-  "charge_dated": {
-   "http": 401,
-   "count": null,
-   "body": "{\"statusCode\":401,\"message\":\"Invalid or expired token\"}"
-  },
-  "webhook_get": {
-   "http": 404,
-   "count": null,
-   "body": "{\"message\":\"Cannot GET /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
-  },
-  "inbox": {
-   "http": 401,
-   "count": null,
-   "body": "{\"statusCode\":401,\"message\":\"Invalid or expired token\"}"
-  },
-  "webhook_post": {
-   "http": 404,
-   "body": "{\"message\":\"Cannot POST /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
-  }
- },
+ "probes": {},
  "realm": {
   "csgmxw26794@euploading.com/dash/dev": {
    "http": 401,
@@ -98,7 +73,7 @@
   "54.21.2.210": "EXC"
  },
  "epr_good_ip": null,
- "epr_fresh_tok": 2318,
+ "epr_fresh_tok": 2276,
  "epr_browser_fetch": {
   "hs": {
    "s": "EXC",
@@ -233,7 +208,7 @@
  "n_debt": 0,
  "sum_total_cents": 0,
  "rows_n": 0,
- "partial": true,
+ "partial": false,
  "erros": [],
  "census_fast": {
   "http": 200,
@@ -272,100 +247,89 @@
   "tix": "EXC"
  },
  "nova381_token": {
-  "ticketSearch": {
-   "ok": true,
-   "len": 2340,
-   "err": null
+  "r0": {
+   "len": 2340
   },
-  "consulta_placa": {
-   "ok": true,
-   "len": 2382,
-   "err": null
+  "r1": {
+   "len": 2382
+  },
+  "r2": {
+   "len": 2489
+  },
+  "r3": {
+   "len": 2404
+  },
+  "r4": {
+   "len": 2425
+  },
+  "r5": {
+   "len": 2404
+  },
+  "r6": {
+   "len": 2425
+  },
+  "r7": {
+   "len": 2404
   }
  },
- "nova381_matrix": [
+ "nova381_tide": [
   {
-   "combo": "ticketSearch",
+   "rnd": 0,
+   "tok": 2340,
+   "route": "403all",
    "http": 403,
-   "len": 520,
-   "b": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding "
+   "b": ""
   },
   {
-   "combo": "ticketSearch+bid",
+   "rnd": 1,
+   "tok": 2382,
+   "route": "403all",
    "http": 403,
-   "len": 520,
-   "b": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding "
+   "b": ""
   },
   {
-   "combo": "consulta_placa",
+   "rnd": 2,
+   "tok": 2489,
+   "route": "403all",
    "http": 403,
-   "len": 520,
-   "b": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding "
+   "b": ""
   },
   {
-   "combo": "consulta_placa+bid",
+   "rnd": 3,
+   "tok": 2404,
+   "route": "403all",
    "http": 403,
-   "len": 520,
-   "b": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding "
+   "b": ""
+  },
+  {
+   "rnd": 4,
+   "tok": 2425,
+   "route": "403all",
+   "http": 403,
+   "b": ""
+  },
+  {
+   "rnd": 5,
+   "tok": 2404,
+   "route": "403all",
+   "http": 403,
+   "b": ""
+  },
+  {
+   "rnd": 6,
+   "tok": 2425,
+   "route": "403all",
+   "http": 403,
+   "b": ""
+  },
+  {
+   "rnd": 7,
+   "tok": 2404,
+   "route": "403all",
+   "http": 403,
+   "b": ""
   }
  ],
- "nova381_win": null,
- "nova381_census": {
-  "IXN3E42": {
-   "via": "dom",
-   "len": 104,
-   "b": "arrow_back PASSAGENS Não foi possível carregar suas pendências. Por favor, tente novamente mais tarde."
-  },
-  "IRQ4B16": {
-   "via": "dom",
-   "len": 104,
-   "b": "arrow_back PASSAGENS Não foi possível carregar suas pendências. Por favor, tente novamente mais tarde."
-  },
-  "TLG3E95": {
-   "via": "dom",
-   "len": 104,
-   "b": "arrow_back PASSAGENS Não foi possível carregar suas pendências. Por favor, tente novamente mais tarde."
-  },
-  "NWT5E64": {
-   "via": "dom",
-   "len": 104,
-   "b": "arrow_back PASSAGENS Não foi possível carregar suas pendências. Por favor, tente novamente mais tarde."
-  },
-  "IYZ5E99": {
-   "via": "dom",
-   "len": 104,
-   "b": "arrow_back PASSAGENS Não foi possível carregar suas pendências. Por favor, tente novamente mais tarde."
-  },
-  "ISF9D52": {
-   "via": "dom",
-   "len": 104,
-   "b": "arrow_back PASSAGENS Não foi possível carregar suas pendências. Por favor, tente novamente mais tarde."
-  },
-  "DKS4D43": {
-   "via": "dom",
-   "len": 104,
-   "b": "arrow_back PASSAGENS Não foi possível carregar suas pendências. Por favor, tente novamente mais tarde."
-  },
-  "RUG1I74": {
-   "via": "dom",
-   "len": 104,
-   "b": "arrow_back PASSAGENS Não foi possível carregar suas pendências. Por favor, tente novamente mais tarde."
-  },
-  "SIR9D32": {
-   "via": "dom",
-   "len": 104,
-   "b": "arrow_back PASSAGENS Não foi possível carregar suas pendências. Por favor, tente novamente mais tarde."
-  },
-  "HIU4J84": {
-   "via": "dom",
-   "len": 104,
-   "b": "arrow_back PASSAGENS Não foi possível carregar suas pendências. Por favor, tente novamente mais tarde."
-  },
-  "RNH0F24": {
-   "via": "dom",
-   "len": 104,
-   "b": "arrow_back PASSAGENS Não foi possível carregar suas pendências. Por favor, tente novamente mais tarde."
-  }
- },
+ "nova381_census": {},
  "nova381_debt_plates": []
 }
