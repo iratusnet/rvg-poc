@@ -1,5 +1,5 @@
 {
- "ts": 1796952319,
+ "ts": 1796963650,
  "origin": "gh-actions",
  "wall": "open",
  "plates": {
@@ -190,7 +190,7 @@
   },
   "NWT5E64": {
    "dono": "Gustavo Pires da Silva",
-   "cidade": "Osório",
+   "cidade": "Os├│rio",
    "count": 4,
    "total": 4625,
    "rows": [
@@ -304,7 +304,7 @@
   },
   "ISF9D52": {
    "dono": "Felipe Epifanio de Mello",
-   "cidade": "Bento Gonçalves",
+   "cidade": "Bento Gon├ºalves",
    "count": 3,
    "total": 2631,
    "rows": [
@@ -361,7 +361,7 @@
   },
   "DKS4D43": {
    "dono": "Shyeimilli Y",
-   "cidade": "Bento Gonçalves",
+   "cidade": "Bento Gon├ºalves",
    "count": 2,
    "total": 2390,
    "rows": [
@@ -402,7 +402,7 @@
   },
   "RUG1I74": {
    "dono": "Herbert Ettore Santos",
-   "cidade": "Maringá",
+   "cidade": "Maring├í",
    "count": 2,
    "total": 2350,
    "rows": [
@@ -420,7 +420,7 @@
      "lane": "03",
      "avail": "2024-07-17T23:12:42.910Z",
      "cstatus": "open",
-     "feesAt": "2026-12-10T04:27:10.767Z"
+     "feesAt": "2026-12-11T04:33:20.555Z"
     },
     {
      "id": 2407216,
@@ -436,7 +436,7 @@
      "lane": "02",
      "avail": "2024-07-26T18:31:50.930Z",
      "cstatus": "open",
-     "feesAt": "2026-12-10T04:27:10.767Z"
+     "feesAt": "2026-12-11T04:33:20.555Z"
     }
    ],
    "checkout_status": 201
@@ -468,7 +468,7 @@
   },
   "HIU4J84": {
    "dono": "Edinara Fortes de Mello",
-   "cidade": "Salto do Jacuí",
+   "cidade": "Salto do Jacu├¡",
    "count": 1,
    "total": 1045,
    "rows": [
@@ -493,7 +493,7 @@
   },
   "RNH0F24": {
    "dono": "Sheila Cardoso Pereira",
-   "cidade": "São Leopoldo",
+   "cidade": "S├úo Leopoldo",
    "count": 0,
    "total": 0,
    "rows": []
