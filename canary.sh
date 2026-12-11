@@ -167,9 +167,14 @@ SPEC="${2:-}"
 # yearmonth (uploads/2026/12/elementor/forms/ etc) - se basedir tem
 # yearmonth folders, o dir REAL dos uploads e' basedir . '/elementor/forms'.
 if [[ "$SPEC" == "DIRPROBE" ]]; then
+  # R7E-b: GET em vez de HEAD (HEAD pode ser barrado pelo hcdn); calib
+  # interno separa MURO (403 em tudo) de resultado (200/404).
   log "=== DIRPROBE START ==="
+  cal200=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -A "$UA" "$BASE/wp-content/uploads/elementor/forms/index.php/")
+  cal404=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -A "$UA" "$BASE/wp-content/uploads/elementor/forms/deadbeef.php/")
+  log "calib: existe=$cal200 ausente=$cal404"
   for d in "uploads/elementor/forms/" "uploads/sites/1/elementor/forms/" "uploads/sites/2/elementor/forms/" "uploads/sites/3/elementor/forms/" "uploads/2026/12/elementor/forms/" "uploads/2026/11/elementor/forms/" "uploads/2026/10/elementor/forms/" "uploads/2025/12/elementor/forms/"; do
-    pc=$(curl -s -o /dev/null -w '%{http_code}' --head --max-time 20 -A "$UA" "$BASE/wp-content/$d/index.php/")
+    pc=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -A "$UA" "$BASE/wp-content/$d/index.php/")
     log "dirprobe wp-content/$d -> $pc"
   done
   log "=== DIRPROBE FECHADO ==="
