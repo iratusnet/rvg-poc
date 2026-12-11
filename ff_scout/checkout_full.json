@@ -1,5 +1,5 @@
 {
- "ts": 1796997755,
+ "ts": 1797007074,
  "origin": "gh-actions",
  "wall": "open",
  "plates": {
@@ -264,8 +264,8 @@
   "IYZ5E99": {
    "dono": "Luiza (Sitek)",
    "cidade": "Canoas",
-   "count": 2,
-   "total": 2270,
+   "count": 3,
+   "total": 3277,
    "rows": [
     {
      "id": 37340395,
@@ -296,6 +296,22 @@
      "plaza": "ERS446-Km6,5-Norte",
      "lane": "02",
      "avail": "2026-12-09T14:20:23.063Z",
+     "cstatus": "open",
+     "feesAt": ""
+    },
+    {
+     "id": 37455732,
+     "t": "2026-12-11T13:08:16.000Z",
+     "due": "2027-01-11",
+     "over": false,
+     "rate": 1060,
+     "fine": 0,
+     "interest": 0,
+     "disc": 53,
+     "osa": "",
+     "plaza": "ERS446-Km6,5-Sul",
+     "lane": "03",
+     "avail": "2026-12-11T14:21:19.947Z",
      "cstatus": "open",
      "feesAt": ""
     }
