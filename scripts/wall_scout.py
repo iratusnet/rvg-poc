@@ -104,6 +104,18 @@ def main():
             log("universo de cobrancas abertas: %s (http %s)"%(out["universe_count"],s))
         else:
             out["erros"].append({"rota":"universe","status":s,"body":(x or "")[:120]})
+        # CENSO-FAST (prova de eficiencia): 1 chamada filterPlates CSV, read-only.
+        # O censo antigo = 11x open-summary + ate 11x checkout = ate 22 reqs E DESTRUTIVO
+        # (checkout liquida -> consome o pulso). Isto = 1 req, nao destrói nada.
+        try:
+            fp=",".join(p for p,_,_ in PLATES)
+            s,x=req(BASE+"/app/v1/charge?page=1&limit=9999&returnChargeHasOsa=false&filterPlates="+fp,headers=H)
+            j=jl(x) or {}
+            d=j.get("data"); inf=j.get("info") or {}
+            out["census_fast"]={"http":s,"is_list":isinstance(d,list),"data_n":(len(d) if isinstance(d,list) else None),"info_count":inf.get("count"),"info_pages":inf.get("pages"),"body":re.sub(r"\s+"," ",x or "")[:140]}
+            log("census_fast -> %s list=%s data_n=%s info.count=%s pages=%s"%(s,isinstance(d,list),(len(d) if isinstance(d,list) else "-"),inf.get("count"),inf.get("pages")))
+        except Exception as e:
+            out["erros"].append({"rota":"census_fast","err":str(e)[:80]})
         # DASH-PROBE: a 2a tranca (realm) vista de origem aberta ÔÇö 4 req
         for nm,path in [("user","/dashboard/v1/user"),
                         ("metrics_passes","/dashboard/v1/metrics/passes?page=1&limit=1"),
