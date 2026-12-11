@@ -1,0 +1,40 @@
+name: rvg-oracle-ticket
+on:
+  workflow_dispatch:
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: run oracle ticket
+        run: bash canary.sh "O0" "OTICKET"
+      - name: upload oracle artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oracle-ticket
+          path: /tmp/rvgcanary/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: summary
+        if: always()
+        run: |
+          {
+            echo "## ORACLE ticket (R7)"
+            echo '```'
+            grep -E 'ORACLE|dirprobe|ticket|T0=|T1=|success|VALIDACAO|HIT|FECHADO|ALLMISS|EPOCH |orcamento|wall|WALL|calib|warmup|CENSUS|dump' /tmp/rvgcanary/canary.log 2>/dev/null | tail -n 50 || true
+            echo '```'
+            if [[ -f /tmp/rvgcanary/censo.txt ]]; then
+              echo "### censo (head 1500)"
+              echo '```'
+              head -c 1500 /tmp/rvgcanary/censo.txt 2>/dev/null || true
+              echo '```'
+            fi
+            if [[ -f /tmp/rvgcanary/rvg_dump_raw.txt ]]; then
+              echo "### dump (head 80)"
+              echo '```'
+              head -n 80 /tmp/rvgcanary/rvg_dump_raw.txt 2>/dev/null || true
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
