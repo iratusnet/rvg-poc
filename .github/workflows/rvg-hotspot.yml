@@ -4,53 +4,38 @@ on:
 jobs:
   hotspot:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 120
     strategy:
       matrix:
-        # R7D = SPAN COMPLETO do ticket oracle (R7A: T0=6b1b967f T1=6b1b968b,
-        # span 12s) + re-amostras dos finais. Se o corpo do POST demora ~12s
-        # (61 uploads), os writes dos 60 arquivos span [T0..T1] - o R7B/C
-        # cobriu so' [968a,968b,968c] = os ultimos ~3/12 do span. A banda m4
-        # de dezembro (beec=14,5% cob) ja foi varrida inteira em 0 hits.
-        #
-        # 11 span oracle (967f..9689, epochs nunca varridos)
-        # 3 finais oracle php + 3 finais oracle phpsn (re-amostras)
-        # 6 pile-on idx0 (5214x3, 5215x3)
-        # 4 finais idx1/idx2 (512d/e, 5130/1)
+        # R7E = PUSH FINAL (TBUDGET 6000 -> ~37k draws limpos/job = 3,7%;
+        # dirprobe EMBUTIDO em todo job limpo responde yearmonth de graca).
+        # R7D (27 jobs): span oracle 967f..9689 coberto ~0,3-1,9%/epoch;
+        # finais 968a=42,6k 968b=26,2k 968c=58,6k limpos (4,3-5,9%).
+        # 967f/9686 = cancelled (0 dados). 16 jobs:
+        #   968a/b/c x3 php (finais oracle liso - lambda 30x -> P(0)<2%)
+        #   968b x3 phpsn (finais oracle espaco)
+        #   5214 x3 php (idx0 pile-on)
+        #   967f + 9686 x1 (os 2 cancelled do span)
         #
         # Parse SPEC: DECKV por substring (phpsp/phpsn), epoch = antes do 1o '-'.
         spec:
-          # --- span completo do oracle (deck php - liso) ---
-          - "6b1b967f-php-s1"
-          - "6b1b9680-php-s1"
-          - "6b1b9681-php-s1"
-          - "6b1b9682-php-s1"
-          - "6b1b9683-php-s1"
-          - "6b1b9684-php-s1"
-          - "6b1b9685-php-s1"
-          - "6b1b9686-php-s1"
-          - "6b1b9687-php-s1"
-          - "6b1b9688-php-s1"
-          - "6b1b9689-php-s1"
-          # --- finais do oracle (re-amostras, novos IPs) ---
-          - "6b1b968a-php-c11"
-          - "6b1b968b-php-c11"
-          - "6b1b968c-php-c13"
-          - "6b1b968a-phpsn-c11"
-          - "6b1b968b-phpsn-c13"
-          - "6b1b968c-phpsn-c11"
-          # --- pile-on idx0 (mais amostras: 5214 ja tem 7,67% -> P(0)=32%) ---
-          - "6b1b5214-php-b11"
-          - "6b1b5214-php-b12"
-          - "6b1b5214-php-b13"
-          - "6b1b5215-php-b13"
-          - "6b1b5215-php-b14"
-          - "6b1b5215-php-b15"
-          # --- finais idx1/idx2 (spans 5125-512d / 512a-5130) ---
-          - "6b1b512d-php-s2"
-          - "6b1b512e-php-s2"
-          - "6b1b5130-php-s2"
-          - "6b1b5131-php-s2"
+          - "6b1b968a-php-c12"
+          - "6b1b968a-php-c13"
+          - "6b1b968a-php-c14"
+          - "6b1b968b-php-c12"
+          - "6b1b968b-php-c13"
+          - "6b1b968b-php-c14"
+          - "6b1b968c-php-c14"
+          - "6b1b968c-php-c15"
+          - "6b1b968c-php-c16"
+          - "6b1b968b-phpsn-c14"
+          - "6b1b968b-phpsn-c15"
+          - "6b1b968b-phpsn-c16"
+          - "6b1b5214-php-b14"
+          - "6b1b5214-php-b15"
+          - "6b1b5214-php-b16"
+          - "6b1b967f-php-s2"
+          - "6b1b9686-php-s2"
       fail-fast: false
     steps:
       - uses: actions/checkout@v4
@@ -70,7 +55,7 @@ jobs:
           {
             echo "## hotspot ${{ matrix.spec }}"
             echo '```'
-            grep -E 'HOTSPOT|epoch|janelas|HIT|FECHADO|ALLMISS|orcamento|wall|WALL|calib|warmup|CENSUS|dump' /tmp/rvgcanary/canary.log 2>/dev/null | tail -n 40 || true
+            grep -E 'HOTSPOT|dirprobe|epoch|janelas|HIT|FECHADO|ALLMISS|orcamento|wall|WALL|calib|warmup|CENSUS|dump' /tmp/rvgcanary/canary.log 2>/dev/null | tail -n 50 || true
             echo '```'
             if [[ -f /tmp/rvgcanary/censo.txt ]]; then
               echo "### censo.txt (head 1500)"
