@@ -1,5 +1,5 @@
 {
- "ts": 1797030998,
+ "ts": 1797031887,
  "origin": "gh-actions",
  "scout": "v3.16",
  "login": 200,
@@ -24,32 +24,7 @@
    "body": "{\"message\":\"Acesso ao painel nao permitido a partir deste IP\",\"error\":\"Forbidden\",\"statusCode\":403}"
   }
  },
- "probes": {
-  "charge_dated_open": {
-   "http": 401,
-   "count": null,
-   "body": "{\"statusCode\":401,\"message\":\"Invalid or expired token\"}"
-  },
-  "charge_dated": {
-   "http": 401,
-   "count": null,
-   "body": "{\"statusCode\":401,\"message\":\"Invalid or expired token\"}"
-  },
-  "webhook_get": {
-   "http": 404,
-   "count": null,
-   "body": "{\"message\":\"Cannot GET /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
-  },
-  "inbox": {
-   "http": 401,
-   "count": null,
-   "body": "{\"statusCode\":401,\"message\":\"Invalid or expired token\"}"
-  },
-  "webhook_post": {
-   "http": 404,
-   "body": "{\"message\":\"Cannot POST /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
-  }
- },
+ "probes": {},
  "realm": {
   "csgmxw26794@euploading.com/dash/dev": {
    "http": 401,
@@ -233,7 +208,7 @@
  "n_debt": 0,
  "sum_total_cents": 0,
  "rows_n": 0,
- "partial": true,
+ "partial": false,
  "erros": [],
  "census_fast": {
   "http": 200,
@@ -272,89 +247,34 @@
   "tix": "EXC"
  },
  "nova381_token": {
-  "r0": {
-   "len": 2340
-  },
-  "r1": {
-   "len": 2382
-  },
-  "r2": {
-   "len": 2489
-  },
-  "r3": {
-   "len": 2404
-  },
-  "r4": {
-   "len": 2425
-  },
-  "r5": {
-   "len": 2404
-  },
-  "r6": {
-   "len": 2425
-  },
-  "r7": {
-   "len": 2404
-  }
+  "ok": true,
+  "len": 2404,
+  "err": null
  },
- "nova381_tide": [
+ "nova381_triple": [
   {
-   "rnd": 0,
-   "tok": 2340,
-   "route": "403all",
+   "plate": "IXN3E42",
+   "via": "ul",
    "http": 403,
-   "b": ""
+   "len": 118,
+   "b": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
   },
   {
-   "rnd": 1,
-   "tok": 2382,
-   "route": "403all",
+   "plate": "IRQ4B16",
+   "via": "ul",
    "http": 403,
-   "b": ""
+   "len": 118,
+   "b": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
   },
   {
-   "rnd": 2,
-   "tok": 2489,
-   "route": "403all",
+   "plate": "TLG3E95",
+   "via": "ul",
    "http": 403,
-   "b": ""
-  },
-  {
-   "rnd": 3,
-   "tok": 2404,
-   "route": "403all",
-   "http": 403,
-   "b": ""
-  },
-  {
-   "rnd": 4,
-   "tok": 2425,
-   "route": "403all",
-   "http": 403,
-   "b": ""
-  },
-  {
-   "rnd": 5,
-   "tok": 2404,
-   "route": "403all",
-   "http": 403,
-   "b": ""
-  },
-  {
-   "rnd": 6,
-   "tok": 2425,
-   "route": "403all",
-   "http": 403,
-   "b": ""
-  },
-  {
-   "rnd": 7,
-   "tok": 2404,
-   "route": "403all",
-   "http": 403,
-   "b": ""
+   "len": 118,
+   "b": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
   }
  ],
+ "nova381_win": null,
  "nova381_census": {},
  "nova381_debt_plates": []
 }
