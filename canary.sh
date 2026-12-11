@@ -166,7 +166,7 @@ if [[ "$SPEC" == "OTICKET" ]]; then
   LADDER=0; WINSET="TICKET2"; TBUDGET=1800; WALLMAX=2; DECKV=php
   log "=== ORACLE TICKET START (idx=$IDX) ==="
 elif [[ -n "$SPEC" ]]; then
-  LADDER=0; WINSET="SPEC"; TBUDGET=1500; WALLMAX=2
+  LADDER=0; WINSET="SPEC"; TBUDGET=3000; WALLMAX=2
   DECKV=php
   [[ "$SPEC" == *phpsp* ]] && DECKV=phpsp
   [[ "$SPEC" == *phpsn* ]] && DECKV=phpsn
