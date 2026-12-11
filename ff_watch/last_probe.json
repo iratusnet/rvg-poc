@@ -1,79 +1,14 @@
 {
- "ts": 1796943801,
+ "ts": 1797002629,
  "origin": "gh-actions",
  "script": "ff_watch/1.0",
  "base": "https://api.rotaverdegoias.com.br",
- "email": "rvg.i121.1796943801@mailinator.com",
+ "email": "rvg.i121.1797002629@mailinator.com",
  "plate": "IXN3E42",
  "polls": [
   {
    "n": 1,
-   "ts": 1796943803,
-   "health": {
-    "http": 403,
-    "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
-   },
-   "login_probe": {
-    "http": 403,
-    "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
-   },
-   "alive": false
-  },
-  {
-   "n": 2,
-   "ts": 1796943927,
-   "health": {
-    "http": 403,
-    "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
-   },
-   "login_probe": {
-    "http": 403,
-    "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
-   },
-   "alive": false
-  },
-  {
-   "n": 3,
-   "ts": 1796944050,
-   "health": {
-    "http": 403,
-    "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
-   },
-   "login_probe": {
-    "http": 403,
-    "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
-   },
-   "alive": false
-  },
-  {
-   "n": 4,
-   "ts": 1796944173,
-   "health": {
-    "http": 403,
-    "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
-   },
-   "login_probe": {
-    "http": 403,
-    "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
-   },
-   "alive": false
-  },
-  {
-   "n": 5,
-   "ts": 1796944297,
-   "health": {
-    "http": 403,
-    "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
-   },
-   "login_probe": {
-    "http": 403,
-    "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
-   },
-   "alive": false
-  },
-  {
-   "n": 6,
-   "ts": 1796944420,
+   "ts": 1797002632,
    "health": {
     "http": 403,
     "body": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n"
@@ -87,5 +22,5 @@
  ],
  "chain": {},
  "samples": {},
- "verdict": "gate_constant"
+ "verdict": null
 }
