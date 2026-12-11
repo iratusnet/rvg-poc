@@ -365,55 +365,94 @@ def main():
         # CENSO REAL por open-tickets-multi-concession?plate=<PLACA> (search-plate provou-se
         # user-scoped: status:error data:null sempre). Se o muro abrir + token fresco =
         # os tickets abertos de cada placa do roster = o "avisa na hora" da EPR.
-        # v3.19: NOVA 381 - DUPLA tentativa. (a) requests SEM recaptcha (barato; o
-        # endpoint pode tolerar do IP do runner). (b) playwright+recaptcha REFORCADO
-        # (wait 60s + grecaptcha.ready + injection do script). Meta do dono: UMA placa
-        # da 381 valida COM DEBITO ABERTO.
+        # v3.20: NOVA 381 - diagnostico fechou o circulo:
+        #  - runner ALCANCA api.nova381.com (403 do WAF sem token = HTTP de verdade)
+        #  - token v3 sai do playwright (ok, ~2300 chars no v3.19)
+        #  - o que matou o censo v3.19 = fetch NO PAGE (CORS: resposta sem ACAO vira
+        #    "TypeError: Failed to fetch"). Fix: pwctx.request.fetch (APIRequestContext,
+        #    SEM CORS - o mesmo que o _do() ja usa pra EPR) + headers de browser;
+        #    fallback urllib req(). Se 403: regenera o token e refaz 1x.
         NOVA_BASE="https://api.nova381.com"
         NOVA_URL=NOVA_BASE+"/portal/commons-wsapi/highway/nova381/open-tickets-multi-concession?plate="
         NOVA_PLATES=[p for p,_,_ in PLATES]
-        out["nova381_norecap"]={}
-        for p in NOVA_PLATES:
-            try:
-                _s,_b=req(NOVA_URL+p)
-                out["nova381_norecap"][p]={"http":_s,"len":len(_b or ""),"b":re.sub(r"\s+"," ",_b or "")[:280]}
-            except Exception as _e:
-                out["nova381_norecap"][p]={"http":"EXC","b":str(_e)[:80]}
-            time.sleep(0.4)
-        _hr=[p for p,v in out["nova381_norecap"].items() if v.get("http")==200 and (v.get("len") or 0)>4]
-        log("  v3.19 Nova381 no-recap: %d/11 -> 200+corpo: %s"%(len(_hr),",".join(_hr)[:120]))
-        if _hr:
-            ntfy("NOVA 381 (no-recap): PLACA COM DEBITO!","%d placa(s) 200 c/ corpo: %s"%(len(_hr),",".join(_hr)[:120]),prio="high")
+        NOVA_HDRS={"Accept":"application/json, text/plain, */*","Referer":"https://pedagioeletronico.nova381.com/","Origin":"https://pedagioeletronico.nova381.com","Accept-Language":"pt-BR,pt;q=0.9,en;q=0.8"}
+        def _nova_token():
+            _t=pwctx.new_page()
+            _t.goto("https://pedagioeletronico.nova381.com/",timeout=45000)
+            return _t.evaluate("""async () => {
+                const SK="6Le39yArAAAAAJzXOfm_d2zcnEopbf_rfqfwzgBv";
+                const has=()=>(typeof grecaptcha!=="undefined"&&grecaptcha&&grecaptcha.execute);
+                let n=0; while(!has()&&n<120){await new Promise(r=>setTimeout(r,500));n++;}
+                if(!has()) return {err:"grecaptcha nunca chegou"};
+                try{ if(grecaptcha.ready) await new Promise(r=>grecaptcha.ready(r)); }catch(e){}
+                let t;
+                try{ t=await grecaptcha.execute(SK,{action:"consulta_placa"}); }
+                catch(e){ try{ t=await grecaptcha.execute(SK); }catch(e2){ return {err:"execute: "+String(e2).slice(0,70)}; } }
+                return {ok:true,tok:t};
+            }""")
+        out["nova381_token"]={}
+        _ntok=None
         if pwctx is not None:
             try:
-                _np=pwctx.new_page()
-                _np.goto("https://pedagioeletronico.nova381.com/",timeout=45000)
-                _ntok=_np.evaluate("""async () => {
-                    const SK="6Le39yArAAAAAJzXOfm_d2zcnEopbf_rfqfwzgBv";
-                    const has=()=>(typeof grecaptcha!=="undefined"&&grecaptcha&&grecaptcha.execute);
-                    let tries=0; while(!has()&&tries<120){await new Promise(r=>setTimeout(r,500));tries++;}
-                    if(!has()){
-                      await new Promise(res=>{const s=document.createElement("script");s.src="https://www.google.com/recaptcha/api.js?render="+SK;s.onload=res;s.onerror=res;document.head.appendChild(s);setTimeout(res,16000);});
-                      tries=0; while(!has()&&tries<60){await new Promise(r=>setTimeout(r,500));tries++;}
-                    }
-                    if(!has()) return {err:"grecaptcha nunca chegou"};
-                    try{ if(grecaptcha.ready) await new Promise(r=>grecaptcha.ready(r)); }catch(e){}
-                    let t;
-                    try{ t=await grecaptcha.execute(SK,{action:"consulta_placa"}); }
-                    catch(e){ try{ t=await grecaptcha.execute(SK); }catch(e2){ return {err:"execute: "+String(e2).slice(0,70)}; } }
-                    return {ok:true,tok:t};
-                }""")
+                _ntok=_nova_token()
                 out["nova381_token"]={"ok":bool(_ntok.get("ok")),"len":len(_ntok.get("tok") or ""),"err":_ntok.get("err")}
-                log("  v3.19 Nova381 recap token: ok=%s len=%s err=%s"%(out["nova381_token"]["ok"],out["nova381_token"]["len"],out["nova381_token"]["err"]))
-                if _ntok.get("ok"):
-                    _nc=_np.evaluate("""async (a)=>{const res={};for(const p of a.plates){try{const r=await fetch(a.url+p+"&recaptcha="+a.tok,{headers:{"Accept":"application/json"}});const b=await r.text();res[p]={s:r.status,len:b.length,b:b.slice(0,300)};}catch(e){res[p]={s:"EXC",b:String(e).slice(0,90)};}await new Promise(r=>setTimeout(r,400));}return res;}""",{"url":NOVA_URL,"tok":_ntok["tok"],"plates":NOVA_PLATES})
-                    out["nova381_census"]=_nc
-                    _hit=[p for p,v in _nc.items() if isinstance(v,dict) and v.get("s")==200 and (v.get("len") or 0)>4]
-                    log("  v3.19 Nova381 recap: %d/11 com 200+corpo: %s"%(len(_hit),",".join(_hit)[:120]))
-                    if _hit:
-                        ntfy("NOVA 381 (recap): PLACA COM DEBITO!","%d placa(s) 200 c/ corpo: %s"%(len(_hit),",".join(_hit)[:120]),prio="high")
+                log("  v3.20 Nova381 token: ok=%s len=%s err=%s"%(out["nova381_token"]["ok"],out["nova381_token"]["len"],out["nova381_token"]["err"]))
             except Exception as _e:
-                log("  v3.19 Nova381 recap: EXC %s"%str(_e)[:90])
+                log("  v3.20 Nova381 token EXC %s"%str(_e)[:90])
+        if _ntok and _ntok.get("ok"):
+            _tok=[_ntok["tok"]]
+            def _nova_fetch(p):
+                u=NOVA_URL+p+"&recaptcha="+_tok[0]
+                if pwctx is not None:
+                    try:
+                        _r=pwctx.request.fetch(u,headers=NOVA_HDRS,timeout=25000)
+                        try: _hd=dict(_r.headers)
+                        except Exception: _hd={}
+                        return ("pw",_r.status,_r.text() or "",_hd)
+                    except Exception:
+                        pass
+                se,be=req(u,headers=NOVA_HDRS)
+                return ("urllib",se,be or "",{})
+            def _nova_regen():
+                try:
+                    _t2=_nova_token()
+                    if _t2 and _t2.get("tok"):
+                        _tok[0]=_t2["tok"]
+                        return True
+                except Exception as _e:
+                    log("  v3.20 regen EXC %s"%str(_e)[:70])
+                return False
+            _via,_st,_bf,_hd=_nova_fetch(NOVA_PLATES[0])
+            if _st==403 and pwctx is not None:
+                log("  v3.20 probe 403 c/ token - regenerando e refazendo 1x")
+                if _nova_regen():
+                    _via,_st,_bf,_hd=_nova_fetch(NOVA_PLATES[0])
+            out["nova381_probe"]={"via":_via,"plate":NOVA_PLATES[0],"http":_st,"body":_bf[:320],"hdrs":dict(list(_hd.items())[:8])}
+            log("  v3.20 probe %s via=%s http=%s body=%s"%(NOVA_PLATES[0],_via,_st,_bf[:150]))
+            cen={}
+            for _p in NOVA_PLATES:
+                if _p==NOVA_PLATES[0]:
+                    cen[_p]={"via":_via,"http":_st,"len":len(_bf),"b":_bf[:320]}
+                    continue
+                _v2,_s2,_b2,_h2=_nova_fetch(_p)
+                cen[_p]={"via":_v2,"http":_s2,"len":len(_b2),"b":_b2[:320]}
+                time.sleep(0.4)
+            out["nova381_census"]=cen
+            def _n_tickets(v):
+                try: j=json.loads(v.get("b") or "")
+                except Exception: return -1
+                if isinstance(j,list): return len(j)
+                if isinstance(j,dict):
+                    for k in ("tickets","data","content","items","rows","openTickets","ticketsOpen"):
+                        vv=j.get(k)
+                        if isinstance(vv,list): return len(vv)
+                    return -2
+                return 0
+            _hit=[p for p,v in cen.items() if v.get("http")==200 and _n_tickets(v)>0]
+            out["nova381_debt_plates"]=_hit
+            log("  v3.20 Nova381 censo: 200 c/ tickets>0: %d/11 -> %s"%(len(_hit),",".join(_hit)[:120] or "-"))
+            if _hit:
+                ntfy("NOVA 381: PLACA COM DEBITO!","%d placa(s) c/ tickets abertos: %s"%(len(_hit),",".join(_hit)[:120]),prio="high")
         if out.get("epr_fresh_tok"):
             _fresh_ok=None
             _epr_otm=[]
