@@ -167,7 +167,9 @@ if [[ "$SPEC" == "OTICKET" ]]; then
   log "=== ORACLE TICKET START (idx=$IDX) ==="
 elif [[ -n "$SPEC" ]]; then
   LADDER=0; WINSET="SPEC"; TBUDGET=1500; WALLMAX=2
-  DECKV=php; [[ "$SPEC" == *phpsp* ]] && DECKV=phpsp
+  DECKV=php
+  [[ "$SPEC" == *phpsp* ]] && DECKV=phpsp
+  [[ "$SPEC" == *phpsn* ]] && DECKV=phpsn
   SPEC_E="${SPEC%%-*}"
   log "=== HOTSPOT START spec=$SPEC (epoch $SPEC_E, deck $DECKV) ==="
 else
@@ -481,7 +483,11 @@ t0=$(date +%s)
 for E in $EPOCHS; do
   tel=$(( $(date +%s) - t0 ))
   (( tel > TBUDGET )) && { log "orcamento global estourado ($tel s) - para antes de $E"; break; }
-  if [[ "$DECKV" == "phpsp" ]]; then DECKFMT="%s%s%05x.php%%20/\n"; else DECKFMT="%s%s%05x.php/\n"; fi
+  case "$DECKV" in
+    phpsp) DECKFMT="%s%s%05x.php%%20/\n" ;;  # "X.php /" (espaco + barra)
+    phpsn) DECKFMT="%s%s%05x.php%%20\n" ;;  # "X.php " (espaco, SEM barra)
+    *)     DECKFMT="%s%s%05x.php/\n" ;;     # "X.php/" (liso + barra)
+  esac
   awk -v p="$E" -v f="$FORMS" -v fmt="$DECKFMT" 'BEGIN{for(i=0;i<1000000;i++) printf fmt, f, p, i}' > "/tmp/u_$E.txt"
   shuf "/tmp/u_$E.txt" -o "/tmp/u_${E}_sh.txt"
   lo=0; nb=0; degen=0; wall=0; edrawn=0; c200=0; c404=0; r403=0; r000=0; wbfail=0
