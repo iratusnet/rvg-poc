@@ -4,95 +4,75 @@ on:
 jobs:
   hotspot:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 100
     strategy:
       matrix:
-        # R7B = ORACLE sweep (T1=6b1b968b do ticket misto run A, success:true,
-        # 30A liso "X.php" + 30B espaco "X.php "). Epochs de escrita =
-        # [T1-1, T1, T1+1] = 6b1b968a/968b/968c (skew origin=runner+1s ->
-        # 968c = mais provavel; run A bonus: 968c drew 18,5k limpos, 0 hits =
-        # P(0)=57% se os 30A estao la - ainda nao decisivo).
+        # R7C = PUSH DECISIVO (TBUDGET 3000 -> ~40k draws/job limpo = 4%).
+        # R7B (66 jobs): muro 07:19-07:31Z comeu ~30 warmup + 9 cancelled
+        # (travados no ciclo de muro ate timeout 50min - por isso timeout 100).
+        # Cobertura limpa final R7B: 968a ~0,8% | 968b ~3,5% | 968c ~4,0% |
+        # 5215 1,09% (1a varredura) | 5213/5214 inalteradas | 5c7e/5cd7 = 0.
         #
-        # 21 php    (3 epochs x 7 "-cN"; cobertura uniao ~13% -> P(miss|30) ~1,5%)
-        # 21 phpsp  ("X.php /" espaco+barra - valida a maquina do deck antigo)
-        # 14 phpsn  (968b/c: "X.php " espaco SEM barra - terceira variante;
-        #             se phpsp erra e phpsn acerta -> a barra era o problema)
-        # 10 pile-on: 5214x2/5213x2/5215x2 (idx0 T1+/-1: skew -> 5215 nunca
-        #             varrido) + 5c7e/5cd7 x phpsp+phpsn (anchors B1/B2 = 40
-        #             arquivos cada, varridos pela 1a vez).
+        # Alvos (P(0) pos-R7C se arquivos estao la):
+        #   5214 x6 -> idx0 lambda ~13 (P0 ~0,07%) | 5215 x6 -> idx0 skew
+        #   968c-php x5 -> oracleA lambda ~6,7 | 968b-phpsn x5 -> oracleB
+        #   + 968a/b/c phpsn/phpsp (mirror) + 5213 x2 + anchors B1/B2 (2a)
+        #   + banda m4 (beef/bef2/bef5 phpsn = +3/+6/+9).
         #
         # Parse SPEC: DECKV por substring (phpsp/phpsn), epoch = antes do 1o '-'.
         spec:
           # --- oracle smooth (deck php) ---
-          - "6b1b968a-php-c1"
-          - "6b1b968a-php-c2"
-          - "6b1b968a-php-c3"
-          - "6b1b968a-php-c4"
-          - "6b1b968a-php-c5"
-          - "6b1b968a-php-c6"
-          - "6b1b968a-php-c7"
-          - "6b1b968b-php-c1"
-          - "6b1b968b-php-c2"
-          - "6b1b968b-php-c3"
-          - "6b1b968b-php-c4"
-          - "6b1b968b-php-c5"
-          - "6b1b968b-php-c6"
-          - "6b1b968b-php-c7"
-          - "6b1b968c-php-c1"
-          - "6b1b968c-php-c2"
-          - "6b1b968c-php-c3"
-          - "6b1b968c-php-c4"
-          - "6b1b968c-php-c5"
-          - "6b1b968c-php-c6"
-          - "6b1b968c-php-c7"
-          # --- oracle espaco (deck phpsp: "X.php /") ---
-          - "6b1b968a-phpsp-c1"
-          - "6b1b968a-phpsp-c2"
-          - "6b1b968a-phpsp-c3"
-          - "6b1b968a-phpsp-c4"
-          - "6b1b968a-phpsp-c5"
-          - "6b1b968a-phpsp-c6"
-          - "6b1b968a-phpsp-c7"
-          - "6b1b968b-phpsp-c1"
-          - "6b1b968b-phpsp-c2"
-          - "6b1b968b-phpsp-c3"
-          - "6b1b968b-phpsp-c4"
-          - "6b1b968b-phpsp-c5"
-          - "6b1b968b-phpsp-c6"
-          - "6b1b968b-phpsp-c7"
-          - "6b1b968c-phpsp-c1"
-          - "6b1b968c-phpsp-c2"
-          - "6b1b968c-phpsp-c3"
-          - "6b1b968c-phpsp-c4"
-          - "6b1b968c-phpsp-c5"
-          - "6b1b968c-phpsp-c6"
-          - "6b1b968c-phpsp-c7"
-          # --- oracle espaco sem barra (deck phpsn: "X.php ") nos 2 epochs-head ---
-          - "6b1b968b-phpsn-c1"
-          - "6b1b968b-phpsn-c2"
-          - "6b1b968b-phpsn-c3"
-          - "6b1b968b-phpsn-c4"
-          - "6b1b968b-phpsn-c5"
-          - "6b1b968b-phpsn-c6"
-          - "6b1b968b-phpsn-c7"
-          - "6b1b968c-phpsn-c1"
-          - "6b1b968c-phpsn-c2"
-          - "6b1b968c-phpsn-c3"
-          - "6b1b968c-phpsn-c4"
-          - "6b1b968c-phpsn-c5"
-          - "6b1b968c-phpsn-c6"
-          - "6b1b968c-phpsn-c7"
-          # --- pile-on: idx0 (5213/5214/5215) + anchors B1/B2 ---
-          - "6b1b5214-php-b3"
-          - "6b1b5214-php-b4"
-          - "6b1b5213-php-b3"
-          - "6b1b5213-php-b4"
-          - "6b1b5215-php-b1"
-          - "6b1b5215-php-b2"
-          - "6b185c7e-phpsp-c1"
-          - "6b185c7e-phpsn-c1"
-          - "6b185cd7-phpsp-c1"
-          - "6b185cd7-phpsn-c1"
+          - "6b1b968a-php-c8"
+          - "6b1b968a-php-c9"
+          - "6b1b968a-php-c10"
+          - "6b1b968b-php-c8"
+          - "6b1b968b-php-c9"
+          - "6b1b968b-php-c10"
+          - "6b1b968c-php-c8"
+          - "6b1b968c-php-c11"
+          - "6b1b968c-php-c12"
+          # (968c-php-c9/c10 ja existiram no R7B; re-dispatch = novasamostras)
+          # --- oracle espaco (deck phpsn) ---
+          - "6b1b968a-phpsn-c8"
+          - "6b1b968a-phpsn-c9"
+          - "6b1b968a-phpsn-c10"
+          - "6b1b968b-phpsn-c8"
+          - "6b1b968b-phpsn-c9"
+          - "6b1b968b-phpsn-c10"
+          - "6b1b968b-phpsn-c11"
+          - "6b1b968b-phpsn-c12"
+          - "6b1b968c-phpsn-c8"
+          - "6b1b968c-phpsn-c9"
+          - "6b1b968c-phpsn-c10"
+          # --- oracle espaco com barra (deck phpsp - controle de variante) ---
+          - "6b1b968c-phpsp-c8"
+          - "6b1b968c-phpsp-c9"
+          - "6b1b968c-phpsp-c10"
+          # --- pile-on idx0 (5214=T1, 5215=T1+1 skew, 5213=T1-1) ---
+          - "6b1b5214-php-b5"
+          - "6b1b5214-php-b6"
+          - "6b1b5214-php-b7"
+          - "6b1b5214-php-b8"
+          - "6b1b5214-php-b9"
+          - "6b1b5214-php-b10"
+          - "6b1b5215-php-b3"
+          - "6b1b5215-php-b8"
+          - "6b1b5215-php-b9"
+          - "6b1b5215-php-b10"
+          - "6b1b5215-php-b11"
+          - "6b1b5215-php-b12"
+          - "6b1b5213-php-b5"
+          - "6b1b5213-php-b6"
+          # --- anchors B1/B2 (2a tentativa - phpsp+phpsn) ---
+          - "6b185c7e-phpsp-c2"
+          - "6b185c7e-phpsn-c2"
+          - "6b185cd7-phpsp-c2"
+          - "6b185cd7-phpsn-c2"
+          # --- banda m4 de dezembro (beef=m4+3, bef2=+6, bef5=+9; deck espaco) ---
+          - "6b17beef-phpsp-c3"
+          - "6b17beef-phpsn-c3"
+          - "6b17bef2-phpsn-c2"
+          - "6b17bef5-phpsn-c2"
       fail-fast: false
     steps:
       - uses: actions/checkout@v4
@@ -115,7 +95,7 @@ jobs:
             grep -E 'HOTSPOT|epoch|janelas|HIT|FECHADO|ALLMISS|orcamento|wall|WALL|calib|warmup|CENSUS|dump' /tmp/rvgcanary/canary.log 2>/dev/null | tail -n 40 || true
             echo '```'
             if [[ -f /tmp/rvgcanary/censo.txt ]]; then
-              echo "### censo (head 1500)"
+              echo "### censo.txt (head 1500)"
               echo '```'
               head -c 1500 /tmp/rvgcanary/censo.txt 2>/dev/null || true
               echo '```'
