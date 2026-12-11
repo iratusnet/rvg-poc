@@ -1,5 +1,5 @@
 {
- "ts": 1797027905,
+ "ts": 1797028665,
  "origin": "gh-actions",
  "scout": "v3.16",
  "login": 200,
@@ -24,32 +24,7 @@
    "body": "{\"message\":\"Acesso ao painel nao permitido a partir deste IP\",\"error\":\"Forbidden\",\"statusCode\":403}"
   }
  },
- "probes": {
-  "charge_dated_open": {
-   "http": 200,
-   "count": 0,
-   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
-  },
-  "charge_dated": {
-   "http": 200,
-   "count": 0,
-   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
-  },
-  "webhook_get": {
-   "http": 404,
-   "count": null,
-   "body": "{\"message\":\"Cannot GET /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
-  },
-  "inbox": {
-   "http": 200,
-   "count": 0,
-   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
-  },
-  "webhook_post": {
-   "http": 404,
-   "body": "{\"message\":\"Cannot POST /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
-  }
- },
+ "probes": {},
  "realm": {
   "csgmxw26794@euploading.com/dash/dev": {
    "http": 401,
@@ -271,112 +246,9 @@
   "sp-RNH0F24": "EXC",
   "tix": "EXC"
  },
- "nova381_norecap": {
-  "IXN3E42": {
-   "http": 403,
-   "len": 118,
-   "b": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
-  },
-  "IRQ4B16": {
-   "http": 403,
-   "len": 118,
-   "b": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
-  },
-  "TLG3E95": {
-   "http": 403,
-   "len": 118,
-   "b": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
-  },
-  "NWT5E64": {
-   "http": 403,
-   "len": 118,
-   "b": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
-  },
-  "IYZ5E99": {
-   "http": 403,
-   "len": 118,
-   "b": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
-  },
-  "ISF9D52": {
-   "http": 403,
-   "len": 118,
-   "b": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
-  },
-  "DKS4D43": {
-   "http": 403,
-   "len": 118,
-   "b": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
-  },
-  "RUG1I74": {
-   "http": 403,
-   "len": 118,
-   "b": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
-  },
-  "SIR9D32": {
-   "http": 403,
-   "len": 118,
-   "b": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
-  },
-  "HIU4J84": {
-   "http": 403,
-   "len": 118,
-   "b": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
-  },
-  "RNH0F24": {
-   "http": 403,
-   "len": 118,
-   "b": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> "
-  }
- },
  "nova381_token": {
-  "ok": true,
-  "len": 2318,
-  "err": null
- },
- "nova381_census": {
-  "IXN3E42": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
-  },
-  "IRQ4B16": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
-  },
-  "TLG3E95": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
-  },
-  "NWT5E64": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
-  },
-  "IYZ5E99": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
-  },
-  "ISF9D52": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
-  },
-  "DKS4D43": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
-  },
-  "RUG1I74": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
-  },
-  "SIR9D32": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
-  },
-  "HIU4J84": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
-  },
-  "RNH0F24": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
-  }
+  "ok": false,
+  "len": 0,
+  "err": "grecaptcha nunca chegou"
  }
 }
