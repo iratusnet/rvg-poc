@@ -4,60 +4,43 @@ on:
 jobs:
   hotspot:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     strategy:
       matrix:
-        # R6 HOTSPOT: 1 job = 1 epoch (o muro da ~10k draws/IP morre depois do
-        # 1o epoch - R5 provou: wall nunca reabriu em 2h; 1 epoch limpo por IP).
+        # R6b = REDO dos 13 mortos (12 warmup-fail + 1 timeout) na onda de IP
+        # nova + 4 deepenings "-b2" nos epochs limpos (shuffle novo = amostra
+        # independente) + TBUDGET 900->1500 (6b17beef drew 19,5k limpos em 900s
+        # com 403=0 = o budget era o limitante, nao o muro).
         #
-        # Tier1 = tickets R5 (T1 medido = 2o do process_field; writes no FIM do
-        #   span do POST - o corpo chega todo antes do script rodar):
-        #   idx0 (ladder-c3 = "phone.php" liso)  T0=6b1b5208 T1=6b1b5214 -> 5213/5214/5215
-        #   idx1 (fallback "phone.php " espaco)  T0=6b1b5125 T1=6b1b512d -> 512c/512d/512e
-        #   idx2 (fallback "phone.php " espaco)  T0=6b1b512a T1=6b1b5130 -> 512f/5130/5131
-        #   deck php = "...%05x.php/";  phpsp = "...%05x.php%20/" (espaco final no
-        #   nome = recipe "phone.php " -> pathinfo EXT="php " -> arquivo em disco
-        #   carrega o espaco; %20 escapa a ancora .php$ do WAF).
+        # R6 onda 1 (22 jobs, 9 sucesso): 200=0 em todos; cobertura real dos
+        # epochs limpos: 6b1b5214=1,8% / 6b17beef=1,96% / 6b1b5213=0,76% /
+        # 6b1b512e=0,58% / 6b185ce0=0,29% / 6b1b512d=0,16% / 6b181c0c=0,11% /
+        # 6b185c81=0,03%. Mortes por muro na largada: idx2 INTEIRO (512f/5130/
+        # 5131) + 5215 + 9 dos 13 de dezembro.
         #
-        # Tier2 = dezembro (142 partes + B1/B2). O up0 beacon ANTES do POST
-        #   (iframe nao-awaitado; gap m4->m5=3s = latencia JS, nao duracao do
-        #   POST). O muro do POST medido (R5 ticket) = 6-12s -> writes no fim:
-        #   +3 (POST rapido) e +9 (POST tipo-ticket, fim do span). +/-0 ja foi
-        #   ceifado pela farm (beec 145k, bf0 186k, c03 3,03M = 3 passadas
-        #   completas no espaco 10^6 - 0 hits = arquivos NAO estao em +/-0).
-        #   Decks: B1/B2/m4/m5/MG2 = phpsp (sweep.html "phone.php ");
-        #   B3/B4 (v3c/v3d canario 61-partes) = php (lineage canario liso).
+        # Parse SPEC: "<epoch>[-b2]-<php|phpsp>" - DECKV=ultimo segmento,
+        # SPEC_E=antes do primeiro '-'. "-b2" no meio preserva o deck.
         spec:
-          # Tier1 - tickets R5 (decisivo)
-          - "6b1b5213-php"
-          - "6b1b5214-php"
-          - "6b1b5215-php"
-          - "6b1b512c-phpsp"
-          - "6b1b512d-phpsp"
-          - "6b1b512e-phpsp"
+          # REDO idx2 (ticket inteiro sem cobertura) + idx0 T1+1
           - "6b1b512f-phpsp"
           - "6b1b5130-phpsp"
           - "6b1b5131-phpsp"
-          # Tier2 - dezembro B1 (6b185c7e): +3 e +9
-          - "6b185c81-phpsp"
+          - "6b1b5215-php"
+          # REDO dezembro (+3/+9 das bandas)
           - "6b185c87-phpsp"
-          # Tier2 - dezembro B2 (6b185cd7): +3 e +9
           - "6b185cda-phpsp"
-          - "6b185ce0-phpsp"
-          # Tier2 - m4 (6b17beec): +3 (=6b17beef) e +9; m5 (1 parte, POST
-          # rapido): +3 (=6b17bef2)
-          - "6b17beef-phpsp"
-          - "6b17bef5-phpsp"
           - "6b17bef2-phpsp"
-          # Tier2 - MG2a (6b181bf0) e MG2b (6b181c03): +3 e +9
+          - "6b17bef5-phpsp"
           - "6b181bf3-phpsp"
           - "6b181bf9-phpsp"
           - "6b181c06-phpsp"
-          - "6b181c0c-phpsp"
-          # Tier2 - B3/B4 (v3c/v3d orfaos): +9 unico (banda de epoch larga,
-          # lote de 1)
           - "6b1b0fcd-php"
           - "6b1b1549-php"
+          # DEEPEN -b2 (amostra nova nos epochs mais provaveis de escrita)
+          - "6b1b5214-b2-php"
+          - "6b1b5213-b2-php"
+          - "6b1b512d-b2-phpsp"
+          - "6b17beef-b2-phpsp"
       fail-fast: false
     steps:
       - uses: actions/checkout@v4
