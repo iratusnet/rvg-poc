@@ -21,7 +21,7 @@ FORGED_PW = "F0rge!90M1l"            # a senha forjada (padrão da casa)
 NTFY = "https://ntfy.sh/artex-ciaca-erp-i8732"
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.normpath(os.path.join(HERE, "..", "ff_scout"))
-LIB = os.path.join(DATA, ".lib")
+LIB = "/tmp/dashlib"   # efêmero (mesmo padrão do wall_scout: /tmp/eprlib — não infla o repo)
 
 REALMS = [
     # dev primeiro: SEM portão de IP (store de usuários separado) — o forge abre o painel INTEIRO
@@ -91,8 +91,15 @@ def install_pw():
         log("instalando playwright (1ª vez no runner)...")
         subprocess.run([py, "-m", "pip", "install", "-q", "--break-system-packages", "--target", LIB, "playwright"],
                        capture_output=True, timeout=300)
-        subprocess.run([py, "-m", "playwright", "install", "chromium", "--with-deps"],
-                       capture_output=True, timeout=420)
+        # O SEGREDO DO WALL_SCOUT (v3.11, linha 264): PYTHONPATH=_LIB — sem isso
+        # o `py -m playwright install` não acha o módulo e o browser nunca instala
+        # (BrowserType.launch: Executable doesn't exist — a falha da run 48653445423).
+        env = dict(os.environ)
+        env["PYTHONPATH"] = LIB
+        r = subprocess.run([py, "-m", "playwright", "install", "chromium", "--with-deps"],
+                           env=env, capture_output=True, timeout=420)
+        if r.returncode != 0:
+            log(f"playwright-install rc={r.returncode}: {r.stderr.decode('utf-8', 'replace')[-160:]}")
     _pw_ready = os.path.isdir(LIB)
     return _pw_ready
 
