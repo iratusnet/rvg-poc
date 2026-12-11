@@ -1,5 +1,5 @@
 {
- "ts": 1797028665,
+ "ts": 1797029148,
  "origin": "gh-actions",
  "scout": "v3.16",
  "login": 200,
@@ -24,32 +24,7 @@
    "body": "{\"message\":\"Acesso ao painel nao permitido a partir deste IP\",\"error\":\"Forbidden\",\"statusCode\":403}"
   }
  },
- "probes": {
-  "charge_dated_open": {
-   "http": 200,
-   "count": 0,
-   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
-  },
-  "charge_dated": {
-   "http": 200,
-   "count": 0,
-   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
-  },
-  "webhook_get": {
-   "http": 404,
-   "count": null,
-   "body": "{\"message\":\"Cannot GET /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
-  },
-  "inbox": {
-   "http": 200,
-   "count": 0,
-   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":5,\"count\":0}}"
-  },
-  "webhook_post": {
-   "http": 404,
-   "body": "{\"message\":\"Cannot POST /app/v1/payment/webhook\",\"error\":\"Not Found\",\"statusCode\":404}"
-  }
- },
+ "probes": {},
  "realm": {
   "csgmxw26794@euploading.com/dash/dev": {
    "http": 401,
@@ -78,155 +53,243 @@
  },
  "epr": {
   "highway-settings": {
-   "http": 403,
-   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+   "http": 200,
+   "body": "{\"status\":\"ok\",\"data\":{\"code\":\"epr\",\"name\":\"EPR\",\"adjunct\":\"MG\",\"url\":null,\"type\":\"HIGHWAY\",\"latitude\":null,\"longitude\":null,\"instanceAllSettings\":{\"textOfTermsOfUser\":nu"
   },
   "tickets-by-plate": {
-   "http": 403,
-   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+   "http": 400,
+   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
   },
   "open-tickets-multi": {
-   "http": 403,
-   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+   "http": 400,
+   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
+  },
+  "sp-IXN3E42": {
+   "http": 200,
+   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
+  },
+  "sp-IRQ4B16": {
+   "http": 200,
+   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
+  },
+  "sp-TLG3E95": {
+   "http": 200,
+   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
+  },
+  "sp-NWT5E64": {
+   "http": 200,
+   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
+  },
+  "sp-IYZ5E99": {
+   "http": 200,
+   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
+  },
+  "sp-ISF9D52": {
+   "http": 200,
+   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
+  },
+  "sp-DKS4D43": {
+   "http": 200,
+   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
+  },
+  "sp-RUG1I74": {
+   "http": 200,
+   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
+  },
+  "sp-SIR9D32": {
+   "http": 200,
+   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
+  },
+  "sp-HIU4J84": {
+   "http": 200,
+   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
+  },
+  "sp-RNH0F24": {
+   "http": 200,
+   "body": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
   }
  },
  "epr_epr_plates": [],
- "epr_open": null,
+ "epr_open": "sp-IXN3E42",
  "epr_pin": {
-  "54.20.186.128": 403,
-  "18.228.175.77": 403,
+  "54.20.186.128": 200,
+  "18.228.175.77": 200,
   "54.21.2.210": "EXC"
  },
- "epr_good_ip": null,
- "epr_fresh_tok": 2297,
+ "epr_good_ip": "54.20.186.128",
+ "epr_fresh_tok": 2361,
  "epr_browser_fetch": {
   "hs": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 200,
+   "b": "{\"status\":\"ok\",\"data\":{\"code\":\"epr\",\"name\":\"EPR\",\"adjunct\":\"MG\",\"url\":null,\"type\":\"HIGHWAY\",\"latitude\":null,\"longitude\":null,\"instanceAllSet"
   },
   "otm": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 400,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por f"
   },
   "sp": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 200,
+   "b": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
   },
   "otm-IXN3E42": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 400,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por f"
   },
   "sp-IXN3E42": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 200,
+   "b": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
   },
   "otm-IRQ4B16": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 400,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por f"
   },
   "sp-IRQ4B16": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 200,
+   "b": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
   },
   "otm-TLG3E95": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 400,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por f"
   },
   "sp-TLG3E95": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 200,
+   "b": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
   },
   "otm-NWT5E64": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 400,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por f"
   },
   "sp-NWT5E64": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 200,
+   "b": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
   },
   "otm-IYZ5E99": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 400,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por f"
   },
   "sp-IYZ5E99": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 200,
+   "b": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
   },
   "otm-ISF9D52": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 400,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por f"
   },
   "sp-ISF9D52": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 200,
+   "b": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
   },
   "otm-DKS4D43": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 400,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por f"
   },
   "sp-DKS4D43": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 200,
+   "b": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
   },
   "otm-RUG1I74": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 400,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por f"
   },
   "sp-RUG1I74": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 200,
+   "b": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
   },
   "otm-SIR9D32": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 400,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por f"
   },
   "sp-SIR9D32": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 200,
+   "b": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
   },
   "otm-HIU4J84": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 400,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por f"
   },
   "sp-HIU4J84": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 200,
+   "b": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
   },
   "otm-RNH0F24": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 400,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por f"
   },
   "sp-RNH0F24": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 200,
+   "b": "{\"status\":\"error\",\"data\":null,\"problemList\":{\"problems\":[]}}"
   },
   "tix": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 400,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por f"
   }
  },
  "epr_pwctx_probe": {
-  "http": 403,
-  "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a p"
+  "http": 200,
+  "body": "{\"status\":\"ok\",\"data\":{\"code\":\"epr\",\"name\":\"EPR\",\"adjunct\":\"MG\",\"url\":null,\"type\":\"HIGHWAY\",\"latitude\":null,\"longitude\":"
  },
  "epr_fresh": {
   "tickets-by-plate": {
-   "http": 403,
-   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+   "http": 400,
+   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
   },
   "open-tickets-multi": {
-   "http": 403,
-   "body": "<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> </body> </html> <!-- a padding to disable MSIE and Chrome friendly error p"
+   "http": 400,
+   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
+  },
+  "otm-IXN3E42": {
+   "http": 400,
+   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
+  },
+  "otm-IRQ4B16": {
+   "http": 400,
+   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
+  },
+  "otm-TLG3E95": {
+   "http": 400,
+   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
+  },
+  "otm-NWT5E64": {
+   "http": 400,
+   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
+  },
+  "otm-IYZ5E99": {
+   "http": 400,
+   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
+  },
+  "otm-ISF9D52": {
+   "http": 400,
+   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
+  },
+  "otm-DKS4D43": {
+   "http": 400,
+   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
+  },
+  "otm-RUG1I74": {
+   "http": 400,
+   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
+  },
+  "otm-SIR9D32": {
+   "http": 400,
+   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
+  },
+  "otm-HIU4J84": {
+   "http": 400,
+   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
+  },
+  "otm-RNH0F24": {
+   "http": 400,
+   "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarreg"
   }
  },
  "epr_user": {
   "create": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 500,
+   "b": "{\"problems\":[{\"code\":\"HttpMessageNotReadableException\",\"description\":\"JSON parse error: Cannot construct instance of `com.alpdex.universal.localizatio"
   },
   "login": {
-   "s": "EXC",
-   "b": "TypeError: Failed to fetch"
+   "s": 400,
+   "b": "{\"problems\":[{\"code\":\"user.InvalidCredential\",\"description\":\"Usuário e/ou senha incorretos.\"}]}"
   },
   "tok_len": 0
  },
@@ -244,36 +307,121 @@
   "body": "{\"data\":[],\"info\":{\"page\":1,\"pages\":0,\"pageSize\":9999,\"count\":0}}"
  },
  "epr_census200": {
-  "hs": "EXC",
-  "otm": "EXC",
-  "sp": "EXC",
-  "otm-IXN3E42": "EXC",
-  "sp-IXN3E42": "EXC",
-  "otm-IRQ4B16": "EXC",
-  "sp-IRQ4B16": "EXC",
-  "otm-TLG3E95": "EXC",
-  "sp-TLG3E95": "EXC",
-  "otm-NWT5E64": "EXC",
-  "sp-NWT5E64": "EXC",
-  "otm-IYZ5E99": "EXC",
-  "sp-IYZ5E99": "EXC",
-  "otm-ISF9D52": "EXC",
-  "sp-ISF9D52": "EXC",
-  "otm-DKS4D43": "EXC",
-  "sp-DKS4D43": "EXC",
-  "otm-RUG1I74": "EXC",
-  "sp-RUG1I74": "EXC",
-  "otm-SIR9D32": "EXC",
-  "sp-SIR9D32": "EXC",
-  "otm-HIU4J84": "EXC",
-  "sp-HIU4J84": "EXC",
-  "otm-RNH0F24": "EXC",
-  "sp-RNH0F24": "EXC",
-  "tix": "EXC"
+  "hs": 200,
+  "otm": 400,
+  "sp": 200,
+  "otm-IXN3E42": 400,
+  "sp-IXN3E42": 200,
+  "otm-IRQ4B16": 400,
+  "sp-IRQ4B16": 200,
+  "otm-TLG3E95": 400,
+  "sp-TLG3E95": 200,
+  "otm-NWT5E64": 400,
+  "sp-NWT5E64": 200,
+  "otm-IYZ5E99": 400,
+  "sp-IYZ5E99": 200,
+  "otm-ISF9D52": 400,
+  "sp-ISF9D52": 200,
+  "otm-DKS4D43": 400,
+  "sp-DKS4D43": 200,
+  "otm-RUG1I74": 400,
+  "sp-RUG1I74": 200,
+  "otm-SIR9D32": 400,
+  "sp-SIR9D32": 200,
+  "otm-HIU4J84": 400,
+  "sp-HIU4J84": 200,
+  "otm-RNH0F24": 400,
+  "sp-RNH0F24": 200,
+  "tix": 400
  },
  "nova381_token": {
-  "ok": false,
-  "len": 0,
-  "err": "grecaptcha nunca chegou"
- }
+  "ok": true,
+  "len": 2361,
+  "err": null
+ },
+ "nova381_probe": {
+  "via": "pw",
+  "plate": "IXN3E42",
+  "http": 400,
+  "body": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarregando a página. Isso nos ajuda a manter sua experiência segura.\"}]}",
+  "hdrs": {
+   "date": "Fri, 11 Dec 2026 22:48:34 GMT",
+   "content-type": "application/json;charset=utf-8",
+   "transfer-encoding": "chunked",
+   "connection": "keep-alive",
+   "server": "nginx",
+   "x-frame-options": "DENY",
+   "access-control-allow-origin": "https://pedagioeletronico.nova381.com",
+   "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+  }
+ },
+ "nova381_census": {
+  "IXN3E42": {
+   "via": "pw",
+   "http": 400,
+   "len": 236,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarregando a página. Isso nos ajuda a manter sua experiência segura.\"}]}"
+  },
+  "IRQ4B16": {
+   "via": "pw",
+   "http": 400,
+   "len": 236,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarregando a página. Isso nos ajuda a manter sua experiência segura.\"}]}"
+  },
+  "TLG3E95": {
+   "via": "pw",
+   "http": 400,
+   "len": 236,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarregando a página. Isso nos ajuda a manter sua experiência segura.\"}]}"
+  },
+  "NWT5E64": {
+   "via": "pw",
+   "http": 400,
+   "len": 236,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarregando a página. Isso nos ajuda a manter sua experiência segura.\"}]}"
+  },
+  "IYZ5E99": {
+   "via": "pw",
+   "http": 400,
+   "len": 236,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarregando a página. Isso nos ajuda a manter sua experiência segura.\"}]}"
+  },
+  "ISF9D52": {
+   "via": "pw",
+   "http": 400,
+   "len": 236,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarregando a página. Isso nos ajuda a manter sua experiência segura.\"}]}"
+  },
+  "DKS4D43": {
+   "via": "pw",
+   "http": 400,
+   "len": 236,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarregando a página. Isso nos ajuda a manter sua experiência segura.\"}]}"
+  },
+  "RUG1I74": {
+   "via": "pw",
+   "http": 400,
+   "len": 236,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarregando a página. Isso nos ajuda a manter sua experiência segura.\"}]}"
+  },
+  "SIR9D32": {
+   "via": "pw",
+   "http": 400,
+   "len": 236,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarregando a página. Isso nos ajuda a manter sua experiência segura.\"}]}"
+  },
+  "HIU4J84": {
+   "via": "pw",
+   "http": 400,
+   "len": 236,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarregando a página. Isso nos ajuda a manter sua experiência segura.\"}]}"
+  },
+  "RNH0F24": {
+   "via": "pw",
+   "http": 400,
+   "len": 236,
+   "b": "{\"problems\":[{\"code\":\"detached.pix.ticket.purchase.invalid.token\",\"description\":\"Não conseguimos validar sua verificação de segurança. Por favor, tente novamente recarregando a página. Isso nos ajuda a manter sua experiência segura.\"}]}"
+  }
+ },
+ "nova381_debt_plates": []
 }
