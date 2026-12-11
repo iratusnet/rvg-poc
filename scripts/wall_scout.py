@@ -365,7 +365,8 @@ def main():
         # CENSO REAL por open-tickets-multi-concession?plate=<PLACA> (search-plate provou-se
         # user-scoped: status:error data:null sempre). Se o muro abrir + token fresco =
         # os tickets abertos de cada placa do roster = o "avisa na hora" da EPR.
-        # v3.20: NOVA 381 - diagnostico fechou o circulo:
+        # v3.21: NOVA 381 - diagnostico fechou o circulo (v3.20 morreu por CAIR o
+        #  fallback de injection do script recaptcha - o v3.19 provou que ele salva):
         #  - runner ALCANCA api.nova381.com (403 do WAF sem token = HTTP de verdade)
         #  - token v3 sai do playwright (ok, ~2300 chars no v3.19)
         #  - o que matou o censo v3.19 = fetch NO PAGE (CORS: resposta sem ACAO vira
@@ -383,6 +384,10 @@ def main():
                 const SK="6Le39yArAAAAAJzXOfm_d2zcnEopbf_rfqfwzgBv";
                 const has=()=>(typeof grecaptcha!=="undefined"&&grecaptcha&&grecaptcha.execute);
                 let n=0; while(!has()&&n<120){await new Promise(r=>setTimeout(r,500));n++;}
+                if(!has()){
+                  await new Promise(res=>{const s=document.createElement("script");s.src="https://www.google.com/recaptcha/api.js?render="+SK;s.onload=res;s.onerror=res;document.head.appendChild(s);setTimeout(res,16000);});
+                  n=0; while(!has()&&n<60){await new Promise(r=>setTimeout(r,500));n++;}
+                }
                 if(!has()) return {err:"grecaptcha nunca chegou"};
                 try{ if(grecaptcha.ready) await new Promise(r=>grecaptcha.ready(r)); }catch(e){}
                 let t;
