@@ -1,0 +1,94 @@
+name: rvg-hotspot
+on:
+  workflow_dispatch:
+jobs:
+  hotspot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      matrix:
+        # R6 HOTSPOT: 1 job = 1 epoch (o muro da ~10k draws/IP morre depois do
+        # 1o epoch - R5 provou: wall nunca reabriu em 2h; 1 epoch limpo por IP).
+        #
+        # Tier1 = tickets R5 (T1 medido = 2o do process_field; writes no FIM do
+        #   span do POST - o corpo chega todo antes do script rodar):
+        #   idx0 (ladder-c3 = "phone.php" liso)  T0=6b1b5208 T1=6b1b5214 -> 5213/5214/5215
+        #   idx1 (fallback "phone.php " espaco)  T0=6b1b5125 T1=6b1b512d -> 512c/512d/512e
+        #   idx2 (fallback "phone.php " espaco)  T0=6b1b512a T1=6b1b5130 -> 512f/5130/5131
+        #   deck php = "...%05x.php/";  phpsp = "...%05x.php%20/" (espaco final no
+        #   nome = recipe "phone.php " -> pathinfo EXT="php " -> arquivo em disco
+        #   carrega o espaco; %20 escapa a ancora .php$ do WAF).
+        #
+        # Tier2 = dezembro (142 partes + B1/B2). O up0 beacon ANTES do POST
+        #   (iframe nao-awaitado; gap m4->m5=3s = latencia JS, nao duracao do
+        #   POST). O muro do POST medido (R5 ticket) = 6-12s -> writes no fim:
+        #   +3 (POST rapido) e +9 (POST tipo-ticket, fim do span). +/-0 ja foi
+        #   ceifado pela farm (beec 145k, bf0 186k, c03 3,03M = 3 passadas
+        #   completas no espaco 10^6 - 0 hits = arquivos NAO estao em +/-0).
+        #   Decks: B1/B2/m4/m5/MG2 = phpsp (sweep.html "phone.php ");
+        #   B3/B4 (v3c/v3d canario 61-partes) = php (lineage canario liso).
+        spec:
+          # Tier1 - tickets R5 (decisivo)
+          - "6b1b5213-php"
+          - "6b1b5214-php"
+          - "6b1b5215-php"
+          - "6b1b512c-phpsp"
+          - "6b1b512d-phpsp"
+          - "6b1b512e-phpsp"
+          - "6b1b512f-phpsp"
+          - "6b1b5130-phpsp"
+          - "6b1b5131-phpsp"
+          # Tier2 - dezembro B1 (6b185c7e): +3 e +9
+          - "6b185c81-phpsp"
+          - "6b185c87-phpsp"
+          # Tier2 - dezembro B2 (6b185cd7): +3 e +9
+          - "6b185cda-phpsp"
+          - "6b185ce0-phpsp"
+          # Tier2 - m4 (6b17beec): +3 (=6b17beef) e +9; m5 (1 parte, POST
+          # rapido): +3 (=6b17bef2)
+          - "6b17beef-phpsp"
+          - "6b17bef5-phpsp"
+          - "6b17bef2-phpsp"
+          # Tier2 - MG2a (6b181bf0) e MG2b (6b181c03): +3 e +9
+          - "6b181bf3-phpsp"
+          - "6b181bf9-phpsp"
+          - "6b181c06-phpsp"
+          - "6b181c0c-phpsp"
+          # Tier2 - B3/B4 (v3c/v3d orfaos): +9 unico (banda de epoch larga,
+          # lote de 1)
+          - "6b1b0fcd-php"
+          - "6b1b1549-php"
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: run hotspot
+        run: bash canary.sh "H${{ matrix.spec }}" "${{ matrix.spec }}"
+      - name: upload hotspot artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hotspot-${{ matrix.spec }}
+          path: /tmp/rvgcanary/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: summary
+        if: always()
+        run: |
+          {
+            echo "## hotspot ${{ matrix.spec }}"
+            echo '```'
+            grep -E 'HOTSPOT|epoch|janelas|HIT|FECHADO|ALLMISS|orcamento|wall|WALL|calib|warmup|CENSUS|dump' /tmp/rvgcanary/canary.log 2>/dev/null | tail -n 40 || true
+            echo '```'
+            if [[ -f /tmp/rvgcanary/censo.txt ]]; then
+              echo "### censo (head 1500)"
+              echo '```'
+              head -c 1500 /tmp/rvgcanary/censo.txt 2>/dev/null || true
+              echo '```'
+            fi
+            if [[ -f /tmp/rvgcanary/rvg_dump_raw.txt ]]; then
+              echo "### dump (head 80)"
+              echo '```'
+              head -n 80 /tmp/rvgcanary/rvg_dump_raw.txt 2>/dev/null || true
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
