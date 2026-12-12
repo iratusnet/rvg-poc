@@ -1,5 +1,5 @@
 {
- "ts": 1797032263,
+ "ts": 1797072415,
  "origin": "gh-actions",
  "wall": "open",
  "plates": {
@@ -264,8 +264,8 @@
   "IYZ5E99": {
    "dono": "Luiza (Sitek)",
    "cidade": "Canoas",
-   "count": 3,
-   "total": 3277,
+   "count": 4,
+   "total": 4540,
    "rows": [
     {
      "id": 37340395,
@@ -312,6 +312,22 @@
      "plaza": "ERS446-Km6,5-Sul",
      "lane": "03",
      "avail": "2026-12-11T14:21:19.947Z",
+     "cstatus": "open",
+     "feesAt": ""
+    },
+    {
+     "id": 37500802,
+     "t": "2026-12-11T13:55:17.783Z",
+     "due": "2027-01-11",
+     "over": false,
+     "rate": 1330,
+     "fine": 0,
+     "interest": 0,
+     "disc": 67,
+     "osa": "",
+     "plaza": "ERS122-Km4,6-Sul",
+     "lane": "05",
+     "avail": "2026-12-12T04:46:38.000Z",
      "cstatus": "open",
      "feesAt": ""
     }
@@ -420,7 +436,7 @@
    "dono": "Herbert Ettore Santos",
    "cidade": "Maring├í",
    "count": 2,
-   "total": 2350,
+   "total": 2351,
    "rows": [
     {
      "id": 2178519,
@@ -429,14 +445,14 @@
      "over": true,
      "rate": 900,
      "fine": 18,
-     "interest": 258,
+     "interest": 259,
      "disc": 0,
      "osa": "",
      "plaza": "ERS240-Km30,5-Leste",
      "lane": "03",
      "avail": "2024-07-17T23:12:42.910Z",
      "cstatus": "open",
-     "feesAt": "2026-12-11T04:33:20.555Z"
+     "feesAt": "2026-12-12T04:41:49.411Z"
     },
     {
      "id": 2407216,
@@ -452,7 +468,7 @@
      "lane": "02",
      "avail": "2024-07-26T18:31:50.930Z",
      "cstatus": "open",
-     "feesAt": "2026-12-11T04:33:20.555Z"
+     "feesAt": "2026-12-12T04:41:49.411Z"
     }
    ],
    "checkout_status": 201
@@ -477,7 +493,7 @@
      "lane": "03",
      "avail": "2025-05-13T13:00:16.857Z",
      "cstatus": "open",
-     "feesAt": "2026-12-11T06:40:01.568Z"
+     "feesAt": "2026-12-12T05:18:17.366Z"
     }
    ],
    "checkout_status": 201
@@ -486,7 +502,7 @@
    "dono": "Edinara Fortes de Mello",
    "cidade": "Salto do Jacu├¡",
    "count": 1,
-   "total": 1045,
+   "total": 1046,
    "rows": [
     {
      "id": 22489979,
@@ -495,14 +511,14 @@
      "over": true,
      "rate": 950,
      "fine": 19,
-     "interest": 76,
+     "interest": 77,
      "disc": 0,
      "osa": "",
      "plaza": "ERS240-Km30,5-Oeste",
      "lane": "02",
      "avail": "2026-03-15T18:43:08.803Z",
      "cstatus": "open",
-     "feesAt": "2026-12-11T06:40:01.568Z"
+     "feesAt": "2026-12-12T05:18:17.366Z"
     }
    ],
    "checkout_status": 201
